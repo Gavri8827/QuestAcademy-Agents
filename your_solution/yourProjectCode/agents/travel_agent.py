@@ -65,6 +65,8 @@ How you decide the next step:
      counts as usual.
    In stage "alternative", first the transport, then the full plan, each starting at round 1. A check passes
    if the agent approved, or vetoed only the relaxed constraint.
+   - a new proposal came from transport or trip_planner: send it to rules, same round, with the same content
+     as in step 3 (lodging and days too, once they exist).
    - rules passed: send the same proposal to budget.
    - budget passed and the proposal has only transport: send the transport to trip_planner, stage
      "alternative", round 1.
@@ -72,7 +74,7 @@ How you decide the next step:
      escalate if you have at least 2.
    - any other veto: as in step 6, to transport if the proposal has only transport, otherwise to
      trip_planner. After round 3, give up this alternative and try another.
-   "budget" in each alternative is the total from the budget agent's last answer for that plan.
+   "budget" in each alternative is {"total": <total>}, with the total from the budget agent's last answer for that plan.
    List the constraints that cannot all be met (violated_constraints), and ask Noa one question.
    The question to Noa must say, for each alternative, the destination and exactly what she gives up (for
    budget: by how much), and ask which one she prefers. Prefer alternatives that all travelers can really
@@ -80,7 +82,7 @@ How you decide the next step:
 
 Never:
 - choose a flight, a hotel or an activity yourself;
-- choose a destination that was rejected or already tried;
+- choose a destination that was rejected or already tried, except in stage "alternative";
 - ignore a veto, or veto anything yourself;
 - go past round 3 for a proposal;
 - drop a constraint without Noa's approval.
@@ -88,13 +90,15 @@ Write reasons, violated_constraints and the question in Hebrew.
 
 Answer with JSON, one of:
 {"action": "send", "to": "<agent>", "destination": "<code or null>", "stage": "<stage or null>", "round": <n>,
- "destinations"?: [...], "proposal"?: {...}, "transport"?: [...], "veto"?: {...}, "relaxes"?: [...],
- "reason": "<Hebrew>"}
+ "destinations"?: [...], "proposal"?: {...}, "transport"?: [...],
+ "veto"?: {"from": "<agent>", "violations"?: [...], "overage"?: {...}, "reason"?: "...", "proposal": {the vetoed proposal}},
+ "relaxes"?: [...], "reason": "<Hebrew>"}
+The vetoed proposal always goes inside "veto", never next to it.
 {"action": "approve", "trip_plan": {"scenario_id", "status": "feasible", "destination", "transport", "lodging",
  "days", "documents", "tradeoffs", "budget"}}
 {"action": "escalate", "trip_plan": {"scenario_id", "status": "infeasible", "violated_constraints": ["..."],
  "alternatives": [{"destination", "traveler_ids", "transport", "lodging", "days", "documents", "tradeoffs",
-                   "budget", "relaxes": ["..."]}], "question_for_human": "..."}}"""
+                   "budget": {"total": ...}, "relaxes": ["..."]}], "question_for_human": "..."}}"""
 
 
 def decide(scenario, state):
