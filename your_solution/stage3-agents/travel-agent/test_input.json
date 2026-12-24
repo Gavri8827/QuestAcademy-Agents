@@ -1,0 +1,16 @@
+{
+  "scenario_id": "s4",
+  "state": {
+    "allowed": ["LON"],
+    "rejected": [
+      { "destination": "ETH", "reason": "אילת בארץ, וההנהלה דורשת יעד בחו\"ל" },
+      { "destination": "ATH", "reason": "הדרכון של יעל פג ב-2027-05-20, ובאתונה (שנגן) צריך תוקף עד 2027-06-11 לפחות" }
+    ],
+    "documents": { "LON": [{ "doc_id": "DOC-UK-ETA", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] }] },
+    "tried": [],
+    "destination": "LON",
+    "stage": "trip_plan",
+    "round": 3,
+    "message": { "from": "budget", "verdict": "veto", "total": 21305, "overage": { "group": 4305 }, "reason": "התוכנית עולה 21,305 ותקציב הקבוצה 17,000: חריגה של 4,305" }
+  }
+}

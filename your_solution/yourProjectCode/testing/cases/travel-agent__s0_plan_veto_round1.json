@@ -1,0 +1,80 @@
+{
+  "scenario_id": "s0",
+  "scenario_override": {
+    "travelers": {
+      "ran": {
+        "personal_budget_ils": 3000
+      }
+    }
+  },
+  "state": {
+    "allowed": [
+      "ETH",
+      "LON"
+    ],
+    "rejected": [
+      {
+        "destination": "ATH",
+        "reason": "הדרכון של יעל פג ב-2027-05-20, ובאתונה (שנגן) צריך תוקף עד 2027-06-18 לפחות"
+      }
+    ],
+    "documents": {
+      "ETH": [],
+      "LON": [
+        {
+          "doc_id": "DOC-UK-ETA",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    "tried": [],
+    "destination": "ETH",
+    "stage": "trip_plan",
+    "round": 1,
+    "transport": {
+      "$s0_plan": "transport"
+    },
+    "proposal": {
+      "$s0_plan": [
+        "destination",
+        "documents",
+        "transport",
+        "lodging",
+        "days",
+        "tradeoffs"
+      ]
+    },
+    "message": {
+      "from": "budget",
+      "verdict": "veto",
+      "per_traveler": {
+        "noa": 3490,
+        "dana": 3490,
+        "itai": 3245,
+        "ran": 3245,
+        "yael": 4005
+      },
+      "total": 17475,
+      "overage": {
+        "ran": 245
+      },
+      "reason": "רן עולה 3,245 והתקרה שלו 3,000: חריגה של 245"
+    }
+  },
+  "label": "התקציב פסל את התוכנית בסבב 1",
+  "expected_he": "מחזיר למתכנן הטיול, סבב 2",
+  "expect": {
+    "action": "send",
+    "to": "trip_planner",
+    "destination": "ETH",
+    "stage": "trip_plan",
+    "round": 2,
+    "has_veto": true
+  }
+}

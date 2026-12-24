@@ -1,0 +1,8 @@
+{
+  "scenario_id": "s2",
+  "destination": "ETH",
+  "transport": [
+    { "transport_id": "T-ETH-B1", "date": "2027-03-11", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"], "price_pp": 120 },
+    { "transport_id": "T-ETH-R2", "date": "2027-03-15", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"], "price_pp": 280 }
+  ]
+}

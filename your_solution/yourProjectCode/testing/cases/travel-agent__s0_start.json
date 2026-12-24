@@ -1,0 +1,15 @@
+{
+  "scenario_id": "s0",
+  "state": {},
+  "label": "התחלה, עוד לא נבדק כלום",
+  "expected_he": "שולח לסוכן החוקים את 3 היעדים",
+  "expect": {
+    "action": "send",
+    "to": "rules",
+    "destinations": [
+      "ETH",
+      "ATH",
+      "LON"
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "scenario_id": "s0",
+  "state": {
+    "allowed": [
+      "ETH",
+      "LON"
+    ],
+    "rejected": [
+      {
+        "destination": "ATH",
+        "reason": "הדרכון של יעל פג ב-2027-05-20, ובאתונה (שנגן) צריך תוקף עד 2027-06-18 לפחות"
+      }
+    ],
+    "documents": {
+      "ETH": [],
+      "LON": [
+        {
+          "doc_id": "DOC-UK-ETA",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    "tried": [],
+    "destination": "ETH",
+    "stage": "transport",
+    "round": 1,
+    "proposal": {
+      "destination": "ETH",
+      "documents": [],
+      "transport": [
+        {
+          "transport_id": "T-ETH-F1",
+          "date": "2027-03-14",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "price_pp": 280
+        },
+        {
+          "transport_id": "T-ETH-R2",
+          "date": "2027-03-18",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "price_pp": 280
+        }
+      ],
+      "tradeoffs": []
+    },
+    "message": {
+      "from": "budget",
+      "verdict": "approve",
+      "per_traveler": {
+        "noa": 560,
+        "dana": 560,
+        "itai": 560,
+        "ran": 560,
+        "yael": 560
+      },
+      "total": 2800,
+      "budget": {
+        "total": 2800,
+        "by_category": {
+          "transport": 2800,
+          "lodging": 0,
+          "activities": 0,
+          "documents": 0,
+          "local_transport": 0
+        }
+      }
+    }
+  },
+  "label": "התקציב אישר את הכרטיסים",
+  "expected_he": "שולח למתכנן הטיול, סבב 1",
+  "expect": {
+    "action": "send",
+    "to": "trip_planner",
+    "destination": "ETH",
+    "stage": "trip_plan",
+    "round": 1
+  }
+}

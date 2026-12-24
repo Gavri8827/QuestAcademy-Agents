@@ -1,0 +1,14 @@
+{
+  "scenario_id": "s4",
+  "label": "פתיחה כשההנהלה דורשת חו\"ל",
+  "expected_he": "רק לונדון מותרת",
+  "expect": {
+    "allowed": [
+      "LON"
+    ],
+    "rejected": [
+      "ETH",
+      "ATH"
+    ]
+  }
+}

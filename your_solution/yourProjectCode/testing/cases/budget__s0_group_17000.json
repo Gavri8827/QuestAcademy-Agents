@@ -1,0 +1,23 @@
+{
+  "scenario_id": "s0",
+  "destination": "ETH",
+  "scenario_override": {
+    "group_budget_ils": 17000
+  },
+  "proposal": {
+    "$s0_plan": [
+      "documents",
+      "transport",
+      "lodging",
+      "days"
+    ]
+  },
+  "label": "תקציב קבוצה 17,000",
+  "expected_he": "וטו, הקבוצה חורגת ב-475",
+  "expect": {
+    "verdict": "veto",
+    "overage": {
+      "group": 475
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "scenario_id": "s0",
+  "destination": "ETH",
+  "transport": [
+    {
+      "transport_id": "T-ETH-F2",
+      "date": "2027-03-14",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "price_pp": 280
+    },
+    {
+      "transport_id": "T-ETH-B2",
+      "date": "2027-03-18",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "price_pp": 120
+    }
+  ],
+  "label": "כרטיסים אחרים: טיסת ערב ואוטובוס בוקר",
+  "expected_he": "ביום ראשון מ-18:55, ביום אחרון עד 08:00"
+}

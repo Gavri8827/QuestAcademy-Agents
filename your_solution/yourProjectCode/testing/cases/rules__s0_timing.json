@@ -1,0 +1,26 @@
+{
+  "scenario_id": "s0",
+  "destination": "ETH",
+  "proposal": {
+    "$s0_plan": [
+      "documents",
+      "transport",
+      "lodging",
+      "days"
+    ],
+    "edits": [
+      {
+        "date": "2027-03-14",
+        "activity_id": "A-ETH-06",
+        "start": "13:00",
+        "end": "14:30"
+      }
+    ]
+  },
+  "label": "פעילות ביום הראשון לפני ההגעה",
+  "expected_he": "וטו על תזמון",
+  "expect": {
+    "verdict": "veto",
+    "rule": "timing"
+  }
+}

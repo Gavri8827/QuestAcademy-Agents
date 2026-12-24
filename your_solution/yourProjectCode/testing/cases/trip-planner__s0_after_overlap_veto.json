@@ -1,0 +1,63 @@
+{
+  "scenario_id": "s0",
+  "destination": "ETH",
+  "transport": [
+    {
+      "transport_id": "T-ETH-B1",
+      "date": "2027-03-14",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "price_pp": 120
+    },
+    {
+      "transport_id": "T-ETH-R2",
+      "date": "2027-03-18",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "price_pp": 280
+    }
+  ],
+  "veto": {
+    "from": "rules",
+    "verdict": "veto",
+    "violations": [
+      {
+        "item": "A-ETH-08",
+        "traveler": "itai",
+        "rule": "overlap",
+        "detail": "ב-15.3 איתי ב-A-ETH-01 בין 09:00 ל-12:00 וגם ב-A-ETH-08 בין 10:00 ל-12:00"
+      }
+    ],
+    "proposal": {
+      "$s0_plan": [
+        "lodging",
+        "days"
+      ],
+      "edits": [
+        {
+          "date": "2027-03-15",
+          "add": {
+            "activity_id": "A-ETH-08",
+            "start": "10:00",
+            "end": "12:00",
+            "traveler_ids": [
+              "itai"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "label": "אחרי וטו: איתי בשתי פעילויות",
+  "expected_he": "בלי חפיפות לאף אחד"
+}

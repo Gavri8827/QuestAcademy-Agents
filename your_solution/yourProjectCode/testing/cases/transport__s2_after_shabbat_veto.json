@@ -1,0 +1,46 @@
+{
+  "scenario_id": "s2",
+  "destination": "ETH",
+  "veto": {
+    "from": "rules",
+    "verdict": "veto",
+    "violations": [
+      {
+        "item": "T-ETH-R2",
+        "traveler": null,
+        "rule": "shabbat",
+        "detail": "טיסת החזרה ב-13.3.2027 היא בשבת, ובשבת אין טיסות"
+      }
+    ],
+    "proposal": {
+      "transport": [
+        {
+          "transport_id": "T-ETH-B1",
+          "date": "2027-03-11",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "price_pp": 120
+        },
+        {
+          "transport_id": "T-ETH-R2",
+          "date": "2027-03-13",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "price_pp": 280
+        }
+      ]
+    }
+  },
+  "label": "אחרי וטו: חזרה בשבת",
+  "expected_he": "חזרה ב-15.3 לכולם"
+}

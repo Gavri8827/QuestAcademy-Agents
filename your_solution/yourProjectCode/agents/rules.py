@@ -7,7 +7,7 @@
 # Never proposes an alternative, never counts money, never vetoes without naming a rule,
 # and never vetoes because a wish was not met.
 from agent_skeleton import ask_json
-from world import RULES, TRANSPORT
+from world import RULES, TRANSPORT, date
 
 NAME = "rules"
 
@@ -22,6 +22,8 @@ You may veto only for these rules (use the name in "rule"):
 - documents: a document the destination requires ("documents" in rules.json) is missing for a traveler.
 - abroad_only: the scenario requires abroad and the destination is not abroad.
 - shabbat: transport on Shabbat (Saturday): in Israel there are no flights or buses on Shabbat.
+  Each ticket in "tickets" has its "date" and its "weekday", computed in code. Use that weekday; never
+  compute weekdays yourself.
 - timing: on the first day an activity starts before the traveler can be at the hotel: the arrival time
   of his outbound ticket plus the destination's transfer_min. On the last day an activity ends after
   the traveler must leave: the departure time of his return ticket, minus the waiting time
@@ -56,7 +58,9 @@ def open(scenario, destinations=None):
 
 
 def check(scenario, dest, proposal):
-    tickets = [TRANSPORT[t["transport_id"]] for t in proposal.get("transport", []) if t["transport_id"] in TRANSPORT]
+    # the weekday of each ticket is computed in code, so the model never works it out itself
+    tickets = [{**TRANSPORT[t["transport_id"]], "date": t["date"], "weekday": date(t["date"]).strftime("%A")}
+               for t in proposal.get("transport", []) if t["transport_id"] in TRANSPORT]
     payload = {"task": "check", "rules": RULES, "scenario": scenario, "destination": dest,
                "proposal": proposal, "tickets": tickets}
     return ask_json(PROMPT, payload)

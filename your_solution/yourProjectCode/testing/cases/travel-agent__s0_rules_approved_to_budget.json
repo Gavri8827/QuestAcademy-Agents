@@ -1,0 +1,80 @@
+{
+  "scenario_id": "s0",
+  "state": {
+    "allowed": [
+      "ETH",
+      "LON"
+    ],
+    "rejected": [
+      {
+        "destination": "ATH",
+        "reason": "הדרכון של יעל פג ב-2027-05-20, ובאתונה (שנגן) צריך תוקף עד 2027-06-18 לפחות"
+      }
+    ],
+    "documents": {
+      "ETH": [],
+      "LON": [
+        {
+          "doc_id": "DOC-UK-ETA",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    "tried": [],
+    "destination": "ETH",
+    "stage": "transport",
+    "round": 1,
+    "proposal": {
+      "destination": "ETH",
+      "documents": [],
+      "transport": [
+        {
+          "transport_id": "T-ETH-F1",
+          "date": "2027-03-14",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "price_pp": 280
+        },
+        {
+          "transport_id": "T-ETH-R2",
+          "date": "2027-03-18",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "price_pp": 280
+        }
+      ],
+      "tradeoffs": []
+    },
+    "message": {
+      "from": "rules",
+      "verdict": "approve",
+      "violations": []
+    }
+  },
+  "label": "החוקים אישרו את הכרטיסים",
+  "expected_he": "שולח לסוכן התקציב, סבב 1",
+  "expect": {
+    "action": "send",
+    "to": "budget",
+    "destination": "ETH",
+    "stage": "transport",
+    "round": 1,
+    "same_proposal": true
+  }
+}

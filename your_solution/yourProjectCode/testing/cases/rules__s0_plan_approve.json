@@ -1,0 +1,17 @@
+{
+  "scenario_id": "s0",
+  "destination": "ETH",
+  "proposal": {
+    "$s0_plan": [
+      "documents",
+      "transport",
+      "lodging",
+      "days"
+    ]
+  },
+  "label": "תוכנית הדוגמה בלי שינוי",
+  "expected_he": "אישור בלי הפרות",
+  "expect": {
+    "verdict": "approve"
+  }
+}

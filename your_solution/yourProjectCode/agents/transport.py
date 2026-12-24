@@ -4,7 +4,7 @@
 #   propose(scenario, destination, veto=None) -> {"transport": [...], "tradeoffs": [...]}
 # Only ids that exist in transport.json. Never plans for another destination. Never sums costs.
 from agent_skeleton import ask_json
-from world import TRANSPORT
+from world import TRANSPORT, trip_dates
 
 NAME = "transport"
 
@@ -18,8 +18,8 @@ Rules:
 - Every traveler gets exactly one outbound ticket on the first day of the trip and exactly one return
   ticket on the last day. You may split the group between tickets.
 - Use only transport_id values from "options". Never invent a ticket, a time or a price.
-- A ticket can only be used on a day that is in its "days". Work out the day of the week of the first
-  and the last day of the trip before you choose.
+- A ticket can only be used on a day that is in its "days". "trip_days" gives every date of the trip
+  with its weekday, computed in code. Use those weekdays; never compute weekdays yourself.
 - In Israel there are no flights or buses on Shabbat (Saturday).
 - Only plan for the destination you were given.
 - Do not add up costs. The budget agent does that.
@@ -34,6 +34,11 @@ the last day for a return ticket). "price_pp" is copied from the option, exactly
  "tradeoffs": [{"traveler_id": "...", "issue": "...", "decision": "...", "reason": "..."}]}"""
 
 
+def trip_days(scenario):
+    """Every date of the trip with its weekday, computed in code ("sun", "mon", ... as in the data files)."""
+    return [{"date": d.isoformat(), "weekday": d.strftime("%a").lower()} for d in trip_dates(scenario)]
+
+
 def options(dest):
     return [{k: t[k] for k in ("id", "direction", "mode", "name", "depart", "arrive", "price_pp", "days")}
             for t in TRANSPORT.values() if t["city"] == dest]
@@ -41,5 +46,6 @@ def options(dest):
 
 def propose(scenario, dest, veto=None):
     opts = options(dest)
-    payload = {"scenario": scenario, "destination": dest, "options": opts, "veto": veto}
+    payload = {"scenario": scenario, "destination": dest, "trip_days": trip_days(scenario),
+               "options": opts, "veto": veto}
     return ask_json(PROMPT, payload)

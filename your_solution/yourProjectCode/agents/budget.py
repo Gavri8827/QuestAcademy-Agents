@@ -77,6 +77,11 @@ def compute(scenario, dest, proposal):
 # ---------- the agent ----------
 
 def check(scenario, dest, proposal):
-    payload = {"scenario": scenario, "destination": dest, "proposal": proposal,
-               "costs": compute(scenario, dest, proposal)}
-    return ask_json(PROMPT, payload)
+    costs = compute(scenario, dest, proposal)
+    payload = {"scenario": scenario, "destination": dest, "proposal": proposal, "costs": costs}
+    out = ask_json(PROMPT, payload)
+    # the model decides (verdict, overage, reason); the numbers always come from the code
+    out["per_traveler"], out["total"] = costs["per_traveler"], costs["total"]
+    if out.get("verdict") == "approve":
+        out["budget"] = {"total": costs["total"], "by_category": costs["by_category"]}
+    return out

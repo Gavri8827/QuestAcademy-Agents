@@ -5,7 +5,7 @@
 # Only ids that exist in hotels.json and activities.json. Never plans for another destination,
 # never changes the transport, never sums costs.
 from agent_skeleton import ask_json
-from world import TRANSPORT, HOTELS, ACTIVITIES, RULES
+from world import TRANSPORT, HOTELS, ACTIVITIES, RULES, trip_dates
 
 NAME = "trip_planner"
 
@@ -33,7 +33,8 @@ Rules:
   ticket plus the destination's transfer_min. Last day: nothing ends after the traveler must leave:
   the departure time of his return ticket, minus the waiting time (flight_checkin_buffer_min for a
   flight, bus_buffer_min for a bus) and minus transfer_min.
-- Work out the day of the week of every date of the trip before you check opening days.
+- "trip_days" gives every date of the trip with its weekday, computed in code. Use those weekdays
+  for opening days and hours_override; never compute weekdays yourself.
 - No traveler is in two activities at the same time.
 - Do not add up costs. The budget agent does that. Keep in mind the group budget and each
   personal_budget_ils: room prices are per room per night, activity prices are per person.
@@ -51,10 +52,16 @@ Days are in date order, and the items of each day in order of their start time:
  "tradeoffs": [{"traveler_id": "...", "issue": "...", "decision": "...", "reason": "..."}]}"""
 
 
+def trip_days(scenario):
+    """Every date of the trip with its weekday, computed in code ("sun", "mon", ... as in the data files)."""
+    return [{"date": d.isoformat(), "weekday": d.strftime("%a").lower()} for d in trip_dates(scenario)]
+
+
 def propose(scenario, dest, transport, veto=None):
     payload = {
         "scenario": scenario,
         "destination": dest,
+        "trip_days": trip_days(scenario),
         "transport": transport,
         "tickets": [TRANSPORT[tr["transport_id"]] for tr in transport if tr["transport_id"] in TRANSPORT],
         "rules": RULES,

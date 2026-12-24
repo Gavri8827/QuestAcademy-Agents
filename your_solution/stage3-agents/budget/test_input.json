@@ -1,0 +1,11 @@
+{
+  "scenario_id": "s2",
+  "destination": "LON",
+  "proposal": {
+    "documents": [{ "doc_id": "DOC-UK-ETA", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] }],
+    "transport": [
+      { "transport_id": "T-LON-F1", "date": "2027-03-11", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+      { "transport_id": "T-LON-R1", "date": "2027-03-15", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] }
+    ]
+  }
+}

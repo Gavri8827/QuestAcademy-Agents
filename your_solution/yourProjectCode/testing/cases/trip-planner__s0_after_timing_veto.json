@@ -1,0 +1,82 @@
+{
+  "scenario_id": "s0",
+  "destination": "ETH",
+  "transport": [
+    {
+      "transport_id": "T-ETH-B1",
+      "date": "2027-03-14",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "price_pp": 120
+    },
+    {
+      "transport_id": "T-ETH-R2",
+      "date": "2027-03-18",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "price_pp": 280
+    }
+  ],
+  "veto": {
+    "from": "rules",
+    "verdict": "veto",
+    "violations": [
+      {
+        "item": "A-ETH-06",
+        "traveler": "noa",
+        "rule": "timing",
+        "detail": "ביום הראשון A-ETH-06 מתחילה ב-13:00, אבל אפשר להגיע למלון רק ב-13:30"
+      },
+      {
+        "item": "A-ETH-06",
+        "traveler": "dana",
+        "rule": "timing",
+        "detail": "ביום הראשון A-ETH-06 מתחילה ב-13:00, אבל אפשר להגיע למלון רק ב-13:30"
+      },
+      {
+        "item": "A-ETH-06",
+        "traveler": "itai",
+        "rule": "timing",
+        "detail": "ביום הראשון A-ETH-06 מתחילה ב-13:00, אבל אפשר להגיע למלון רק ב-13:30"
+      },
+      {
+        "item": "A-ETH-06",
+        "traveler": "ran",
+        "rule": "timing",
+        "detail": "ביום הראשון A-ETH-06 מתחילה ב-13:00, אבל אפשר להגיע למלון רק ב-13:30"
+      },
+      {
+        "item": "A-ETH-06",
+        "traveler": "yael",
+        "rule": "timing",
+        "detail": "ביום הראשון A-ETH-06 מתחילה ב-13:00, אבל אפשר להגיע למלון רק ב-13:30"
+      }
+    ],
+    "proposal": {
+      "$s0_plan": [
+        "lodging",
+        "days"
+      ],
+      "edits": [
+        {
+          "date": "2027-03-14",
+          "activity_id": "A-ETH-06",
+          "start": "13:00",
+          "end": "14:30"
+        }
+      ]
+    }
+  },
+  "label": "אחרי וטו: פעילות לפני ההגעה",
+  "expected_he": "ביום הראשון שום דבר לפני 13:30"
+}

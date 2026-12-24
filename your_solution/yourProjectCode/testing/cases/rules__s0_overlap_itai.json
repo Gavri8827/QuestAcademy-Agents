@@ -1,0 +1,32 @@
+{
+  "scenario_id": "s0",
+  "destination": "ETH",
+  "proposal": {
+    "$s0_plan": [
+      "documents",
+      "transport",
+      "lodging",
+      "days"
+    ],
+    "edits": [
+      {
+        "date": "2027-03-15",
+        "add": {
+          "activity_id": "A-ETH-08",
+          "start": "10:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "itai"
+          ]
+        }
+      }
+    ]
+  },
+  "label": "איתי בשתי פעילויות באותו זמן",
+  "expected_he": "וטו על חפיפה של איתי",
+  "expect": {
+    "verdict": "veto",
+    "rule": "overlap",
+    "traveler": "itai"
+  }
+}

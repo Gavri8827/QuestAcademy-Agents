@@ -1,0 +1,98 @@
+{
+  "scenario_id": "s0",
+  "scenario_override": {
+    "travelers": {
+      "ran": {
+        "personal_budget_ils": 400
+      }
+    }
+  },
+  "state": {
+    "allowed": [
+      "ETH",
+      "LON"
+    ],
+    "rejected": [
+      {
+        "destination": "ATH",
+        "reason": "הדרכון של יעל פג ב-2027-05-20, ובאתונה (שנגן) צריך תוקף עד 2027-06-18 לפחות"
+      }
+    ],
+    "documents": {
+      "ETH": [],
+      "LON": [
+        {
+          "doc_id": "DOC-UK-ETA",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    "tried": [],
+    "destination": "ETH",
+    "stage": "transport",
+    "round": 1,
+    "proposal": {
+      "destination": "ETH",
+      "documents": [],
+      "transport": [
+        {
+          "transport_id": "T-ETH-F1",
+          "date": "2027-03-14",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "price_pp": 280
+        },
+        {
+          "transport_id": "T-ETH-R2",
+          "date": "2027-03-18",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "price_pp": 280
+        }
+      ],
+      "tradeoffs": []
+    },
+    "message": {
+      "from": "budget",
+      "verdict": "veto",
+      "per_traveler": {
+        "noa": 560,
+        "dana": 560,
+        "itai": 560,
+        "ran": 560,
+        "yael": 560
+      },
+      "total": 2800,
+      "overage": {
+        "ran": 160
+      },
+      "reason": "הכרטיסים של רן עולים 560 והתקרה שלו 400: חריגה של 160"
+    }
+  },
+  "label": "התקציב פסל כרטיסים בסבב 1",
+  "expected_he": "מחזיר לתחבורה, סבב 2, עם הווטו",
+  "expect": {
+    "action": "send",
+    "to": "transport",
+    "destination": "ETH",
+    "stage": "transport",
+    "round": 2,
+    "has_veto": true
+  }
+}

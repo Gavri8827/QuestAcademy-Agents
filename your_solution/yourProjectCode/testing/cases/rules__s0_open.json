@@ -1,0 +1,14 @@
+{
+  "scenario_id": "s0",
+  "label": "פתיחה בתרחיש הדוגמה",
+  "expected_he": "אילת ולונדון מותרים, אתונה נפסלת",
+  "expect": {
+    "allowed": [
+      "ETH",
+      "LON"
+    ],
+    "rejected": [
+      "ATH"
+    ]
+  }
+}

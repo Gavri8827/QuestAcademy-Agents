@@ -1,0 +1,27 @@
+{
+  "allowed": [
+    "ETH",
+    "LON"
+  ],
+  "rejected": [
+    {
+      "destination": "ATH",
+      "reason": "passport: הדרכון של יעל אינו תקף לפחות שלושה חודשים לאחר תאריך היציאה מהיעד."
+    }
+  ],
+  "documents": {
+    "ETH": [],
+    "LON": [
+      {
+        "doc_id": "DOC-UK-ETA",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "scenario_id": "s0",
+  "destination": "ETH",
+  "transport": [
+    {
+      "transport_id": "T-ETH-B1",
+      "date": "2027-03-14",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "price_pp": 120
+    },
+    {
+      "transport_id": "T-ETH-R2",
+      "date": "2027-03-18",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "price_pp": 280
+    }
+  ],
+  "label": "אילת, אוטובוס הלוך וטיסת ערב חזור",
+  "expected_he": "תוכנית שעומדת בכל הבדיקות"
+}

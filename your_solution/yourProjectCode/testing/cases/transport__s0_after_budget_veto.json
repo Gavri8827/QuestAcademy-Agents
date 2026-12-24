@@ -1,0 +1,57 @@
+{
+  "scenario_id": "s0",
+  "destination": "ETH",
+  "scenario_override": {
+    "travelers": {
+      "ran": {
+        "personal_budget_ils": 400
+      }
+    }
+  },
+  "veto": {
+    "from": "budget",
+    "verdict": "veto",
+    "per_traveler": {
+      "noa": 560,
+      "dana": 560,
+      "itai": 560,
+      "ran": 560,
+      "yael": 560
+    },
+    "total": 2800,
+    "overage": {
+      "ran": 160
+    },
+    "reason": "הכרטיסים של רן עולים 560 והתקרה שלו 400: חריגה של 160",
+    "proposal": {
+      "transport": [
+        {
+          "transport_id": "T-ETH-F1",
+          "date": "2027-03-14",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "price_pp": 280
+        },
+        {
+          "transport_id": "T-ETH-R2",
+          "date": "2027-03-18",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "price_pp": 280
+        }
+      ]
+    }
+  },
+  "label": "אחרי וטו: רן חורג ב-160",
+  "expected_he": "כרטיסים של רן עד 400"
+}

@@ -1,0 +1,48 @@
+{
+  "scenario_id": "s3",
+  "destination": "LON",
+  "proposal": {
+    "documents": [
+      {
+        "doc_id": "DOC-UK-ETA",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran"
+        ]
+      }
+    ],
+    "transport": [
+      {
+        "transport_id": "T-LON-F1",
+        "date": "2027-03-21",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ]
+      },
+      {
+        "transport_id": "T-LON-R1",
+        "date": "2027-03-25",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ]
+      }
+    ]
+  },
+  "label": "לונדון בלי אישור כניסה ליעל",
+  "expected_he": "וטו על מסמכים של יעל",
+  "expect": {
+    "verdict": "veto",
+    "rule": "documents",
+    "traveler": "yael"
+  }
+}

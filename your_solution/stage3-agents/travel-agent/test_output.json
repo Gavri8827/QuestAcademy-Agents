@@ -1,0 +1,11 @@
+{
+  "action": "send",
+  "to": "transport",
+  "destination": "ETH",
+  "stage": "alternative",
+  "round": 1,
+  "relaxes": [
+    "abroad_only"
+  ],
+  "reason": "לונדון נכשלה בסבב 3 בגלל חריגה מתקציב הקבוצה, ולא נותר יעד מאושר. מתחילים לבנות חלופה ליעד ETH תוך בקשה מנועה לאשר ויתור על דרישת חו״ל."
+}
