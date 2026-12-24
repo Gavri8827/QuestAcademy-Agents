@@ -28,7 +28,8 @@ These rules come before your own ideas. If a rule and a request conflict, stop a
 
 ## 4. Follow the required formats
 - Before creating or changing a file, read the README and the template in its folder.
-
+- `trip_plan` and `trace` follow `instructions_and_data/output-format/` exactly: same field names, no extra fields.
+- Where things go:
   - `your_solution/outputs/`: only the 8 final files, `trip_plan_s1.json` to `trace_s4.json`
   - `your_solution/yourProjectCode/`: all code, with README and `.env.example`
 

@@ -33,6 +33,9 @@ what an agent wrote. If the travel agent decides wrong, the fix is in its prompt
    3. old destination in stage `alternative` -> not added to tried; its full plan goes into plans with its
       `relaxes` and the last verdict.
    4. then clear proposal, transport, message and relaxes of the old destination, and go on with the new one.
+   - The same rule also runs when the destination stays the same but the stage changes from `transport` or
+     `trip_plan` to `alternative`.
+   - A null destination (the opening to rules) is not a change of destination: nothing is recorded.
    - `escalate` without moving to another destination: apply the same rule to the current destination first,
      then save the result.
    - The loop must not: count vetoes or look at round 3 to decide that a destination failed; add anything to
@@ -58,6 +61,7 @@ Stop with a clear error (and save the trace so far), never pick another step ins
   no new proposal from transport / trip_planner after it). Only for `approve`, not for alternatives in `escalate`
   (that every alternative was checked by rules and budget is in the travel agent's prompt, step 7);
 - the travel agent sends, in a normal stage, a destination that is already in `tried`;
+- the travel agent sends to trip_planner without `transport` (never filled in by the loop);
 - `relaxes` contains `everyone_travels` (not supported now: the agents plan for every traveler);
 - 80 steps in one run without `approve` or `escalate`. The cap never approves, escalates or chooses anything;
 - an agent crashes or returns an answer that is not valid JSON: the error names the agent.
@@ -65,8 +69,18 @@ Stop with a clear error (and save the trace so far), never pick another step ins
 Run: `python run_team.py s1` (one or more ids; none = s1–s4), optional `--out <folder>`.
 
 ## Before the code (approved separately)
-- A. Travel agent prompt: the `plans` and `relaxes` lines in the state list, and the two step 7 changes, in
-  `agents/travel_agent.py`, `stage3-agents/travel-agent/agent.md`, `stage4-travel-agent/travel-agent.md`.
+- A. Travel agent prompt, the same text in `agents/travel_agent.py`, `stage3-agents/travel-agent/agent.md` and
+  `stage4-travel-agent/travel-agent.md`:
+  1. state list: `relaxes` (the constraint the current alternative gives up);
+  2. state list: `plans` (each destination moved on from: last full plan, last verdict, its `relaxes`);
+  3. step 6: the veto carries the vetoed `proposal`, and every send to trip_planner includes the approved
+     transport, also after a veto;
+  4. step 7: a plan from `plans` is reused only if rules and budget passed it; any other destination is built
+     with stage `alternative`;
+  5. step 7: the alternative steps (transport, then full plan, each from round 1; what passes a check; where
+     each answer goes; give up after round 3; `budget` = the budget agent's last total);
+  6. step 7: the question to Noa (each alternative and exactly what she gives up; `passport` only if there
+     are not already 2 others).
 - B. `flow.md` and `working_flow_diagram.md`: node M and rule 1 say "the first destination in the list".
 
 ## After the code
