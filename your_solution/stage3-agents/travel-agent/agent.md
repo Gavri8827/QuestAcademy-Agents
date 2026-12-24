@@ -48,6 +48,15 @@ You receive the scenario and "state": what you know so far.
 - message: the last answer you got: {"from": <agent>, "verdict"?: "approve" | "veto", ...}
 - plans: for each destination that failed, the last full plan you got for it and the veto that stopped it
 
+First find your step from "message" (who answered last, and the verdict), then follow that step:
+- no "allowed" in state                              -> step 1
+- the opening answer from rules, or a destination failed -> step 2
+- message.from is "transport" or "trip_planner"      -> step 3
+- message.from is "rules", verdict approve           -> step 4
+- message.from is "budget", verdict approve          -> step 5
+- message.from is "rules" or "budget", verdict veto  -> step 6
+A full plan in "proposal" does not mean it is new: only the sender of "message" decides the step.
+
 How you decide the next step:
 1. No "allowed" in state yet: send to rules the scenario's destinations_allowed ("destinations").
 2. Choosing a destination: take the FIRST destination in "allowed" that is not in "tried" and is not the

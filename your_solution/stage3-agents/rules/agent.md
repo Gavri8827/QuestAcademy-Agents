@@ -14,7 +14,7 @@
 ## כלים ונתונים שמותר לו להשתמש בהם
 - `rules.json`.
 - תוכנית התחבורה ותוכנית הטיול שהוצעו.
-- הכרטיסים שבהצעה מתוך `transport.json` (שעות היציאה וההגעה ואמצעי התחבורה), לבדיקת שבת ושעות.
+- הכרטיסים שבהצעה מתוך `transport.json` (שעות היציאה וההגעה ואמצעי התחבורה), לבדיקת שבת ושעות. לכל כרטיס הקוד מוסיף את התאריך ואת היום בשבוע (`weekday`), כך שהמודל לא מחשב ימים בשבוע בעצמו.
 
 ## מה אסור לו (גבולות - Guardrails)
 - לא מציע חלופה.
@@ -44,6 +44,8 @@ You may veto only for these rules (use the name in "rule"):
 - documents: a document the destination requires ("documents" in rules.json) is missing for a traveler.
 - abroad_only: the scenario requires abroad and the destination is not abroad.
 - shabbat: transport on Shabbat (Saturday): in Israel there are no flights or buses on Shabbat.
+  Each ticket in "tickets" has its "date" and its "weekday", computed in code. Use that weekday; never
+  compute weekdays yourself.
 - timing: on the first day an activity starts before the traveler can be at the hotel: the arrival time
   of his outbound ticket plus the destination's transfer_min. On the last day an activity ends after
   the traveler must leave: the departure time of his return ticket, minus the waiting time

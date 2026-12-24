@@ -5,6 +5,7 @@
 
 ## קלט
 התרחיש (`scenario`), היעד שנבחר, וסיבת הפסילה וסכום החריגה אם יש (`veto`).
+בנוסף, הקוד מוסיף את `trip_days`: כל תאריכי הטיול עם היום בשבוע (`sun`, `mon`...), כך שהמודל לא מחשב ימים בשבוע בעצמו.
 
 ## פלט (מובנה, כך שסוכן אחר יכול לצרוך)
 `{ "transport": [{ "transport_id", "date", "traveler_ids", "price_pp" }], "tradeoffs": [...] }`: מזהה, תאריך ומטיילים, עם המחיר לאדם כפי שהוא בקובץ. במידה ויש רצונות שלא התמלאו: הערות ל-`tradeoffs` עם הסיבה.
@@ -32,8 +33,8 @@ Rules:
 - Every traveler gets exactly one outbound ticket on the first day of the trip and exactly one return
   ticket on the last day. You may split the group between tickets.
 - Use only transport_id values from "options". Never invent a ticket, a time or a price.
-- A ticket can only be used on a day that is in its "days". Work out the day of the week of the first
-  and the last day of the trip before you choose.
+- A ticket can only be used on a day that is in its "days". "trip_days" gives every date of the trip
+  with its weekday, computed in code. Use those weekdays; never compute weekdays yourself.
 - In Israel there are no flights or buses on Shabbat (Saturday).
 - Only plan for the destination you were given.
 - Do not add up costs. The budget agent does that.

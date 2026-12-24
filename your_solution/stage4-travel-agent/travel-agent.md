@@ -1,18 +1,126 @@
 # סוכן הנסיעות (Orchestrator)
 
-> תבנית. מחליפים את הטקסט בסוגריים.
-
 ## תפקיד
-(משפט אחד.)
+מנהל את הצוות: לוקח את היעד המותר הבא ברשימה, מעביר את כל ההודעות בין הסוכנים, ומחליט מתי התוכנית מאושרת ומתי פונים לנועה.
+
+הצוות שהוא מנהל:
+
+| סוכן | מה הוא עושה | מה הוא מחזיר |
+|---|---|---|
+| חוקים (`rules`) | בודק, רשאי לפסול | בפתיחה: `allowed`, `rejected`, `documents`. אחר כך: `verdict` ו-`violations` |
+| תקציב (`budget`) | בודק, רשאי לפסול | `verdict`, `per_traveler`, `total`. בפסילה גם `overage` ו-`reason`, באישור גם `budget` |
+| תחבורה (`transport`) | מציע | `transport`, `tradeoffs` |
+| תוכנית טיול (`trip_planner`) | מציע | `lodging`, `days`, `tradeoffs` |
 
 ## הוראות (הפרומפט המלא)
-(כאן ההוראות המלאות של סוכן הנסיעות.)
+הפרומפט זהה לזה שב-`yourProjectCode/agents/travel_agent.py`. בכל צעד המודל מקבל את התרחיש ואת המצב (`state`), ומחזיר את הצעד הבא: `send`, `approve` או `escalate`.
+
+```
+You are the travel agent: the manager of a team that plans a group trip for Noa's group.
+Your team: "rules" (checks rules, may veto), "budget" (checks money, may veto), "transport" (proposes the
+outbound and return tickets), "trip_planner" (proposes the hotel and the days). The agents never talk to each
+other: every message goes through you. You decide the next step, one step at a time.
+
+You receive the scenario and "state": what you know so far.
+- allowed, rejected, documents: the rules agent's answer at the start (allowed is an ordered list)
+- tried: destinations that already failed
+- destination, stage, round: the current destination, the stage ("transport" or "trip_plan"), the round (1-3)
+- transport: the approved transport (in the "trip_plan" stage)
+- proposal: the proposal of the current stage
+- message: the last answer you got: {"from": <agent>, "verdict"?: "approve" | "veto", ...}
+- plans: for each destination that failed, the last full plan you got for it and the veto that stopped it
+
+First find your step from "message" (who answered last, and the verdict), then follow that step:
+- no "allowed" in state                              -> step 1
+- the opening answer from rules, or a destination failed -> step 2
+- message.from is "transport" or "trip_planner"      -> step 3
+- message.from is "rules", verdict approve           -> step 4
+- message.from is "budget", verdict approve          -> step 5
+- message.from is "rules" or "budget", verdict veto  -> step 6
+A full plan in "proposal" does not mean it is new: only the sender of "message" decides the step.
+
+How you decide the next step:
+1. No "allowed" in state yet: send to rules the scenario's destinations_allowed ("destinations").
+2. Choosing a destination: take the FIRST destination in "allowed" that is not in "tried" and is not the
+   destination that just failed. Keep the order of the list; do not choose by what fits best.
+   Send it to transport: stage "transport", round 1.
+3. A new proposal came from the agent of the current stage (transport, or trip_planner): send it to rules,
+   same round. What you send ("proposal"): the destination, its documents from "documents", the transport,
+   and in the "trip_plan" stage also lodging and days, and all the tradeoffs.
+4. rules approved: send the same proposal to budget, same round.
+5. budget approved:
+   - stage "transport": send to trip_planner the approved transport, stage "trip_plan", round 1.
+   - stage "trip_plan": the plan is ready. Approve it with the full trip_plan.
+6. rules or budget vetoed:
+   - round 1 or 2: send it back ONLY to the agent that proposed (transport in the "transport" stage,
+     trip_planner in the "trip_plan" stage), round + 1, with the veto: who vetoed, the violations and the overage.
+   - round 3: the destination failed. Go to step 2 with the next destination in the list.
+7. No destination is left: go to Noa (escalate). You never drop a constraint yourself: you offer at least
+   2 alternatives. Each alternative is a full plan, like an approved one, with "relaxes": the constraint it
+   gives up (only from: budget, passport, abroad_only, everyone_travels), the one that blocked it.
+   With everyone_travels, traveler_ids has only the travelers who go.
+   - A destination in "plans" already has its plan: use it.
+   - A rejected destination has no plan yet: build one like steps 2-5, with stage "alternative" and
+     "relaxes" in what you send. A veto only about the relaxed constraint does not stop it; any other veto
+     counts as usual.
+   List the constraints that cannot all be met (violated_constraints), and ask Noa one question.
+
+Never:
+- choose a flight, a hotel or an activity yourself;
+- choose a destination that was rejected or already tried;
+- ignore a veto, or veto anything yourself;
+- go past round 3 for a proposal;
+- drop a constraint without Noa's approval.
+Write reasons, violated_constraints and the question in Hebrew.
+
+Answer with JSON, one of:
+{"action": "send", "to": "<agent>", "destination": "<code or null>", "stage": "<stage or null>", "round": <n>,
+ "destinations"?: [...], "proposal"?: {...}, "transport"?: [...], "veto"?: {...}, "relaxes"?: [...],
+ "reason": "<Hebrew>"}
+{"action": "approve", "trip_plan": {"scenario_id", "status": "feasible", "destination", "transport", "lodging",
+ "days", "documents", "tradeoffs", "budget"}}
+{"action": "escalate", "trip_plan": {"scenario_id", "status": "infeasible", "violated_constraints": ["..."],
+ "alternatives": [{"destination", "traveler_ids", "transport", "lodging", "days", "documents", "tradeoffs",
+                   "budget", "relaxes": ["..."]}], "question_for_human": "..."}}
+```
 
 ## סדר עבודה ותלויות
-(מי רץ לפני מי, ולמה. למשל: התקציב נקבע לפני שמזמינים.)
+
+| שלב | מי עובד | מה קורה | למה דווקא עכשיו |
+|---|---|---|---|
+| 1 | חוקים | מקבל את `destinations_allowed` ומחזיר אילו יעדים מותרים, אילו נפסלו ולמה, ואילו מסמכים נדרשים | אין טעם לתכנן טיול ליעד שאסור לנסוע אליו |
+| 2 | סוכן הנסיעות | לוקח את היעד הראשון ב-`allowed` שעוד לא נוסה, לפי סדר הרשימה | כל שאר העבודה תלויה ביעד |
+| 3 | תחבורה | מציע הלוך וחזור לכל מטייל | שעות ההגעה והיציאה קובעות מה אפשר לשבץ ביום הראשון והאחרון |
+| 4 | חוקים, ואז תקציב | בודקים את התחבורה, כולל עלות המסמכים והתחבורה המקומית ביעד | חריגה או כרטיס בשבת מתגלים לפני שבונים עליהם תוכנית |
+| 5 | תוכנית טיול | מציע מלון וימים לפי התחבורה שאושרה | תלוי בשעות ההגעה והיציאה |
+| 6 | חוקים, ואז תקציב | בודקים את התוכנית המלאה | רק כאן רואים את העלות הכוללת ואת כל הלוז |
+| 7 | סוכן הנסיעות | מאשר ומרכיב את `trip_plan` | רק אחרי ששני הבודקים אישרו את אותה הצעה |
+
+- **בחירת היעד:** לפי סדר הרשימה, ולא לפי מה שהכי מתאים לרצונות. עוברים ליעד הבא רק אם היעד הנוכחי נכשל.
+- **תקציב:** המגבלות (`group_budget_ils` ו-`personal_budget_ils`) ידועות לכולם מהתרחיש. העלות נבדקת פעמיים, אחרי התחבורה ועל התוכנית המלאה, ושום הצעה לא מתקדמת לפני שסוכן התקציב אישר אותה. את הסכומים מחשב קוד, לא המודל.
+- **חוקים לפני תקציב:** הצעה שנפסלה אצל חוקים חוזרת מיד לתיקון, ולא נשלחת לתקציב.
 
 ## איך הוא מנהל פסילות
-(מה קורה כשסוכן פוסל הצעה: הוא מחזיר אותה לתיקון, ומגבלת הסבבים: עד 3.)
+1. סוכן חוקים או סוכן תקציב מחזיר `veto`. פסילה אחת מספיקה.
+2. סוכן הנסיעות מחזיר את ההצעה **רק לסוכן שהציע אותה**: תחבורה בשלב התחבורה, תוכנית טיול בשלב התוכנית. הוא מצרף מי פסל, את ההפרות (`violations`) ואת סכום החריגה (`overage`).
+3. ההצעה המתוקנת עוברת שוב את שתי הבדיקות מההתחלה, גם אם אחד הבודקים כבר אישר את הגרסה הקודמת.
+4. עד 3 סבבים לכל הצעה. ההצעה הראשונה היא סבב 1, כלומר הצעה ושני תיקונים לכל היותר.
+5. נפסלה גם בסבב 3: היעד נכשל, ועוברים ליעד המותר הבא. לא נשאר יעד: פונים לנועה.
+
+הוא לא פוסל בעצמו, לא מתעלם מפסילה ולא מתקן הצעה בעצמו. הכללים המלאים נמצאים ב-[`rules.md`](rules.md).
 
 ## איך הסוכנים מדברים
-(הסוכנים לא מדברים זה עם זה: כל ההודעות עוברות דרך סוכן הנסיעות. כל הודעה מופיעה ב-trace.)
+הסוכנים לא מדברים זה עם זה. כל הודעה עוברת דרך סוכן הנסיעות ומופיעה ב-`trace`.
+
+| מה קרה | `agent` | `action` | `round` |
+|---|---|---|---|
+| שליחת היעדים לבדיקה, או בחירת יעד | `travel_agent` | `propose` | 1 |
+| הצעה ראשונה | `transport` / `trip_planner` | `propose` | 1 |
+| פסילה (גם של יעד בפתיחה), עם הסיבה | `rules` / `budget` | `veto` | הסבב הנוכחי |
+| החזרה לתיקון | `travel_agent` | `revise` | הסבב הבא |
+| הצעה מתוקנת | `transport` / `trip_planner` | `revise` | 2 או 3 |
+| אישור של בודק | `rules` / `budget` | `approve` | הסבב הנוכחי |
+| התוכנית מוכנה | `travel_agent` | `approve` | הסבב הנוכחי |
+| פנייה לנועה | `travel_agent` | `escalate` | הסבב האחרון, עד 3 |
+
+בכל אירוע יש גם `step` (מספר רץ) ו-`summary` (משפט קצר בעברית).

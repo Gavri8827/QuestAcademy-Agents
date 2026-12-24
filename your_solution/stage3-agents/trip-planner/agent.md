@@ -5,6 +5,7 @@
 
 ## קלט
 התרחיש (`scenario`), היעד שנבחר, לוז התחבורה שאושר, וסיבת הפסילה וסכום החריגה אם יש (`veto`).
+בנוסף, הקוד מוסיף את `trip_days`: כל תאריכי הטיול עם היום בשבוע (`sun`, `mon`...), לבדיקת ימי פתיחה, שעות שישי וסגירה בשבת, כך שהמודל לא מחשב ימים בשבוע בעצמו.
 
 ## פלט (מובנה, כך שסוכן אחר יכול לצרוך)
 `{ "lodging": [...], "days": [...], "tradeoffs": [...] }`: `lodging` ו-`days` בפורמט של `trip_plan`, עם המחירים כפי שהם בקובץ. במידה ויש רצונות שלא התמלאו: הערות ל-`tradeoffs` עם הסיבה.
@@ -50,7 +51,8 @@ Rules:
   ticket plus the destination's transfer_min. Last day: nothing ends after the traveler must leave:
   the departure time of his return ticket, minus the waiting time (flight_checkin_buffer_min for a
   flight, bus_buffer_min for a bus) and minus transfer_min.
-- Work out the day of the week of every date of the trip before you check opening days.
+- "trip_days" gives every date of the trip with its weekday, computed in code. Use those weekdays
+  for opening days and hours_override; never compute weekdays yourself.
 - No traveler is in two activities at the same time.
 - Do not add up costs. The budget agent does that. Keep in mind the group budget and each
   personal_budget_ils: room prices are per room per night, activity prices are per person.
