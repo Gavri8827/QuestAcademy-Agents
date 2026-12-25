@@ -4,7 +4,7 @@
 #   propose(scenario, destination, veto=None) -> {"transport": [...], "tradeoffs": [...]}
 # Only ids that exist in transport.json. Never plans for another destination. Never sums costs.
 from agent_skeleton import ask_json
-from world import TRANSPORT, trip_dates
+from travel_data import TRANSPORT, trip_dates
 
 NAME = "transport"
 

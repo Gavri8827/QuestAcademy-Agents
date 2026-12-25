@@ -6,7 +6,7 @@
 # The model does the rest: compares the costs to the budgets, works out the overage and decides.
 # Never proposes an alternative, never looks for the cheapest plan, and never checks rules that are not about money.
 from agent_skeleton import ask_json
-from world import RULES, TRANSPORT, HOTELS, ACTIVITIES, date, trip_dates, destination
+from travel_data import RULES, TRANSPORT, HOTELS, ACTIVITIES, date, trip_dates, destination
 
 NAME = "budget"
 CATEGORIES = ["transport", "lodging", "activities", "documents", "local_transport"]

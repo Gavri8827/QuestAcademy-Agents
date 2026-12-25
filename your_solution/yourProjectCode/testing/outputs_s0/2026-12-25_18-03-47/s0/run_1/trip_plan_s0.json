@@ -1,0 +1,143 @@
+{
+  "scenario_id": "s0",
+  "status": "feasible",
+  "destination": "ETH",
+  "transport": [
+    {
+      "transport_id": "T-ETH-B1",
+      "date": "2027-03-14",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    },
+    {
+      "transport_id": "T-ETH-B2",
+      "date": "2027-03-18",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    }
+  ],
+  "lodging": [
+    {
+      "hotel_id": "H-ETH-1",
+      "check_in": "2027-03-14",
+      "check_out": "2027-03-18",
+      "rooms": [
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "noa",
+            "dana"
+          ]
+        },
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "itai",
+            "ran"
+          ]
+        },
+        {
+          "room_type": "single",
+          "traveler_ids": [
+            "yael"
+          ]
+        }
+      ]
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-03-14",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "14:00",
+          "end": "17:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-15",
+      "items": [
+        {
+          "activity_id": "A-ETH-02",
+          "start": "08:00",
+          "end": "13:00",
+          "traveler_ids": [
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-16",
+      "items": [
+        {
+          "activity_id": "A-ETH-08",
+          "start": "10:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-17",
+      "items": []
+    },
+    {
+      "date": "2027-03-18",
+      "items": []
+    }
+  ],
+  "documents": [],
+  "budget": {
+    "total": 13395
+  },
+  "tradeoffs": []
+}

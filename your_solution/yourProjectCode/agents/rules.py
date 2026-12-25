@@ -7,7 +7,7 @@
 # Never proposes an alternative, never counts money, never vetoes without naming a rule,
 # and never vetoes because a wish was not met.
 from agent_skeleton import ask_json
-from world import RULES, TRANSPORT, date
+from travel_data import RULES, TRANSPORT, date
 
 NAME = "rules"
 

@@ -40,6 +40,7 @@ outbound and return tickets), "trip_planner" (proposes the hotel and the days). 
 other: every message goes through you. You decide the next step, one step at a time.
 
 You receive the scenario and "state": what you know so far.
+Destination names in Hebrew: ETH = אילת (Eilat, Israel), ATH = אתונה, LON = לונדון. Always use these names in your Hebrew text.
 - allowed, rejected, documents: the rules agent's answer at the start (allowed is an ordered list)
 - tried: destinations that already failed
 - destination, stage, round: the current destination, the stage ("transport", "trip_plan" or "alternative"),

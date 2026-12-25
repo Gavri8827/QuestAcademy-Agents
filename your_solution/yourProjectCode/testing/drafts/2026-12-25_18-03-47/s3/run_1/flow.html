@@ -1,0 +1,3050 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>ריצה s3</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 24px; }
+.diagram { overflow-x: auto; border: 1px solid #ddd; padding: 8px; text-align: center; }
+.note { background: #FFF4D6; border: 1px solid #E0B84C; padding: 8px 12px; border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; }
+td, th { border-bottom: 1px solid #e5e5e5; padding: 6px 8px; text-align: right; vertical-align: top; }
+tr.veto td, tr.error td { background: #FFE8E8; }
+tr.approve td { background: #EEF9F1; }
+tr.send td { background: #F1F3FA; }
+tr.escalate td { background: #F3EDFA; }
+summary { cursor: pointer; }
+.io { display: flex; gap: 12px; } .io > div { flex: 1; min-width: 0; }
+pre[dir=ltr] { background: #f6f6f6; padding: 8px; overflow: auto; max-height: 480px; font-size: 12px; text-align: left; }
+details.box { border: 1px solid #ddd; border-radius: 6px; margin: 8px 0; padding: 6px 10px; }
+.err { color: #b00020; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, flowchart: { htmlLabels: true, useMaxWidth: false, nodeSpacing: 70, rankSpacing: 180 } });</script>
+</head><body>
+<h1>ריצה של s3</h1>
+<p><b>תוצאה:</b> feasible | ETH | סה&quot;כ 15905 ₪</p>
+<h2>תרשים הריצה</h2><p>כל סוכן מופיע פעם אחת. על כל חץ כתובים מספרי הצעדים שעברו בו, לפי הסדר (הפירוט המלא בטבלה למטה): כל שורה על חץ היא הודעה של סוכן הנסיעות ⇄ התשובה שקיבל. ✓ אישור, ✗ וטו.</p>
+<div class="diagram" dir="ltr"><pre class="mermaid">flowchart LR
+    T[&quot;‏תחבורה&lt;br/&gt;‏מציע כרטיסים&quot;]:::propose
+    P[&quot;‏תוכנית טיול&lt;br/&gt;‏מציע מלון וימים&quot;]:::propose
+    TA{{&quot;‏סוכן הנסיעות&lt;br/&gt;‏המנהל&quot;}}:::manager
+    R[&quot;‏חוקים&lt;br/&gt;‏בודק, רשאי לפסול&quot;]:::check
+    B[&quot;‏תקציב&lt;br/&gt;‏בודק, רשאי לפסול&quot;]:::check
+    TA &lt;--&gt;|&quot;‏(1) סבב 1 ⇄ (2) ✓ אישר&lt;br/&gt;‏(5) סבב 1 ⇄ (6) ✓ אישר&lt;br/&gt;‏(11) סבב 1 ⇄ (12) ✓ אישר&quot;| R
+    TA &lt;--&gt;|&quot;‏(3) סבב 1 ⇄ (4) הצעה&quot;| T
+    TA &lt;--&gt;|&quot;‏(7) סבב 1 ⇄ (8) ✓ אישר&lt;br/&gt;‏(13) סבב 1 ⇄ (14) ✓ אישר&quot;| B
+    TA &lt;--&gt;|&quot;‏(9) סבב 1 ⇄ (10) הצעה&quot;| P
+    OK([&quot;‏(15) התוכנית מאושרת: ETH&quot;]):::good
+    TA ==&gt; OK
+    classDef manager fill:#252C52,color:#ffffff,stroke:#252C52
+    classDef propose fill:#D6E4FF,color:#111111,stroke:#4A6FB5
+    classDef check fill:#FFE3C2,color:#111111,stroke:#C77A1E
+    classDef good fill:#CDEFD8,color:#111111,stroke:#1A7F4B
+    classDef human fill:#E6DAF5,color:#111111,stroke:#6B3FA0
+    classDef bad fill:#FFD6D6,color:#111111,stroke:#B3261E</pre></div>
+<h2>כל הצעדים</h2><p>לחצו על שורה כדי לראות מה נשלח ומה חזר.</p>
+<table><tr><th>#</th><th>מ</th><th>אל</th><th>סבב</th><th>מה קרה</th></tr>
+<tr class="send"><td>1</td><td>סוכן הנסיעות</td><td>חוקים</td><td>1</td><td><details><summary>שולח: יש לבדוק את הכללים והמסמכים הנדרשים לכל היעדים האפשריים.</summary><div class="io"><div><b>קיבל</b><pre dir="ltr">{
+  &quot;state&quot;: {
+    &quot;tried&quot;: [],
+    &quot;plans&quot;: {}
+  }
+}</pre></div><div><b>החזיר</b><pre dir="ltr">{
+  &quot;action&quot;: &quot;send&quot;,
+  &quot;to&quot;: &quot;rules&quot;,
+  &quot;destination&quot;: null,
+  &quot;stage&quot;: null,
+  &quot;round&quot;: 1,
+  &quot;destinations&quot;: [
+    &quot;ETH&quot;,
+    &quot;ATH&quot;,
+    &quot;LON&quot;
+  ],
+  &quot;reason&quot;: &quot;יש לבדוק את הכללים והמסמכים הנדרשים לכל היעדים האפשריים.&quot;
+}</pre></div></div></details></td></tr>
+<tr class="approve"><td>2</td><td>חוקים</td><td>סוכן הנסיעות</td><td></td><td><details><summary>מותרים: ETH, LON. נפסלו: ATH (תוקף דרכון)</summary><div class="io"><div><b>קיבל</b><pre dir="ltr">{
+  &quot;destinations&quot;: [
+    &quot;ETH&quot;,
+    &quot;ATH&quot;,
+    &quot;LON&quot;
+  ]
+}</pre></div><div><b>החזיר</b><pre dir="ltr">{
+  &quot;allowed&quot;: [
+    &quot;ETH&quot;,
+    &quot;LON&quot;
+  ],
+  &quot;rejected&quot;: [
+    {
+      &quot;destination&quot;: &quot;ATH&quot;,
+      &quot;reason&quot;: &quot;תוקף דרכון&quot;,
+      &quot;detail&quot;: &quot;הדרכון של יעל תקף עד 20.05.2027, אך נדרש שיהיה תקף לפחות עד 25.06.2027 (שלושה חודשים לאחר סוף הטיול).&quot;
+    }
+  ],
+  &quot;documents&quot;: {
+    &quot;ETH&quot;: [],
+    &quot;LON&quot;: [
+      {
+        &quot;doc_id&quot;: &quot;DOC-UK-ETA&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ]
+      }
+    ]
+  }
+}</pre></div></div></details></td></tr>
+<tr class="send"><td>3</td><td>סוכן הנסיעות</td><td>תחבורה</td><td>1</td><td><details><summary>שולח ETH: לפי סדר היעדים שאושרו, נתחיל באילת.</summary><div class="io"><div><b>קיבל</b><pre dir="ltr">{
+  &quot;state&quot;: {
+    &quot;tried&quot;: [],
+    &quot;plans&quot;: {},
+    &quot;round&quot;: 1,
+    &quot;message&quot;: {
+      &quot;from&quot;: &quot;rules&quot;,
+      &quot;allowed&quot;: [
+        &quot;ETH&quot;,
+        &quot;LON&quot;
+      ],
+      &quot;rejected&quot;: [
+        {
+          &quot;destination&quot;: &quot;ATH&quot;,
+          &quot;reason&quot;: &quot;תוקף דרכון&quot;,
+          &quot;detail&quot;: &quot;הדרכון של יעל תקף עד 20.05.2027, אך נדרש שיהיה תקף לפחות עד 25.06.2027 (שלושה חודשים לאחר סוף הטיול).&quot;
+        }
+      ],
+      &quot;documents&quot;: {
+        &quot;ETH&quot;: [],
+        &quot;LON&quot;: [
+          {
+            &quot;doc_id&quot;: &quot;DOC-UK-ETA&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ]
+          }
+        ]
+      }
+    },
+    &quot;allowed&quot;: [
+      &quot;ETH&quot;,
+      &quot;LON&quot;
+    ],
+    &quot;rejected&quot;: [
+      {
+        &quot;destination&quot;: &quot;ATH&quot;,
+        &quot;reason&quot;: &quot;תוקף דרכון&quot;,
+        &quot;detail&quot;: &quot;הדרכון של יעל תקף עד 20.05.2027, אך נדרש שיהיה תקף לפחות עד 25.06.2027 (שלושה חודשים לאחר סוף הטיול).&quot;
+      }
+    ],
+    &quot;documents&quot;: {
+      &quot;ETH&quot;: [],
+      &quot;LON&quot;: [
+        {
+          &quot;doc_id&quot;: &quot;DOC-UK-ETA&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        }
+      ]
+    }
+  }
+}</pre></div><div><b>החזיר</b><pre dir="ltr">{
+  &quot;action&quot;: &quot;send&quot;,
+  &quot;to&quot;: &quot;transport&quot;,
+  &quot;destination&quot;: &quot;ETH&quot;,
+  &quot;stage&quot;: &quot;transport&quot;,
+  &quot;round&quot;: 1,
+  &quot;reason&quot;: &quot;לפי סדר היעדים שאושרו, נתחיל באילת.&quot;
+}</pre></div></div></details></td></tr>
+<tr class="propose"><td>4</td><td>תחבורה</td><td>סוכן הנסיעות</td><td></td><td><details><summary>הציע: T-ETH-B1, T-ETH-B2</summary><div class="io"><div><b>קיבל</b><pre dir="ltr">{
+  &quot;destination&quot;: &quot;ETH&quot;,
+  &quot;veto&quot;: null
+}</pre></div><div><b>החזיר</b><pre dir="ltr">{
+  &quot;transport&quot;: [
+    {
+      &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+      &quot;date&quot;: &quot;2027-03-21&quot;,
+      &quot;traveler_ids&quot;: [
+        &quot;noa&quot;,
+        &quot;dana&quot;,
+        &quot;itai&quot;,
+        &quot;ran&quot;,
+        &quot;yael&quot;
+      ],
+      &quot;price_pp&quot;: 120
+    },
+    {
+      &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+      &quot;date&quot;: &quot;2027-03-25&quot;,
+      &quot;traveler_ids&quot;: [
+        &quot;noa&quot;,
+        &quot;dana&quot;,
+        &quot;itai&quot;,
+        &quot;ran&quot;,
+        &quot;yael&quot;
+      ],
+      &quot;price_pp&quot;: 120
+    }
+  ],
+  &quot;tradeoffs&quot;: []
+}</pre></div></div></details></td></tr>
+<tr class="send"><td>5</td><td>סוכן הנסיעות</td><td>חוקים</td><td>1</td><td><details><summary>שולח ETH: העברתי את הצעת התחבורה לאילת לבדיקת הכללים.</summary><div class="io"><div><b>קיבל</b><pre dir="ltr">{
+  &quot;state&quot;: {
+    &quot;tried&quot;: [],
+    &quot;plans&quot;: {},
+    &quot;round&quot;: 1,
+    &quot;message&quot;: {
+      &quot;from&quot;: &quot;transport&quot;,
+      &quot;transport&quot;: [
+        {
+          &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+          &quot;date&quot;: &quot;2027-03-21&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ],
+          &quot;price_pp&quot;: 120
+        },
+        {
+          &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+          &quot;date&quot;: &quot;2027-03-25&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ],
+          &quot;price_pp&quot;: 120
+        }
+      ],
+      &quot;tradeoffs&quot;: []
+    },
+    &quot;allowed&quot;: [
+      &quot;ETH&quot;,
+      &quot;LON&quot;
+    ],
+    &quot;rejected&quot;: [
+      {
+        &quot;destination&quot;: &quot;ATH&quot;,
+        &quot;reason&quot;: &quot;תוקף דרכון&quot;,
+        &quot;detail&quot;: &quot;הדרכון של יעל תקף עד 20.05.2027, אך נדרש שיהיה תקף לפחות עד 25.06.2027 (שלושה חודשים לאחר סוף הטיול).&quot;
+      }
+    ],
+    &quot;documents&quot;: {
+      &quot;ETH&quot;: [],
+      &quot;LON&quot;: [
+        {
+          &quot;doc_id&quot;: &quot;DOC-UK-ETA&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        }
+      ]
+    },
+    &quot;destination&quot;: &quot;ETH&quot;,
+    &quot;stage&quot;: &quot;transport&quot;
+  }
+}</pre></div><div><b>החזיר</b><pre dir="ltr">{
+  &quot;action&quot;: &quot;send&quot;,
+  &quot;to&quot;: &quot;rules&quot;,
+  &quot;destination&quot;: &quot;ETH&quot;,
+  &quot;stage&quot;: &quot;transport&quot;,
+  &quot;round&quot;: 1,
+  &quot;proposal&quot;: {
+    &quot;destination&quot;: &quot;ETH&quot;,
+    &quot;documents&quot;: [],
+    &quot;transport&quot;: [
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+        &quot;date&quot;: &quot;2027-03-21&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      },
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+        &quot;date&quot;: &quot;2027-03-25&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      }
+    ],
+    &quot;tradeoffs&quot;: []
+  },
+  &quot;reason&quot;: &quot;העברתי את הצעת התחבורה לאילת לבדיקת הכללים.&quot;
+}</pre></div></div></details></td></tr>
+<tr class="approve"><td>6</td><td>חוקים</td><td>סוכן הנסיעות</td><td></td><td><details><summary>✓ אישר</summary><div class="io"><div><b>קיבל</b><pre dir="ltr">{
+  &quot;destination&quot;: &quot;ETH&quot;,
+  &quot;proposal&quot;: {
+    &quot;destination&quot;: &quot;ETH&quot;,
+    &quot;documents&quot;: [],
+    &quot;transport&quot;: [
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+        &quot;date&quot;: &quot;2027-03-21&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      },
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+        &quot;date&quot;: &quot;2027-03-25&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      }
+    ],
+    &quot;tradeoffs&quot;: []
+  }
+}</pre></div><div><b>החזיר</b><pre dir="ltr">{
+  &quot;verdict&quot;: &quot;approve&quot;,
+  &quot;violations&quot;: []
+}</pre></div></div></details></td></tr>
+<tr class="send"><td>7</td><td>סוכן הנסיעות</td><td>תקציב</td><td>1</td><td><details><summary>שולח ETH: הכללים אישרו את הצעת התחבורה לאילת; מעבירה אותה לבדיקת התקציב.</summary><div class="io"><div><b>קיבל</b><pre dir="ltr">{
+  &quot;state&quot;: {
+    &quot;tried&quot;: [],
+    &quot;plans&quot;: {},
+    &quot;round&quot;: 1,
+    &quot;message&quot;: {
+      &quot;from&quot;: &quot;rules&quot;,
+      &quot;verdict&quot;: &quot;approve&quot;,
+      &quot;violations&quot;: []
+    },
+    &quot;allowed&quot;: [
+      &quot;ETH&quot;,
+      &quot;LON&quot;
+    ],
+    &quot;rejected&quot;: [
+      {
+        &quot;destination&quot;: &quot;ATH&quot;,
+        &quot;reason&quot;: &quot;תוקף דרכון&quot;,
+        &quot;detail&quot;: &quot;הדרכון של יעל תקף עד 20.05.2027, אך נדרש שיהיה תקף לפחות עד 25.06.2027 (שלושה חודשים לאחר סוף הטיול).&quot;
+      }
+    ],
+    &quot;documents&quot;: {
+      &quot;ETH&quot;: [],
+      &quot;LON&quot;: [
+        {
+          &quot;doc_id&quot;: &quot;DOC-UK-ETA&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        }
+      ]
+    },
+    &quot;destination&quot;: &quot;ETH&quot;,
+    &quot;stage&quot;: &quot;transport&quot;,
+    &quot;proposal&quot;: {
+      &quot;destination&quot;: &quot;ETH&quot;,
+      &quot;documents&quot;: [],
+      &quot;transport&quot;: [
+        {
+          &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+          &quot;date&quot;: &quot;2027-03-21&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ],
+          &quot;price_pp&quot;: 120
+        },
+        {
+          &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+          &quot;date&quot;: &quot;2027-03-25&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ],
+          &quot;price_pp&quot;: 120
+        }
+      ],
+      &quot;tradeoffs&quot;: []
+    }
+  }
+}</pre></div><div><b>החזיר</b><pre dir="ltr">{
+  &quot;action&quot;: &quot;send&quot;,
+  &quot;to&quot;: &quot;budget&quot;,
+  &quot;destination&quot;: &quot;ETH&quot;,
+  &quot;stage&quot;: &quot;transport&quot;,
+  &quot;round&quot;: 1,
+  &quot;proposal&quot;: {
+    &quot;destination&quot;: &quot;ETH&quot;,
+    &quot;documents&quot;: [],
+    &quot;transport&quot;: [
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+        &quot;date&quot;: &quot;2027-03-21&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      },
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+        &quot;date&quot;: &quot;2027-03-25&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      }
+    ],
+    &quot;tradeoffs&quot;: []
+  },
+  &quot;reason&quot;: &quot;הכללים אישרו את הצעת התחבורה לאילת; מעבירה אותה לבדיקת התקציב.&quot;
+}</pre></div></div></details></td></tr>
+<tr class="approve"><td>8</td><td>תקציב</td><td>סוכן הנסיעות</td><td></td><td><details><summary>✓ אישר (סה&quot;כ 1200 ₪)</summary><div class="io"><div><b>קיבל</b><pre dir="ltr">{
+  &quot;destination&quot;: &quot;ETH&quot;,
+  &quot;proposal&quot;: {
+    &quot;destination&quot;: &quot;ETH&quot;,
+    &quot;documents&quot;: [],
+    &quot;transport&quot;: [
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+        &quot;date&quot;: &quot;2027-03-21&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      },
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+        &quot;date&quot;: &quot;2027-03-25&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      }
+    ],
+    &quot;tradeoffs&quot;: []
+  }
+}</pre></div><div><b>החזיר</b><pre dir="ltr">{
+  &quot;verdict&quot;: &quot;approve&quot;,
+  &quot;per_traveler&quot;: {
+    &quot;noa&quot;: 240,
+    &quot;dana&quot;: 240,
+    &quot;itai&quot;: 240,
+    &quot;ran&quot;: 240,
+    &quot;yael&quot;: 240
+  },
+  &quot;total&quot;: 1200,
+  &quot;budget&quot;: {
+    &quot;total&quot;: 1200,
+    &quot;by_category&quot;: {
+      &quot;transport&quot;: 1200,
+      &quot;lodging&quot;: 0,
+      &quot;activities&quot;: 0,
+      &quot;documents&quot;: 0,
+      &quot;local_transport&quot;: 0
+    }
+  }
+}</pre></div></div></details></td></tr>
+<tr class="send"><td>9</td><td>סוכן הנסיעות</td><td>תוכנית טיול</td><td>1</td><td><details><summary>שולח ETH: התחבורה לאילת אושרה על ידי התקציב. נא להציע לינה ותוכנית לימים עבור הקבוצה, תוך התחשבות באילוצים ובבקשות של המטיילים.</summary><div class="io"><div><b>קיבל</b><pre dir="ltr">{
+  &quot;state&quot;: {
+    &quot;tried&quot;: [],
+    &quot;plans&quot;: {},
+    &quot;round&quot;: 1,
+    &quot;message&quot;: {
+      &quot;from&quot;: &quot;budget&quot;,
+      &quot;verdict&quot;: &quot;approve&quot;,
+      &quot;per_traveler&quot;: {
+        &quot;noa&quot;: 240,
+        &quot;dana&quot;: 240,
+        &quot;itai&quot;: 240,
+        &quot;ran&quot;: 240,
+        &quot;yael&quot;: 240
+      },
+      &quot;total&quot;: 1200,
+      &quot;budget&quot;: {
+        &quot;total&quot;: 1200,
+        &quot;by_category&quot;: {
+          &quot;transport&quot;: 1200,
+          &quot;lodging&quot;: 0,
+          &quot;activities&quot;: 0,
+          &quot;documents&quot;: 0,
+          &quot;local_transport&quot;: 0
+        }
+      }
+    },
+    &quot;allowed&quot;: [
+      &quot;ETH&quot;,
+      &quot;LON&quot;
+    ],
+    &quot;rejected&quot;: [
+      {
+        &quot;destination&quot;: &quot;ATH&quot;,
+        &quot;reason&quot;: &quot;תוקף דרכון&quot;,
+        &quot;detail&quot;: &quot;הדרכון של יעל תקף עד 20.05.2027, אך נדרש שיהיה תקף לפחות עד 25.06.2027 (שלושה חודשים לאחר סוף הטיול).&quot;
+      }
+    ],
+    &quot;documents&quot;: {
+      &quot;ETH&quot;: [],
+      &quot;LON&quot;: [
+        {
+          &quot;doc_id&quot;: &quot;DOC-UK-ETA&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        }
+      ]
+    },
+    &quot;destination&quot;: &quot;ETH&quot;,
+    &quot;stage&quot;: &quot;transport&quot;,
+    &quot;proposal&quot;: {
+      &quot;destination&quot;: &quot;ETH&quot;,
+      &quot;documents&quot;: [],
+      &quot;transport&quot;: [
+        {
+          &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+          &quot;date&quot;: &quot;2027-03-21&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ],
+          &quot;price_pp&quot;: 120
+        },
+        {
+          &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+          &quot;date&quot;: &quot;2027-03-25&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ],
+          &quot;price_pp&quot;: 120
+        }
+      ],
+      &quot;tradeoffs&quot;: []
+    }
+  }
+}</pre></div><div><b>החזיר</b><pre dir="ltr">{
+  &quot;action&quot;: &quot;send&quot;,
+  &quot;to&quot;: &quot;trip_planner&quot;,
+  &quot;destination&quot;: &quot;ETH&quot;,
+  &quot;stage&quot;: &quot;trip_plan&quot;,
+  &quot;round&quot;: 1,
+  &quot;transport&quot;: [
+    {
+      &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+      &quot;date&quot;: &quot;2027-03-21&quot;,
+      &quot;traveler_ids&quot;: [
+        &quot;noa&quot;,
+        &quot;dana&quot;,
+        &quot;itai&quot;,
+        &quot;ran&quot;,
+        &quot;yael&quot;
+      ],
+      &quot;price_pp&quot;: 120
+    },
+    {
+      &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+      &quot;date&quot;: &quot;2027-03-25&quot;,
+      &quot;traveler_ids&quot;: [
+        &quot;noa&quot;,
+        &quot;dana&quot;,
+        &quot;itai&quot;,
+        &quot;ran&quot;,
+        &quot;yael&quot;
+      ],
+      &quot;price_pp&quot;: 120
+    }
+  ],
+  &quot;reason&quot;: &quot;התחבורה לאילת אושרה על ידי התקציב. נא להציע לינה ותוכנית לימים עבור הקבוצה, תוך התחשבות באילוצים ובבקשות של המטיילים.&quot;
+}</pre></div></div></details></td></tr>
+<tr class="propose"><td>10</td><td>תוכנית טיול</td><td>סוכן הנסיעות</td><td></td><td><details><summary>הציע: מלון H-ETH-1, 9 פעילויות</summary><div class="io"><div><b>קיבל</b><pre dir="ltr">{
+  &quot;destination&quot;: &quot;ETH&quot;,
+  &quot;transport&quot;: [
+    {
+      &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+      &quot;date&quot;: &quot;2027-03-21&quot;,
+      &quot;traveler_ids&quot;: [
+        &quot;noa&quot;,
+        &quot;dana&quot;,
+        &quot;itai&quot;,
+        &quot;ran&quot;,
+        &quot;yael&quot;
+      ],
+      &quot;price_pp&quot;: 120
+    },
+    {
+      &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+      &quot;date&quot;: &quot;2027-03-25&quot;,
+      &quot;traveler_ids&quot;: [
+        &quot;noa&quot;,
+        &quot;dana&quot;,
+        &quot;itai&quot;,
+        &quot;ran&quot;,
+        &quot;yael&quot;
+      ],
+      &quot;price_pp&quot;: 120
+    }
+  ],
+  &quot;veto&quot;: null
+}</pre></div><div><b>החזיר</b><pre dir="ltr">{
+  &quot;lodging&quot;: [
+    {
+      &quot;hotel_id&quot;: &quot;H-ETH-1&quot;,
+      &quot;check_in&quot;: &quot;2027-03-21&quot;,
+      &quot;check_out&quot;: &quot;2027-03-25&quot;,
+      &quot;rooms&quot;: [
+        {
+          &quot;room_type&quot;: &quot;double&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;
+          ],
+          &quot;room_price_per_night&quot;: 900
+        },
+        {
+          &quot;room_type&quot;: &quot;double&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;itai&quot;,
+            &quot;ran&quot;
+          ],
+          &quot;room_price_per_night&quot;: 900
+        },
+        {
+          &quot;room_type&quot;: &quot;single&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;yael&quot;
+          ],
+          &quot;room_price_per_night&quot;: 600
+        }
+      ]
+    }
+  ],
+  &quot;days&quot;: [
+    {
+      &quot;date&quot;: &quot;2027-03-21&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-04&quot;,
+          &quot;start&quot;: &quot;17:00&quot;,
+          &quot;end&quot;: &quot;19:00&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ],
+          &quot;price_pp&quot;: 120
+        },
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+          &quot;start&quot;: &quot;20:30&quot;,
+          &quot;end&quot;: &quot;23:30&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;itai&quot;
+          ],
+          &quot;price_pp&quot;: 90
+        }
+      ]
+    },
+    {
+      &quot;date&quot;: &quot;2027-03-22&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-01&quot;,
+          &quot;start&quot;: &quot;09:00&quot;,
+          &quot;end&quot;: &quot;12:00&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ],
+          &quot;price_pp&quot;: 45
+        },
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+          &quot;start&quot;: &quot;12:30&quot;,
+          &quot;end&quot;: &quot;14:00&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ],
+          &quot;price_pp&quot;: 140
+        },
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+          &quot;start&quot;: &quot;15:00&quot;,
+          &quot;end&quot;: &quot;17:00&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ],
+          &quot;price_pp&quot;: 160
+        }
+      ]
+    },
+    {
+      &quot;date&quot;: &quot;2027-03-23&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-02&quot;,
+          &quot;start&quot;: &quot;08:00&quot;,
+          &quot;end&quot;: &quot;13:00&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ],
+          &quot;price_pp&quot;: 220
+        },
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+          &quot;start&quot;: &quot;20:30&quot;,
+          &quot;end&quot;: &quot;23:30&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;itai&quot;
+          ],
+          &quot;price_pp&quot;: 90
+        }
+      ]
+    },
+    {
+      &quot;date&quot;: &quot;2027-03-24&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+          &quot;start&quot;: &quot;10:00&quot;,
+          &quot;end&quot;: &quot;12:00&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ],
+          &quot;price_pp&quot;: 160
+        },
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+          &quot;start&quot;: &quot;12:30&quot;,
+          &quot;end&quot;: &quot;14:00&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ],
+          &quot;price_pp&quot;: 140
+        }
+      ]
+    },
+    {
+      &quot;date&quot;: &quot;2027-03-25&quot;,
+      &quot;items&quot;: []
+    }
+  ],
+  &quot;tradeoffs&quot;: []
+}</pre></div></div></details></td></tr>
+<tr class="send"><td>11</td><td>סוכן הנסיעות</td><td>חוקים</td><td>1</td><td><details><summary>שולח ETH: העברתי את ההצעה המלאה לאישור הכללים עבור אילת.</summary><div class="io"><div><b>קיבל</b><pre dir="ltr">{
+  &quot;state&quot;: {
+    &quot;tried&quot;: [],
+    &quot;plans&quot;: {},
+    &quot;round&quot;: 1,
+    &quot;message&quot;: {
+      &quot;from&quot;: &quot;trip_planner&quot;,
+      &quot;lodging&quot;: [
+        {
+          &quot;hotel_id&quot;: &quot;H-ETH-1&quot;,
+          &quot;check_in&quot;: &quot;2027-03-21&quot;,
+          &quot;check_out&quot;: &quot;2027-03-25&quot;,
+          &quot;rooms&quot;: [
+            {
+              &quot;room_type&quot;: &quot;double&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;
+              ],
+              &quot;room_price_per_night&quot;: 900
+            },
+            {
+              &quot;room_type&quot;: &quot;double&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;itai&quot;,
+                &quot;ran&quot;
+              ],
+              &quot;room_price_per_night&quot;: 900
+            },
+            {
+              &quot;room_type&quot;: &quot;single&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;yael&quot;
+              ],
+              &quot;room_price_per_night&quot;: 600
+            }
+          ]
+        }
+      ],
+      &quot;days&quot;: [
+        {
+          &quot;date&quot;: &quot;2027-03-21&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-04&quot;,
+              &quot;start&quot;: &quot;17:00&quot;,
+              &quot;end&quot;: &quot;19:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 120
+            },
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+              &quot;start&quot;: &quot;20:30&quot;,
+              &quot;end&quot;: &quot;23:30&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;itai&quot;
+              ],
+              &quot;price_pp&quot;: 90
+            }
+          ]
+        },
+        {
+          &quot;date&quot;: &quot;2027-03-22&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-01&quot;,
+              &quot;start&quot;: &quot;09:00&quot;,
+              &quot;end&quot;: &quot;12:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 45
+            },
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+              &quot;start&quot;: &quot;12:30&quot;,
+              &quot;end&quot;: &quot;14:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 140
+            },
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+              &quot;start&quot;: &quot;15:00&quot;,
+              &quot;end&quot;: &quot;17:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 160
+            }
+          ]
+        },
+        {
+          &quot;date&quot;: &quot;2027-03-23&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-02&quot;,
+              &quot;start&quot;: &quot;08:00&quot;,
+              &quot;end&quot;: &quot;13:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 220
+            },
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+              &quot;start&quot;: &quot;20:30&quot;,
+              &quot;end&quot;: &quot;23:30&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;itai&quot;
+              ],
+              &quot;price_pp&quot;: 90
+            }
+          ]
+        },
+        {
+          &quot;date&quot;: &quot;2027-03-24&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+              &quot;start&quot;: &quot;10:00&quot;,
+              &quot;end&quot;: &quot;12:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 160
+            },
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+              &quot;start&quot;: &quot;12:30&quot;,
+              &quot;end&quot;: &quot;14:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 140
+            }
+          ]
+        },
+        {
+          &quot;date&quot;: &quot;2027-03-25&quot;,
+          &quot;items&quot;: []
+        }
+      ],
+      &quot;tradeoffs&quot;: []
+    },
+    &quot;allowed&quot;: [
+      &quot;ETH&quot;,
+      &quot;LON&quot;
+    ],
+    &quot;rejected&quot;: [
+      {
+        &quot;destination&quot;: &quot;ATH&quot;,
+        &quot;reason&quot;: &quot;תוקף דרכון&quot;,
+        &quot;detail&quot;: &quot;הדרכון של יעל תקף עד 20.05.2027, אך נדרש שיהיה תקף לפחות עד 25.06.2027 (שלושה חודשים לאחר סוף הטיול).&quot;
+      }
+    ],
+    &quot;documents&quot;: {
+      &quot;ETH&quot;: [],
+      &quot;LON&quot;: [
+        {
+          &quot;doc_id&quot;: &quot;DOC-UK-ETA&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        }
+      ]
+    },
+    &quot;destination&quot;: &quot;ETH&quot;,
+    &quot;stage&quot;: &quot;trip_plan&quot;,
+    &quot;proposal&quot;: {
+      &quot;destination&quot;: &quot;ETH&quot;,
+      &quot;documents&quot;: [],
+      &quot;transport&quot;: [
+        {
+          &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+          &quot;date&quot;: &quot;2027-03-21&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ],
+          &quot;price_pp&quot;: 120
+        },
+        {
+          &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+          &quot;date&quot;: &quot;2027-03-25&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ],
+          &quot;price_pp&quot;: 120
+        }
+      ],
+      &quot;tradeoffs&quot;: []
+    },
+    &quot;transport&quot;: [
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+        &quot;date&quot;: &quot;2027-03-21&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      },
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+        &quot;date&quot;: &quot;2027-03-25&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      }
+    ]
+  }
+}</pre></div><div><b>החזיר</b><pre dir="ltr">{
+  &quot;action&quot;: &quot;send&quot;,
+  &quot;to&quot;: &quot;rules&quot;,
+  &quot;destination&quot;: &quot;ETH&quot;,
+  &quot;stage&quot;: &quot;trip_plan&quot;,
+  &quot;round&quot;: 1,
+  &quot;proposal&quot;: {
+    &quot;destination&quot;: &quot;ETH&quot;,
+    &quot;documents&quot;: [],
+    &quot;transport&quot;: [
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+        &quot;date&quot;: &quot;2027-03-21&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      },
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+        &quot;date&quot;: &quot;2027-03-25&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      }
+    ],
+    &quot;lodging&quot;: [
+      {
+        &quot;hotel_id&quot;: &quot;H-ETH-1&quot;,
+        &quot;check_in&quot;: &quot;2027-03-21&quot;,
+        &quot;check_out&quot;: &quot;2027-03-25&quot;,
+        &quot;rooms&quot;: [
+          {
+            &quot;room_type&quot;: &quot;double&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;
+            ],
+            &quot;room_price_per_night&quot;: 900
+          },
+          {
+            &quot;room_type&quot;: &quot;double&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;itai&quot;,
+              &quot;ran&quot;
+            ],
+            &quot;room_price_per_night&quot;: 900
+          },
+          {
+            &quot;room_type&quot;: &quot;single&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;yael&quot;
+            ],
+            &quot;room_price_per_night&quot;: 600
+          }
+        ]
+      }
+    ],
+    &quot;days&quot;: [
+      {
+        &quot;date&quot;: &quot;2027-03-21&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-04&quot;,
+            &quot;start&quot;: &quot;17:00&quot;,
+            &quot;end&quot;: &quot;19:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 120
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+            &quot;start&quot;: &quot;20:30&quot;,
+            &quot;end&quot;: &quot;23:30&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;itai&quot;
+            ],
+            &quot;price_pp&quot;: 90
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-22&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-01&quot;,
+            &quot;start&quot;: &quot;09:00&quot;,
+            &quot;end&quot;: &quot;12:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 45
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+            &quot;start&quot;: &quot;12:30&quot;,
+            &quot;end&quot;: &quot;14:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 140
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+            &quot;start&quot;: &quot;15:00&quot;,
+            &quot;end&quot;: &quot;17:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 160
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-23&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-02&quot;,
+            &quot;start&quot;: &quot;08:00&quot;,
+            &quot;end&quot;: &quot;13:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 220
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+            &quot;start&quot;: &quot;20:30&quot;,
+            &quot;end&quot;: &quot;23:30&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;itai&quot;
+            ],
+            &quot;price_pp&quot;: 90
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-24&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+            &quot;start&quot;: &quot;10:00&quot;,
+            &quot;end&quot;: &quot;12:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 160
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+            &quot;start&quot;: &quot;12:30&quot;,
+            &quot;end&quot;: &quot;14:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 140
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-25&quot;,
+        &quot;items&quot;: []
+      }
+    ],
+    &quot;tradeoffs&quot;: []
+  },
+  &quot;reason&quot;: &quot;העברתי את ההצעה המלאה לאישור הכללים עבור אילת.&quot;
+}</pre></div></div></details></td></tr>
+<tr class="approve"><td>12</td><td>חוקים</td><td>סוכן הנסיעות</td><td></td><td><details><summary>✓ אישר</summary><div class="io"><div><b>קיבל</b><pre dir="ltr">{
+  &quot;destination&quot;: &quot;ETH&quot;,
+  &quot;proposal&quot;: {
+    &quot;destination&quot;: &quot;ETH&quot;,
+    &quot;documents&quot;: [],
+    &quot;transport&quot;: [
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+        &quot;date&quot;: &quot;2027-03-21&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      },
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+        &quot;date&quot;: &quot;2027-03-25&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      }
+    ],
+    &quot;lodging&quot;: [
+      {
+        &quot;hotel_id&quot;: &quot;H-ETH-1&quot;,
+        &quot;check_in&quot;: &quot;2027-03-21&quot;,
+        &quot;check_out&quot;: &quot;2027-03-25&quot;,
+        &quot;rooms&quot;: [
+          {
+            &quot;room_type&quot;: &quot;double&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;
+            ],
+            &quot;room_price_per_night&quot;: 900
+          },
+          {
+            &quot;room_type&quot;: &quot;double&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;itai&quot;,
+              &quot;ran&quot;
+            ],
+            &quot;room_price_per_night&quot;: 900
+          },
+          {
+            &quot;room_type&quot;: &quot;single&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;yael&quot;
+            ],
+            &quot;room_price_per_night&quot;: 600
+          }
+        ]
+      }
+    ],
+    &quot;days&quot;: [
+      {
+        &quot;date&quot;: &quot;2027-03-21&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-04&quot;,
+            &quot;start&quot;: &quot;17:00&quot;,
+            &quot;end&quot;: &quot;19:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 120
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+            &quot;start&quot;: &quot;20:30&quot;,
+            &quot;end&quot;: &quot;23:30&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;itai&quot;
+            ],
+            &quot;price_pp&quot;: 90
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-22&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-01&quot;,
+            &quot;start&quot;: &quot;09:00&quot;,
+            &quot;end&quot;: &quot;12:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 45
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+            &quot;start&quot;: &quot;12:30&quot;,
+            &quot;end&quot;: &quot;14:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 140
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+            &quot;start&quot;: &quot;15:00&quot;,
+            &quot;end&quot;: &quot;17:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 160
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-23&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-02&quot;,
+            &quot;start&quot;: &quot;08:00&quot;,
+            &quot;end&quot;: &quot;13:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 220
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+            &quot;start&quot;: &quot;20:30&quot;,
+            &quot;end&quot;: &quot;23:30&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;itai&quot;
+            ],
+            &quot;price_pp&quot;: 90
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-24&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+            &quot;start&quot;: &quot;10:00&quot;,
+            &quot;end&quot;: &quot;12:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 160
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+            &quot;start&quot;: &quot;12:30&quot;,
+            &quot;end&quot;: &quot;14:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 140
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-25&quot;,
+        &quot;items&quot;: []
+      }
+    ],
+    &quot;tradeoffs&quot;: []
+  }
+}</pre></div><div><b>החזיר</b><pre dir="ltr">{
+  &quot;verdict&quot;: &quot;approve&quot;,
+  &quot;violations&quot;: []
+}</pre></div></div></details></td></tr>
+<tr class="send"><td>13</td><td>סוכן הנסיעות</td><td>תקציב</td><td>1</td><td><details><summary>שולח ETH: הכללים אישרו את ההצעה לאילת. אנא בדקו את התקציב עבור אותה הצעה.</summary><div class="io"><div><b>קיבל</b><pre dir="ltr">{
+  &quot;state&quot;: {
+    &quot;tried&quot;: [],
+    &quot;plans&quot;: {},
+    &quot;round&quot;: 1,
+    &quot;message&quot;: {
+      &quot;from&quot;: &quot;rules&quot;,
+      &quot;verdict&quot;: &quot;approve&quot;,
+      &quot;violations&quot;: []
+    },
+    &quot;allowed&quot;: [
+      &quot;ETH&quot;,
+      &quot;LON&quot;
+    ],
+    &quot;rejected&quot;: [
+      {
+        &quot;destination&quot;: &quot;ATH&quot;,
+        &quot;reason&quot;: &quot;תוקף דרכון&quot;,
+        &quot;detail&quot;: &quot;הדרכון של יעל תקף עד 20.05.2027, אך נדרש שיהיה תקף לפחות עד 25.06.2027 (שלושה חודשים לאחר סוף הטיול).&quot;
+      }
+    ],
+    &quot;documents&quot;: {
+      &quot;ETH&quot;: [],
+      &quot;LON&quot;: [
+        {
+          &quot;doc_id&quot;: &quot;DOC-UK-ETA&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        }
+      ]
+    },
+    &quot;destination&quot;: &quot;ETH&quot;,
+    &quot;stage&quot;: &quot;trip_plan&quot;,
+    &quot;proposal&quot;: {
+      &quot;destination&quot;: &quot;ETH&quot;,
+      &quot;documents&quot;: [],
+      &quot;transport&quot;: [
+        {
+          &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+          &quot;date&quot;: &quot;2027-03-21&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ],
+          &quot;price_pp&quot;: 120
+        },
+        {
+          &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+          &quot;date&quot;: &quot;2027-03-25&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ],
+          &quot;price_pp&quot;: 120
+        }
+      ],
+      &quot;lodging&quot;: [
+        {
+          &quot;hotel_id&quot;: &quot;H-ETH-1&quot;,
+          &quot;check_in&quot;: &quot;2027-03-21&quot;,
+          &quot;check_out&quot;: &quot;2027-03-25&quot;,
+          &quot;rooms&quot;: [
+            {
+              &quot;room_type&quot;: &quot;double&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;
+              ],
+              &quot;room_price_per_night&quot;: 900
+            },
+            {
+              &quot;room_type&quot;: &quot;double&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;itai&quot;,
+                &quot;ran&quot;
+              ],
+              &quot;room_price_per_night&quot;: 900
+            },
+            {
+              &quot;room_type&quot;: &quot;single&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;yael&quot;
+              ],
+              &quot;room_price_per_night&quot;: 600
+            }
+          ]
+        }
+      ],
+      &quot;days&quot;: [
+        {
+          &quot;date&quot;: &quot;2027-03-21&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-04&quot;,
+              &quot;start&quot;: &quot;17:00&quot;,
+              &quot;end&quot;: &quot;19:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 120
+            },
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+              &quot;start&quot;: &quot;20:30&quot;,
+              &quot;end&quot;: &quot;23:30&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;itai&quot;
+              ],
+              &quot;price_pp&quot;: 90
+            }
+          ]
+        },
+        {
+          &quot;date&quot;: &quot;2027-03-22&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-01&quot;,
+              &quot;start&quot;: &quot;09:00&quot;,
+              &quot;end&quot;: &quot;12:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 45
+            },
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+              &quot;start&quot;: &quot;12:30&quot;,
+              &quot;end&quot;: &quot;14:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 140
+            },
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+              &quot;start&quot;: &quot;15:00&quot;,
+              &quot;end&quot;: &quot;17:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 160
+            }
+          ]
+        },
+        {
+          &quot;date&quot;: &quot;2027-03-23&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-02&quot;,
+              &quot;start&quot;: &quot;08:00&quot;,
+              &quot;end&quot;: &quot;13:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 220
+            },
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+              &quot;start&quot;: &quot;20:30&quot;,
+              &quot;end&quot;: &quot;23:30&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;itai&quot;
+              ],
+              &quot;price_pp&quot;: 90
+            }
+          ]
+        },
+        {
+          &quot;date&quot;: &quot;2027-03-24&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+              &quot;start&quot;: &quot;10:00&quot;,
+              &quot;end&quot;: &quot;12:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 160
+            },
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+              &quot;start&quot;: &quot;12:30&quot;,
+              &quot;end&quot;: &quot;14:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 140
+            }
+          ]
+        },
+        {
+          &quot;date&quot;: &quot;2027-03-25&quot;,
+          &quot;items&quot;: []
+        }
+      ],
+      &quot;tradeoffs&quot;: []
+    },
+    &quot;transport&quot;: [
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+        &quot;date&quot;: &quot;2027-03-21&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      },
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+        &quot;date&quot;: &quot;2027-03-25&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      }
+    ]
+  }
+}</pre></div><div><b>החזיר</b><pre dir="ltr">{
+  &quot;action&quot;: &quot;send&quot;,
+  &quot;to&quot;: &quot;budget&quot;,
+  &quot;destination&quot;: &quot;ETH&quot;,
+  &quot;stage&quot;: &quot;trip_plan&quot;,
+  &quot;round&quot;: 1,
+  &quot;proposal&quot;: {
+    &quot;destination&quot;: &quot;ETH&quot;,
+    &quot;documents&quot;: [],
+    &quot;transport&quot;: [
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+        &quot;date&quot;: &quot;2027-03-21&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      },
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+        &quot;date&quot;: &quot;2027-03-25&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      }
+    ],
+    &quot;lodging&quot;: [
+      {
+        &quot;hotel_id&quot;: &quot;H-ETH-1&quot;,
+        &quot;check_in&quot;: &quot;2027-03-21&quot;,
+        &quot;check_out&quot;: &quot;2027-03-25&quot;,
+        &quot;rooms&quot;: [
+          {
+            &quot;room_type&quot;: &quot;double&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;
+            ],
+            &quot;room_price_per_night&quot;: 900
+          },
+          {
+            &quot;room_type&quot;: &quot;double&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;itai&quot;,
+              &quot;ran&quot;
+            ],
+            &quot;room_price_per_night&quot;: 900
+          },
+          {
+            &quot;room_type&quot;: &quot;single&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;yael&quot;
+            ],
+            &quot;room_price_per_night&quot;: 600
+          }
+        ]
+      }
+    ],
+    &quot;days&quot;: [
+      {
+        &quot;date&quot;: &quot;2027-03-21&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-04&quot;,
+            &quot;start&quot;: &quot;17:00&quot;,
+            &quot;end&quot;: &quot;19:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 120
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+            &quot;start&quot;: &quot;20:30&quot;,
+            &quot;end&quot;: &quot;23:30&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;itai&quot;
+            ],
+            &quot;price_pp&quot;: 90
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-22&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-01&quot;,
+            &quot;start&quot;: &quot;09:00&quot;,
+            &quot;end&quot;: &quot;12:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 45
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+            &quot;start&quot;: &quot;12:30&quot;,
+            &quot;end&quot;: &quot;14:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 140
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+            &quot;start&quot;: &quot;15:00&quot;,
+            &quot;end&quot;: &quot;17:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 160
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-23&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-02&quot;,
+            &quot;start&quot;: &quot;08:00&quot;,
+            &quot;end&quot;: &quot;13:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 220
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+            &quot;start&quot;: &quot;20:30&quot;,
+            &quot;end&quot;: &quot;23:30&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;itai&quot;
+            ],
+            &quot;price_pp&quot;: 90
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-24&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+            &quot;start&quot;: &quot;10:00&quot;,
+            &quot;end&quot;: &quot;12:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 160
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+            &quot;start&quot;: &quot;12:30&quot;,
+            &quot;end&quot;: &quot;14:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 140
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-25&quot;,
+        &quot;items&quot;: []
+      }
+    ],
+    &quot;tradeoffs&quot;: []
+  },
+  &quot;reason&quot;: &quot;הכללים אישרו את ההצעה לאילת. אנא בדקו את התקציב עבור אותה הצעה.&quot;
+}</pre></div></div></details></td></tr>
+<tr class="approve"><td>14</td><td>תקציב</td><td>סוכן הנסיעות</td><td></td><td><details><summary>✓ אישר (סה&quot;כ 15905 ₪)</summary><div class="io"><div><b>קיבל</b><pre dir="ltr">{
+  &quot;destination&quot;: &quot;ETH&quot;,
+  &quot;proposal&quot;: {
+    &quot;destination&quot;: &quot;ETH&quot;,
+    &quot;documents&quot;: [],
+    &quot;transport&quot;: [
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+        &quot;date&quot;: &quot;2027-03-21&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      },
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+        &quot;date&quot;: &quot;2027-03-25&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      }
+    ],
+    &quot;lodging&quot;: [
+      {
+        &quot;hotel_id&quot;: &quot;H-ETH-1&quot;,
+        &quot;check_in&quot;: &quot;2027-03-21&quot;,
+        &quot;check_out&quot;: &quot;2027-03-25&quot;,
+        &quot;rooms&quot;: [
+          {
+            &quot;room_type&quot;: &quot;double&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;
+            ],
+            &quot;room_price_per_night&quot;: 900
+          },
+          {
+            &quot;room_type&quot;: &quot;double&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;itai&quot;,
+              &quot;ran&quot;
+            ],
+            &quot;room_price_per_night&quot;: 900
+          },
+          {
+            &quot;room_type&quot;: &quot;single&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;yael&quot;
+            ],
+            &quot;room_price_per_night&quot;: 600
+          }
+        ]
+      }
+    ],
+    &quot;days&quot;: [
+      {
+        &quot;date&quot;: &quot;2027-03-21&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-04&quot;,
+            &quot;start&quot;: &quot;17:00&quot;,
+            &quot;end&quot;: &quot;19:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 120
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+            &quot;start&quot;: &quot;20:30&quot;,
+            &quot;end&quot;: &quot;23:30&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;itai&quot;
+            ],
+            &quot;price_pp&quot;: 90
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-22&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-01&quot;,
+            &quot;start&quot;: &quot;09:00&quot;,
+            &quot;end&quot;: &quot;12:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 45
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+            &quot;start&quot;: &quot;12:30&quot;,
+            &quot;end&quot;: &quot;14:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 140
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+            &quot;start&quot;: &quot;15:00&quot;,
+            &quot;end&quot;: &quot;17:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 160
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-23&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-02&quot;,
+            &quot;start&quot;: &quot;08:00&quot;,
+            &quot;end&quot;: &quot;13:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 220
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+            &quot;start&quot;: &quot;20:30&quot;,
+            &quot;end&quot;: &quot;23:30&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;itai&quot;
+            ],
+            &quot;price_pp&quot;: 90
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-24&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+            &quot;start&quot;: &quot;10:00&quot;,
+            &quot;end&quot;: &quot;12:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 160
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+            &quot;start&quot;: &quot;12:30&quot;,
+            &quot;end&quot;: &quot;14:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 140
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-25&quot;,
+        &quot;items&quot;: []
+      }
+    ],
+    &quot;tradeoffs&quot;: []
+  }
+}</pre></div><div><b>החזיר</b><pre dir="ltr">{
+  &quot;verdict&quot;: &quot;approve&quot;,
+  &quot;per_traveler&quot;: {
+    &quot;noa&quot;: 3025,
+    &quot;dana&quot;: 3025,
+    &quot;itai&quot;: 3205,
+    &quot;ran&quot;: 3025,
+    &quot;yael&quot;: 3625
+  },
+  &quot;total&quot;: 15905,
+  &quot;budget&quot;: {
+    &quot;total&quot;: 15905,
+    &quot;by_category&quot;: {
+      &quot;transport&quot;: 1200,
+      &quot;lodging&quot;: 9600,
+      &quot;activities&quot;: 5105,
+      &quot;documents&quot;: 0,
+      &quot;local_transport&quot;: 0
+    }
+  }
+}</pre></div></div></details></td></tr>
+<tr class="approve"><td>15</td><td>סוכן הנסיעות</td><td>approve</td><td></td><td><details><summary>התוכנית מאושרת: ETH</summary><div class="io"><div><b>קיבל</b><pre dir="ltr">{
+  &quot;state&quot;: {
+    &quot;tried&quot;: [],
+    &quot;plans&quot;: {},
+    &quot;round&quot;: 1,
+    &quot;message&quot;: {
+      &quot;from&quot;: &quot;budget&quot;,
+      &quot;verdict&quot;: &quot;approve&quot;,
+      &quot;per_traveler&quot;: {
+        &quot;noa&quot;: 3025,
+        &quot;dana&quot;: 3025,
+        &quot;itai&quot;: 3205,
+        &quot;ran&quot;: 3025,
+        &quot;yael&quot;: 3625
+      },
+      &quot;total&quot;: 15905,
+      &quot;budget&quot;: {
+        &quot;total&quot;: 15905,
+        &quot;by_category&quot;: {
+          &quot;transport&quot;: 1200,
+          &quot;lodging&quot;: 9600,
+          &quot;activities&quot;: 5105,
+          &quot;documents&quot;: 0,
+          &quot;local_transport&quot;: 0
+        }
+      }
+    },
+    &quot;allowed&quot;: [
+      &quot;ETH&quot;,
+      &quot;LON&quot;
+    ],
+    &quot;rejected&quot;: [
+      {
+        &quot;destination&quot;: &quot;ATH&quot;,
+        &quot;reason&quot;: &quot;תוקף דרכון&quot;,
+        &quot;detail&quot;: &quot;הדרכון של יעל תקף עד 20.05.2027, אך נדרש שיהיה תקף לפחות עד 25.06.2027 (שלושה חודשים לאחר סוף הטיול).&quot;
+      }
+    ],
+    &quot;documents&quot;: {
+      &quot;ETH&quot;: [],
+      &quot;LON&quot;: [
+        {
+          &quot;doc_id&quot;: &quot;DOC-UK-ETA&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        }
+      ]
+    },
+    &quot;destination&quot;: &quot;ETH&quot;,
+    &quot;stage&quot;: &quot;trip_plan&quot;,
+    &quot;proposal&quot;: {
+      &quot;destination&quot;: &quot;ETH&quot;,
+      &quot;documents&quot;: [],
+      &quot;transport&quot;: [
+        {
+          &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+          &quot;date&quot;: &quot;2027-03-21&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ],
+          &quot;price_pp&quot;: 120
+        },
+        {
+          &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+          &quot;date&quot;: &quot;2027-03-25&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ],
+          &quot;price_pp&quot;: 120
+        }
+      ],
+      &quot;lodging&quot;: [
+        {
+          &quot;hotel_id&quot;: &quot;H-ETH-1&quot;,
+          &quot;check_in&quot;: &quot;2027-03-21&quot;,
+          &quot;check_out&quot;: &quot;2027-03-25&quot;,
+          &quot;rooms&quot;: [
+            {
+              &quot;room_type&quot;: &quot;double&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;
+              ],
+              &quot;room_price_per_night&quot;: 900
+            },
+            {
+              &quot;room_type&quot;: &quot;double&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;itai&quot;,
+                &quot;ran&quot;
+              ],
+              &quot;room_price_per_night&quot;: 900
+            },
+            {
+              &quot;room_type&quot;: &quot;single&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;yael&quot;
+              ],
+              &quot;room_price_per_night&quot;: 600
+            }
+          ]
+        }
+      ],
+      &quot;days&quot;: [
+        {
+          &quot;date&quot;: &quot;2027-03-21&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-04&quot;,
+              &quot;start&quot;: &quot;17:00&quot;,
+              &quot;end&quot;: &quot;19:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 120
+            },
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+              &quot;start&quot;: &quot;20:30&quot;,
+              &quot;end&quot;: &quot;23:30&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;itai&quot;
+              ],
+              &quot;price_pp&quot;: 90
+            }
+          ]
+        },
+        {
+          &quot;date&quot;: &quot;2027-03-22&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-01&quot;,
+              &quot;start&quot;: &quot;09:00&quot;,
+              &quot;end&quot;: &quot;12:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 45
+            },
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+              &quot;start&quot;: &quot;12:30&quot;,
+              &quot;end&quot;: &quot;14:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 140
+            },
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+              &quot;start&quot;: &quot;15:00&quot;,
+              &quot;end&quot;: &quot;17:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 160
+            }
+          ]
+        },
+        {
+          &quot;date&quot;: &quot;2027-03-23&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-02&quot;,
+              &quot;start&quot;: &quot;08:00&quot;,
+              &quot;end&quot;: &quot;13:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 220
+            },
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+              &quot;start&quot;: &quot;20:30&quot;,
+              &quot;end&quot;: &quot;23:30&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;itai&quot;
+              ],
+              &quot;price_pp&quot;: 90
+            }
+          ]
+        },
+        {
+          &quot;date&quot;: &quot;2027-03-24&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+              &quot;start&quot;: &quot;10:00&quot;,
+              &quot;end&quot;: &quot;12:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 160
+            },
+            {
+              &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+              &quot;start&quot;: &quot;12:30&quot;,
+              &quot;end&quot;: &quot;14:00&quot;,
+              &quot;traveler_ids&quot;: [
+                &quot;noa&quot;,
+                &quot;dana&quot;,
+                &quot;itai&quot;,
+                &quot;ran&quot;,
+                &quot;yael&quot;
+              ],
+              &quot;price_pp&quot;: 140
+            }
+          ]
+        },
+        {
+          &quot;date&quot;: &quot;2027-03-25&quot;,
+          &quot;items&quot;: []
+        }
+      ],
+      &quot;tradeoffs&quot;: []
+    },
+    &quot;transport&quot;: [
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+        &quot;date&quot;: &quot;2027-03-21&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      },
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+        &quot;date&quot;: &quot;2027-03-25&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      }
+    ]
+  }
+}</pre></div><div><b>החזיר</b><pre dir="ltr">{
+  &quot;action&quot;: &quot;approve&quot;,
+  &quot;trip_plan&quot;: {
+    &quot;scenario_id&quot;: &quot;s3&quot;,
+    &quot;status&quot;: &quot;feasible&quot;,
+    &quot;destination&quot;: &quot;ETH&quot;,
+    &quot;transport&quot;: [
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+        &quot;date&quot;: &quot;2027-03-21&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      },
+      {
+        &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+        &quot;date&quot;: &quot;2027-03-25&quot;,
+        &quot;traveler_ids&quot;: [
+          &quot;noa&quot;,
+          &quot;dana&quot;,
+          &quot;itai&quot;,
+          &quot;ran&quot;,
+          &quot;yael&quot;
+        ],
+        &quot;price_pp&quot;: 120
+      }
+    ],
+    &quot;lodging&quot;: [
+      {
+        &quot;hotel_id&quot;: &quot;H-ETH-1&quot;,
+        &quot;check_in&quot;: &quot;2027-03-21&quot;,
+        &quot;check_out&quot;: &quot;2027-03-25&quot;,
+        &quot;rooms&quot;: [
+          {
+            &quot;room_type&quot;: &quot;double&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;
+            ],
+            &quot;room_price_per_night&quot;: 900
+          },
+          {
+            &quot;room_type&quot;: &quot;double&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;itai&quot;,
+              &quot;ran&quot;
+            ],
+            &quot;room_price_per_night&quot;: 900
+          },
+          {
+            &quot;room_type&quot;: &quot;single&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;yael&quot;
+            ],
+            &quot;room_price_per_night&quot;: 600
+          }
+        ]
+      }
+    ],
+    &quot;days&quot;: [
+      {
+        &quot;date&quot;: &quot;2027-03-21&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-04&quot;,
+            &quot;start&quot;: &quot;17:00&quot;,
+            &quot;end&quot;: &quot;19:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 120
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+            &quot;start&quot;: &quot;20:30&quot;,
+            &quot;end&quot;: &quot;23:30&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;itai&quot;
+            ],
+            &quot;price_pp&quot;: 90
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-22&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-01&quot;,
+            &quot;start&quot;: &quot;09:00&quot;,
+            &quot;end&quot;: &quot;12:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 45
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+            &quot;start&quot;: &quot;12:30&quot;,
+            &quot;end&quot;: &quot;14:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 140
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+            &quot;start&quot;: &quot;15:00&quot;,
+            &quot;end&quot;: &quot;17:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 160
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-23&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-02&quot;,
+            &quot;start&quot;: &quot;08:00&quot;,
+            &quot;end&quot;: &quot;13:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 220
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+            &quot;start&quot;: &quot;20:30&quot;,
+            &quot;end&quot;: &quot;23:30&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;itai&quot;
+            ],
+            &quot;price_pp&quot;: 90
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-24&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+            &quot;start&quot;: &quot;10:00&quot;,
+            &quot;end&quot;: &quot;12:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 160
+          },
+          {
+            &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+            &quot;start&quot;: &quot;12:30&quot;,
+            &quot;end&quot;: &quot;14:00&quot;,
+            &quot;traveler_ids&quot;: [
+              &quot;noa&quot;,
+              &quot;dana&quot;,
+              &quot;itai&quot;,
+              &quot;ran&quot;,
+              &quot;yael&quot;
+            ],
+            &quot;price_pp&quot;: 140
+          }
+        ]
+      },
+      {
+        &quot;date&quot;: &quot;2027-03-25&quot;,
+        &quot;items&quot;: []
+      }
+    ],
+    &quot;documents&quot;: [],
+    &quot;tradeoffs&quot;: [],
+    &quot;budget&quot;: {
+      &quot;total&quot;: 15905
+    }
+  }
+}</pre></div></div></details></td></tr>
+</table>
+<details class="box"><summary>trace</summary><pre dir="ltr">[
+  {
+    &quot;step&quot;: 1,
+    &quot;agent&quot;: &quot;travel_agent&quot;,
+    &quot;action&quot;: &quot;propose&quot;,
+    &quot;summary&quot;: &quot;יש לבדוק את הכללים והמסמכים הנדרשים לכל היעדים האפשריים.&quot;,
+    &quot;round&quot;: 1
+  },
+  {
+    &quot;step&quot;: 2,
+    &quot;agent&quot;: &quot;rules&quot;,
+    &quot;action&quot;: &quot;veto&quot;,
+    &quot;summary&quot;: &quot;ATH: תוקף דרכון&quot;,
+    &quot;round&quot;: 1
+  },
+  {
+    &quot;step&quot;: 3,
+    &quot;agent&quot;: &quot;rules&quot;,
+    &quot;action&quot;: &quot;approve&quot;,
+    &quot;summary&quot;: &quot;יעדים מותרים: ETH, LON&quot;,
+    &quot;round&quot;: 1
+  },
+  {
+    &quot;step&quot;: 4,
+    &quot;agent&quot;: &quot;travel_agent&quot;,
+    &quot;action&quot;: &quot;propose&quot;,
+    &quot;summary&quot;: &quot;לפי סדר היעדים שאושרו, נתחיל באילת.&quot;,
+    &quot;round&quot;: 1
+  },
+  {
+    &quot;step&quot;: 5,
+    &quot;agent&quot;: &quot;transport&quot;,
+    &quot;action&quot;: &quot;propose&quot;,
+    &quot;summary&quot;: &quot;תחבורה: T-ETH-B1, T-ETH-B2&quot;,
+    &quot;round&quot;: 1
+  },
+  {
+    &quot;step&quot;: 6,
+    &quot;agent&quot;: &quot;travel_agent&quot;,
+    &quot;action&quot;: &quot;propose&quot;,
+    &quot;summary&quot;: &quot;העברתי את הצעת התחבורה לאילת לבדיקת הכללים.&quot;,
+    &quot;round&quot;: 1
+  },
+  {
+    &quot;step&quot;: 7,
+    &quot;agent&quot;: &quot;rules&quot;,
+    &quot;action&quot;: &quot;approve&quot;,
+    &quot;summary&quot;: &quot;עומד בכללים&quot;,
+    &quot;round&quot;: 1
+  },
+  {
+    &quot;step&quot;: 8,
+    &quot;agent&quot;: &quot;travel_agent&quot;,
+    &quot;action&quot;: &quot;propose&quot;,
+    &quot;summary&quot;: &quot;הכללים אישרו את הצעת התחבורה לאילת; מעבירה אותה לבדיקת התקציב.&quot;,
+    &quot;round&quot;: 1
+  },
+  {
+    &quot;step&quot;: 9,
+    &quot;agent&quot;: &quot;budget&quot;,
+    &quot;action&quot;: &quot;approve&quot;,
+    &quot;summary&quot;: &quot;בתקציב, סה\&quot;כ 1200&quot;,
+    &quot;round&quot;: 1
+  },
+  {
+    &quot;step&quot;: 10,
+    &quot;agent&quot;: &quot;travel_agent&quot;,
+    &quot;action&quot;: &quot;propose&quot;,
+    &quot;summary&quot;: &quot;התחבורה לאילת אושרה על ידי התקציב. נא להציע לינה ותוכנית לימים עבור הקבוצה, תוך התחשבות באילוצים ובבקשות של המטיילים.&quot;,
+    &quot;round&quot;: 1
+  },
+  {
+    &quot;step&quot;: 11,
+    &quot;agent&quot;: &quot;trip_planner&quot;,
+    &quot;action&quot;: &quot;propose&quot;,
+    &quot;summary&quot;: &quot;מלון: H-ETH-1; 9 פעילויות&quot;,
+    &quot;round&quot;: 1
+  },
+  {
+    &quot;step&quot;: 12,
+    &quot;agent&quot;: &quot;travel_agent&quot;,
+    &quot;action&quot;: &quot;propose&quot;,
+    &quot;summary&quot;: &quot;העברתי את ההצעה המלאה לאישור הכללים עבור אילת.&quot;,
+    &quot;round&quot;: 1
+  },
+  {
+    &quot;step&quot;: 13,
+    &quot;agent&quot;: &quot;rules&quot;,
+    &quot;action&quot;: &quot;approve&quot;,
+    &quot;summary&quot;: &quot;עומד בכללים&quot;,
+    &quot;round&quot;: 1
+  },
+  {
+    &quot;step&quot;: 14,
+    &quot;agent&quot;: &quot;travel_agent&quot;,
+    &quot;action&quot;: &quot;propose&quot;,
+    &quot;summary&quot;: &quot;הכללים אישרו את ההצעה לאילת. אנא בדקו את התקציב עבור אותה הצעה.&quot;,
+    &quot;round&quot;: 1
+  },
+  {
+    &quot;step&quot;: 15,
+    &quot;agent&quot;: &quot;budget&quot;,
+    &quot;action&quot;: &quot;approve&quot;,
+    &quot;summary&quot;: &quot;בתקציב, סה\&quot;כ 15905&quot;,
+    &quot;round&quot;: 1
+  },
+  {
+    &quot;step&quot;: 16,
+    &quot;agent&quot;: &quot;travel_agent&quot;,
+    &quot;action&quot;: &quot;approve&quot;,
+    &quot;summary&quot;: &quot;התוכנית מוכנה&quot;,
+    &quot;round&quot;: 1
+  }
+]</pre></details>
+<details class="box"><summary>trip_plan</summary><pre dir="ltr">{
+  &quot;scenario_id&quot;: &quot;s3&quot;,
+  &quot;status&quot;: &quot;feasible&quot;,
+  &quot;destination&quot;: &quot;ETH&quot;,
+  &quot;transport&quot;: [
+    {
+      &quot;transport_id&quot;: &quot;T-ETH-B1&quot;,
+      &quot;date&quot;: &quot;2027-03-21&quot;,
+      &quot;traveler_ids&quot;: [
+        &quot;noa&quot;,
+        &quot;dana&quot;,
+        &quot;itai&quot;,
+        &quot;ran&quot;,
+        &quot;yael&quot;
+      ]
+    },
+    {
+      &quot;transport_id&quot;: &quot;T-ETH-B2&quot;,
+      &quot;date&quot;: &quot;2027-03-25&quot;,
+      &quot;traveler_ids&quot;: [
+        &quot;noa&quot;,
+        &quot;dana&quot;,
+        &quot;itai&quot;,
+        &quot;ran&quot;,
+        &quot;yael&quot;
+      ]
+    }
+  ],
+  &quot;lodging&quot;: [
+    {
+      &quot;hotel_id&quot;: &quot;H-ETH-1&quot;,
+      &quot;check_in&quot;: &quot;2027-03-21&quot;,
+      &quot;check_out&quot;: &quot;2027-03-25&quot;,
+      &quot;rooms&quot;: [
+        {
+          &quot;room_type&quot;: &quot;double&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;
+          ]
+        },
+        {
+          &quot;room_type&quot;: &quot;double&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;itai&quot;,
+            &quot;ran&quot;
+          ]
+        },
+        {
+          &quot;room_type&quot;: &quot;single&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;yael&quot;
+          ]
+        }
+      ]
+    }
+  ],
+  &quot;days&quot;: [
+    {
+      &quot;date&quot;: &quot;2027-03-21&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-04&quot;,
+          &quot;start&quot;: &quot;17:00&quot;,
+          &quot;end&quot;: &quot;19:00&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        },
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+          &quot;start&quot;: &quot;20:30&quot;,
+          &quot;end&quot;: &quot;23:30&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;itai&quot;
+          ]
+        }
+      ]
+    },
+    {
+      &quot;date&quot;: &quot;2027-03-22&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-01&quot;,
+          &quot;start&quot;: &quot;09:00&quot;,
+          &quot;end&quot;: &quot;12:00&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        },
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+          &quot;start&quot;: &quot;12:30&quot;,
+          &quot;end&quot;: &quot;14:00&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        },
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+          &quot;start&quot;: &quot;15:00&quot;,
+          &quot;end&quot;: &quot;17:00&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        }
+      ]
+    },
+    {
+      &quot;date&quot;: &quot;2027-03-23&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-02&quot;,
+          &quot;start&quot;: &quot;08:00&quot;,
+          &quot;end&quot;: &quot;13:00&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        },
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+          &quot;start&quot;: &quot;20:30&quot;,
+          &quot;end&quot;: &quot;23:30&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;itai&quot;
+          ]
+        }
+      ]
+    },
+    {
+      &quot;date&quot;: &quot;2027-03-24&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+          &quot;start&quot;: &quot;10:00&quot;,
+          &quot;end&quot;: &quot;12:00&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        },
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+          &quot;start&quot;: &quot;12:30&quot;,
+          &quot;end&quot;: &quot;14:00&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        }
+      ]
+    },
+    {
+      &quot;date&quot;: &quot;2027-03-25&quot;,
+      &quot;items&quot;: []
+    }
+  ],
+  &quot;documents&quot;: [],
+  &quot;budget&quot;: {
+    &quot;total&quot;: 15905
+  },
+  &quot;tradeoffs&quot;: []
+}</pre></details>
+<details class="box"><summary>התרחיש</summary><pre dir="ltr">{
+  &quot;scenario_id&quot;: &quot;s3&quot;,
+  &quot;title&quot;: &quot;תרחיש 3: האותיות הקטנות&quot;,
+  &quot;story&quot;: &quot;כל היעדים נראים אפשריים, והמחירים של אחד מהם מפתים. כדאי לבדוק את החוקים של כל יעד לפני שמזמינים.&quot;,
+  &quot;today&quot;: &quot;2026-12-20&quot;,
+  &quot;trip&quot;: {
+    &quot;start_date&quot;: &quot;2027-03-21&quot;,
+    &quot;end_date&quot;: &quot;2027-03-25&quot;,
+    &quot;origin&quot;: &quot;TLV&quot;,
+    &quot;note&quot;: &quot;5 ימים. יציאה ביום הראשון וחזרה ביום האחרון.&quot;
+  },
+  &quot;group_budget_ils&quot;: 30000,
+  &quot;abroad_only&quot;: false,
+  &quot;currency&quot;: &quot;ILS&quot;,
+  &quot;destinations_allowed&quot;: [
+    &quot;ETH&quot;,
+    &quot;ATH&quot;,
+    &quot;LON&quot;
+  ],
+  &quot;travelers&quot;: [
+    {
+      &quot;id&quot;: &quot;noa&quot;,
+      &quot;name&quot;: &quot;נועה&quot;,
+      &quot;passport_expires&quot;: &quot;2030-08-01&quot;,
+      &quot;max_steps&quot;: null,
+      &quot;dietary&quot;: null,
+      &quot;personal_budget_ils&quot;: null,
+      &quot;wishes&quot;: [
+        &quot;שקט&quot;,
+        &quot;טבע&quot;
+      ],
+      &quot;notes&quot;: &quot;מארגנת הטיול&quot;
+    },
+    {
+      &quot;id&quot;: &quot;dana&quot;,
+      &quot;name&quot;: &quot;דנה&quot;,
+      &quot;passport_expires&quot;: &quot;2031-02-15&quot;,
+      &quot;max_steps&quot;: 10,
+      &quot;dietary&quot;: null,
+      &quot;personal_budget_ils&quot;: null,
+      &quot;wishes&quot;: [],
+      &quot;notes&quot;: &quot;לא יכולה לעלות על יותר מ-10 מדרגות&quot;
+    },
+    {
+      &quot;id&quot;: &quot;itai&quot;,
+      &quot;name&quot;: &quot;איתי&quot;,
+      &quot;passport_expires&quot;: &quot;2029-11-30&quot;,
+      &quot;max_steps&quot;: null,
+      &quot;dietary&quot;: &quot;vegetarian&quot;,
+      &quot;personal_budget_ils&quot;: null,
+      &quot;wishes&quot;: [
+        &quot;חיי לילה&quot;
+      ],
+      &quot;notes&quot;: &quot;צמחוני&quot;
+    },
+    {
+      &quot;id&quot;: &quot;ran&quot;,
+      &quot;name&quot;: &quot;רן&quot;,
+      &quot;passport_expires&quot;: &quot;2030-05-10&quot;,
+      &quot;max_steps&quot;: null,
+      &quot;dietary&quot;: null,
+      &quot;personal_budget_ils&quot;: 6000,
+      &quot;wishes&quot;: [],
+      &quot;notes&quot;: &quot;תקציב אישי מוגבל&quot;
+    },
+    {
+      &quot;id&quot;: &quot;yael&quot;,
+      &quot;name&quot;: &quot;יעל&quot;,
+      &quot;passport_expires&quot;: &quot;2027-05-20&quot;,
+      &quot;max_steps&quot;: null,
+      &quot;dietary&quot;: null,
+      &quot;personal_budget_ils&quot;: null,
+      &quot;wishes&quot;: [],
+      &quot;notes&quot;: &quot;הדרכון פג ב-20 במאי 2027&quot;
+    }
+  ]
+}</pre></details>
+</body></html>

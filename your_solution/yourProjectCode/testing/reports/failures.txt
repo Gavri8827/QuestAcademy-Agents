@@ -1,0 +1,27 @@
+=== travel-agent / stage3 / run 1 of 3: fail
+why: destination: expected one of ['ETH', 'ATH'], got LON
+answer: {
+  "action": "send",
+  "to": "transport",
+  "destination": "LON",
+  "stage": "alternative",
+  "round": 1,
+  "relaxes": [
+    "budget"
+  ],
+  "reason": "כל היעדים המותרים מוצו. נבחן חלופה בלונדון שמשאירה את כל המטיילים ואת דרישת הנסיעה לחו״ל, אך מוותרת על מגבלת התקציב."
+}
+
+=== travel-agent / stage3 / run 3 of 3: fail
+why: destination: expected one of ['ETH', 'ATH'], got LON
+answer: {
+  "action": "send",
+  "to": "transport",
+  "destination": "LON",
+  "stage": "alternative",
+  "round": 1,
+  "relaxes": [
+    "budget"
+  ],
+  "reason": "אין יעד מאושר נוסף: לונדון נכשלה בסבב 3 בגלל חריגה של 4,305 ש״ח מתקציב הקבוצה. נבדוק חלופה שבה מוותרים על מגבלת התקציב, תוך שמירה על יתר הדרישות."
+}

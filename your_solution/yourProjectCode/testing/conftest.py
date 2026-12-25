@@ -1,17 +1,17 @@
-# Makes the project code importable (world, agents, test_agents), adds the --live switch,
+# Adds the --live switch (pytest.ini says where the code is),
 # and after a --live run writes report.html from the real results.
-import pathlib, sys
+import pathlib
 import pytest
 
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))  # yourProjectCode
-sys.path.insert(0, str(HERE))         # testing (checks, cases, report)
+REPORTS = HERE / "reports"  # every report made for the user: report.html, failures.txt, team_report.html
 
 RESULTS = {}  # (agent, case id) -> [{"status": "pass" | "fail" | "crash", "out": the agent's answer}]
 
 
 def pytest_addoption(parser):
     parser.addoption("--live", action="store_true", help="also run the tests that call the model")
+    parser.addoption("--scenario", action="append", help="full team runs: only this scenario (can be repeated)")
 
 
 def pytest_collection_modifyitems(config, items):
@@ -48,9 +48,13 @@ def pytest_runtest_makereport(item, call):
 
 
 def pytest_sessionfinish(session):
-    if session.config.getoption("--live"):
+    if getattr(session.config, "team_ran", False):
+        import team_report
+        team_report.write()
+    if RESULTS:  # only when single-agent live tests ran, so a team run does not empty their report
         import json, report
-        report.write(RESULTS, HERE / "report.html")
+        REPORTS.mkdir(exist_ok=True)
+        report.write(RESULTS, REPORTS / "report.html")
         # failures.txt: for every failed or crashed run, the checker's message and the agent's full answer
         lines = []
         for (agent, case), runs in RESULTS.items():
@@ -59,4 +63,4 @@ def pytest_sessionfinish(session):
                     lines += [f"=== {agent} / {case} / run {n} of {len(runs)}: {r['status']}",
                               f"why: {r['why']}",
                               "answer: " + json.dumps(r["out"], ensure_ascii=False, indent=2), ""]
-        (HERE / "failures.txt").write_text("\n".join(lines) or "no failures\n", encoding="utf-8")
+        (REPORTS / "failures.txt").write_text("\n".join(lines) or "no failures\n", encoding="utf-8")

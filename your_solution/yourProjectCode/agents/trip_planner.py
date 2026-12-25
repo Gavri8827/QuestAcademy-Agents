@@ -5,7 +5,7 @@
 # Only ids that exist in hotels.json and activities.json. Never plans for another destination,
 # never changes the transport, never sums costs.
 from agent_skeleton import ask_json
-from world import TRANSPORT, HOTELS, ACTIVITIES, RULES, trip_dates
+from travel_data import TRANSPORT, HOTELS, ACTIVITIES, RULES, trip_dates
 
 NAME = "trip_planner"
 
