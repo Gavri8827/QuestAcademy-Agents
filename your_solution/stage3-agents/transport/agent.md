@@ -4,7 +4,7 @@
 מציע הלוך וחזור לכל מטייל ליעד שהמנהל בחר. אם ההצעה נפסלה, בונה תוכנית חלופית לפי הסיבה שקיבל.
 
 ## קלט
-התרחיש (`scenario`), היעד שנבחר, וסיבת הפסילה וסכום החריגה אם יש (`veto`).
+התרחיש (`scenario`), היעד שנבחר, וסיבת הפסילה וסכום החריגה אם יש (`veto`). בחלופה מקבל גם את האילוצים שמוותרים עליהם (`relaxes`), כמו שסוכן הנסיעות כתב.
 בנוסף, הקוד מוסיף את `trip_days`: כל תאריכי הטיול עם היום בשבוע (`sun`, `mon`...), כך שהמודל לא מחשב ימים בשבוע בעצמו.
 
 ## פלט (מובנה, כך שסוכן אחר יכול לצרוך)
@@ -41,6 +41,9 @@ Rules:
 - Keep in mind the group budget and each traveler's personal_budget_ils.
 - If "veto" is given, your last proposal was vetoed: build a new plan that fixes the reason.
   If there is an overage, save at least that much.
+- If "relaxes" is given, this plan is an alternative that gives up the constraints listed there. Plan as if
+  those constraints do not exist, and never return an empty plan because of them. All the other constraints
+  still apply. If "budget" is listed, you may go over the budget, but still keep the cost as low as you can.
 - If a traveler's wish is not met because of the tickets, add a tradeoff with the reason, in Hebrew.
 
 Answer with JSON. "date" is the day you use the ticket (the first day of the trip for an outbound ticket,

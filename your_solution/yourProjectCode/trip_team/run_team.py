@@ -33,8 +33,9 @@ def call(agent, fn, *args):
     return out
 
 
-def send(scenario, dec):
-    """Run the agent named in "to", with the message the travel agent wrote, as is."""
+def send(scenario, dec, relaxes=None):
+    """Run the agent named in "to", with the message the travel agent wrote, as is.
+    relaxes: what the travel agent wrote that the current alternative gives up."""
     to, dest = dec.get("to"), dec.get("destination")
     if to == "rules":
         if dec.get("destinations"):
@@ -43,9 +44,9 @@ def send(scenario, dec):
     if to == "budget":
         return call(to, budget.check, scenario, dest, dec.get("proposal") or {})
     if to == "transport":
-        return call(to, transport.propose, scenario, dest, dec.get("veto"))
+        return call(to, transport.propose, scenario, dest, dec.get("veto"), relaxes)
     if to == "trip_planner":
-        return call(to, trip_planner.propose, scenario, dest, dec.get("transport"), dec.get("veto"))
+        return call(to, trip_planner.propose, scenario, dest, dec.get("transport"), dec.get("veto"), relaxes)
     raise TeamError(f"travel_agent: sent to an unknown agent {to!r}")
 
 
@@ -203,7 +204,8 @@ def run(sid, out_dir):
                 record_old()
 
             log("travel_agent", "revise" if dec.get("veto") else "propose", dec.get("reason", ""), rnd)
-            answer = send(scenario, dec)
+            # if it did not repeat "relaxes", what it wrote before for this same alternative
+            answer = send(scenario, dec, dec.get("relaxes") or state.get("relaxes"))
             source = to
             for e in answer_events(to, dec, answer, rnd):
                 log(*e)

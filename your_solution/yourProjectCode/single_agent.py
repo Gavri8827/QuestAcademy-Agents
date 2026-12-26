@@ -4,7 +4,9 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 load_dotenv()  # reads OPENAI_API_KEY and OPENAI_MODEL from .env
-MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+MODEL = os.getenv("OPENAI_MODEL")
+if not MODEL:
+    raise RuntimeError("חסר OPENAI_MODEL בקובץ .env")
 client = OpenAI()
 
 REPO = pathlib.Path(__file__).resolve().parents[2]

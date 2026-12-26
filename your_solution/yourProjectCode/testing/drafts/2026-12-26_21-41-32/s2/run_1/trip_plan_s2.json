@@ -1,0 +1,130 @@
+{
+  "scenario_id": "s2",
+  "status": "feasible",
+  "destination": "ETH",
+  "transport": [
+    {
+      "transport_id": "T-ETH-B1",
+      "date": "2027-03-11",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "ran",
+        "yael"
+      ]
+    },
+    {
+      "transport_id": "T-ETH-F2",
+      "date": "2027-03-11",
+      "traveler_ids": [
+        "itai"
+      ]
+    },
+    {
+      "transport_id": "T-ETH-B2",
+      "date": "2027-03-15",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    }
+  ],
+  "lodging": [
+    {
+      "hotel_id": "H-ETH-1",
+      "check_in": "2027-03-11",
+      "check_out": "2027-03-15",
+      "rooms": [
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "noa",
+            "ran"
+          ]
+        },
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "dana",
+            "yael"
+          ]
+        },
+        {
+          "room_type": "single",
+          "traveler_ids": [
+            "itai"
+          ]
+        }
+      ]
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-03-11",
+      "items": [
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-12",
+      "items": []
+    },
+    {
+      "date": "2027-03-13",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "08:30",
+          "end": "11:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-14",
+      "items": []
+    },
+    {
+      "date": "2027-03-15",
+      "items": []
+    }
+  ],
+  "documents": [],
+  "budget": {
+    "total": 11545,
+    "by_category": {
+      "transport": 1360,
+      "lodging": 9600,
+      "activities": 585,
+      "documents": 0,
+      "local_transport": 0
+    }
+  },
+  "tradeoffs": [
+    {
+      "traveler_id": "noa",
+      "issue": "שקט וטבע",
+      "decision": "נבחר עבורה אוטובוס הלוך וחזור",
+      "reason": "האפשרויות לתחבורה לא מציעות מידע או בחירה לפי שקט או טבע, ולכן נבחרה האפשרות הזולה."
+    }
+  ]
+}

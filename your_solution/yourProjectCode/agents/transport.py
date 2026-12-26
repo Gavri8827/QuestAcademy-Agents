@@ -1,7 +1,7 @@
 # The transport agent (transport).
 # Proposes an outbound and a return ticket for every traveler to the destination the manager chose.
 # If the proposal was vetoed, it builds another plan from the reason it got.
-#   propose(scenario, destination, veto=None) -> {"transport": [...], "tradeoffs": [...]}
+#   propose(scenario, destination, veto=None, relaxes=None) -> {"transport": [...], "tradeoffs": [...]}
 # Only ids that exist in transport.json. Never plans for another destination. Never sums costs.
 from agent_skeleton import ask_json
 from travel_data import TRANSPORT, trip_dates
@@ -26,6 +26,9 @@ Rules:
 - Keep in mind the group budget and each traveler's personal_budget_ils.
 - If "veto" is given, your last proposal was vetoed: build a new plan that fixes the reason.
   If there is an overage, save at least that much.
+- If "relaxes" is given, this plan is an alternative that gives up the constraints listed there. Plan as if
+  those constraints do not exist, and never return an empty plan because of them. All the other constraints
+  still apply. If "budget" is listed, you may go over the budget, but still keep the cost as low as you can.
 - If a traveler's wish is not met because of the tickets, add a tradeoff with the reason, in Hebrew.
 
 Answer with JSON. "date" is the day you use the ticket (the first day of the trip for an outbound ticket,
@@ -44,8 +47,8 @@ def options(dest):
             for t in TRANSPORT.values() if t["city"] == dest]
 
 
-def propose(scenario, dest, veto=None):
+def propose(scenario, dest, veto=None, relaxes=None):
     opts = options(dest)
     payload = {"scenario": scenario, "destination": dest, "trip_days": trip_days(scenario),
-               "options": opts, "veto": veto}
+               "options": opts, "veto": veto, "relaxes": relaxes}
     return ask_json(PROMPT, payload)

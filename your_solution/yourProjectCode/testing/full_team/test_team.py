@@ -43,7 +43,7 @@ def fake_budget(s, dest, proposal):
     return {**out, "verdict": "approve", "budget": {"total": costs["total"], "by_category": costs["by_category"]}}
 
 
-def fake_transport(s, dest, veto=None):
+def fake_transport(s, dest, veto=None, relaxes=None):
     """The s0 example for s0 in Eilat, else the cheapest tickets."""
     if s["scenario_id"] == "s0" and dest == "ETH":
         return {"transport": s0_plan()["transport"], "tradeoffs": []}
@@ -55,7 +55,7 @@ def fake_transport(s, dest, veto=None):
     return {"transport": out, "tradeoffs": []}
 
 
-def fake_planner(s, dest, tickets, veto=None):
+def fake_planner(s, dest, tickets, veto=None, relaxes=None):
     """The s0 example for s0 in Eilat, else the cheapest hotel that fits everyone, and free days."""
     if s["scenario_id"] == "s0" and dest == "ETH":
         return {k: s0_plan()[k] for k in ("lodging", "days", "tradeoffs")}
@@ -167,6 +167,22 @@ def test_all_approve(team):
         assert plan[part] == run_team.clean_plan(copy.deepcopy(approved))[part]
     verdict = judge_run(folder, S0_EXPECTED)
     assert verdict["passed"] and verdict["problems"] == [], verdict
+
+
+def test_relaxes_reaches_the_proposers(team):
+    """Transport and trip planner get "relaxes" as the travel agent wrote it, also if it did not repeat it, and
+    get nothing outside an alternative."""
+    def forgets(s, state):
+        out = fake_travel_agent(s, state)
+        if out.get("to") == "trip_planner":
+            out.pop("relaxes", None)
+        return out
+    folder, run, *_ = team(case_scenario("s4"), {(travel_agent, "decide"): forgets})
+    calls = [s for s in run["steps"] if s["agent"] in ("transport", "trip_planner")]
+    assert {s["stage"] for s in calls} >= {"transport", "alternative"}
+    for s in calls:
+        want = blockers(run["scenario"], s["destination"]) or ["budget"] if s["stage"] == "alternative" else None
+        assert s["input"]["relaxes"] == want, s["n"]
 
 
 def test_s0_runs_have_their_own_folder(team, monkeypatch, tmp_path):
@@ -412,8 +428,6 @@ def test_infeasible_case_asks_noa(team, case):
 
 
 @pytest.mark.parametrize("case, old, new", [
-    ("s4", "; ", "? "),                      # two questions
-    ("s4", "?", ""),                         # no question
     ("s4", "4,305", ""),                     # not by how much
     ("s2_abroad", "3,805", ""),              # how much over for the group is missing
     ("s2_abroad", "965", ""),                # how much over for Ran is missing
@@ -431,6 +445,15 @@ def test_bad_question_to_noa(team, case, old, new):
     verdict = judge_run(folder, EXPECTED[case])
     assert not verdict["passed"]
     assert "travel_agent" in [p["agent"] for p in verdict["problems"]]
+
+
+def test_alternatives_give_up_two_different_constraints(team):
+    s = case_scenario("s4")
+    folder, run, trace, plan = team(s)
+    assert decision_problems(s, plan, trace, EXPECTED["s4"]) == []
+    for alt in plan["alternatives"]:
+        alt["relaxes"] = ["budget"]
+    assert any("2 ויתורים שונים" in e for e in decision_problems(s, plan, trace, EXPECTED["s4"]))
 
 
 @pytest.mark.parametrize("case", ["s1", "s2", "s3"])

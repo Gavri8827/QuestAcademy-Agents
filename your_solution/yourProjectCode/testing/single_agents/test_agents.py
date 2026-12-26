@@ -11,8 +11,8 @@ from agents import rules, budget, transport, trip_planner, travel_agent
 TESTS = {
     "rules": lambda t, s: rules.check(s, t["destination"], t["proposal"]) if "proposal" in t else rules.open(s),
     "budget": lambda t, s: budget.check(s, t["destination"], t["proposal"]),
-    "transport": lambda t, s: transport.propose(s, t["destination"], t.get("veto")),
-    "trip-planner": lambda t, s: trip_planner.propose(s, t["destination"], t["transport"], t.get("veto")),
+    "transport": lambda t, s: transport.propose(s, t["destination"], t.get("veto"), t.get("relaxes")),
+    "trip-planner": lambda t, s: trip_planner.propose(s, t["destination"], t["transport"], t.get("veto"), t.get("relaxes")),
     "travel-agent": lambda t, s: travel_agent.decide(s, t["state"]),
 }
 

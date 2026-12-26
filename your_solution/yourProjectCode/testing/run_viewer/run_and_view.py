@@ -20,9 +20,10 @@ CALLS = {
     (rules, "open"): lambda scenario, destinations=None: {"destinations": destinations},
     (rules, "check"): lambda scenario, dest, proposal: {"destination": dest, "proposal": proposal},
     (budget, "check"): lambda scenario, dest, proposal: {"destination": dest, "proposal": proposal},
-    (transport, "propose"): lambda scenario, dest, veto=None: {"destination": dest, "veto": veto},
-    (trip_planner, "propose"): lambda scenario, dest, transport, veto=None:
-        {"destination": dest, "transport": transport, "veto": veto},
+    (transport, "propose"): lambda scenario, dest, veto=None, relaxes=None:
+        {"destination": dest, "veto": veto, "relaxes": relaxes},
+    (trip_planner, "propose"): lambda scenario, dest, transport, veto=None, relaxes=None:
+        {"destination": dest, "transport": transport, "veto": veto, "relaxes": relaxes},
 }
 
 

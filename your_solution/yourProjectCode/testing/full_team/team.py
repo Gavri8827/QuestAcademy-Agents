@@ -311,11 +311,13 @@ GIVES_UP = {"budget": ("תקציב", "תקר", "חורג", "חריג"), "passpor
 
 
 def ask_noa_problems(scenario, plan):
-    """One question, that names every alternative, what it gives up, and by how much when it is money."""
+    """The alternatives give up at least 2 different constraints from the "relaxes" list, and the question names every
+    alternative, what it gives up, and by how much when it is money."""
     q = str(plan.get("question_for_human") or "").replace("״", '"').replace("”", '"').replace("''", '"')
     errs = []
-    if q.count("?") != 1:
-        errs.append(f"צריכה להיות שאלה אחת לנועה, יש {q.count('?')}")
+    used = {r for alt in plan.get("alternatives") or [] for r in alt.get("relaxes") or []} & VALIDATE.RELAX_KEYS
+    if len(used) < 2:
+        errs.append(f"החלופות צריכות להשתמש ב-2 ויתורים שונים מתוך relaxes, יש {len(used)}: {', '.join(sorted(used))}")
     amounts = {int(n.replace(",", "")) for n in re.findall(r"\d[\d,]*", q)}
     for alt in plan.get("alternatives") or []:
         dest = alt.get("destination")
@@ -369,12 +371,15 @@ def cheapest_tickets(scenario, dest):
 
 
 def possible_veto(veto, old_costs, cheapest):
-    """The veto without the overages nobody could save (even the cheapest option costs more than that)."""
+    """The veto without the overages nobody could save (even the cheapest option costs more than that).
+    None if the old proposal was already the cheapest there is: then nothing better could be proposed."""
     if not veto or not veto.get("overage"):
         return veto
     group, each = cheapest
     can_save = {k: sum(old_costs.values()) - group if k == "group" else old_costs.get(k, 0) - each.get(k, 0)
                 for k in veto["overage"]}
+    if all(v <= 0 for v in can_save.values()):
+        return None
     return {**veto, "overage": {k: v for k, v in veto["overage"].items() if can_save[k] >= v}}
 
 
@@ -468,10 +473,37 @@ def right_steps(scenario, step):
         return []
 
 
+def suspect(run, plan, result, problems, fixed):
+    """The index of the wrong step that made the run fail: from what is wrong at the end, back to its cause."""
+    for i, p in enumerate(problems):
+        if set(p["what"]) & set(result):  # this step itself wrote what is wrong
+            return i
+    # the destinations where the run went wrong: where it stopped, the bad alternatives, or the final plan
+    if run["error"]:
+        bad = {run["steps"][-1].get("destination")} if run["steps"] else set()
+    else:
+        alts = (plan or {}).get("alternatives") or []
+        numbers = {int(m[1]) for r in result if (m := re.match(r"alternative (\d+):", r))}
+        bad = {alts[n - 1].get("destination") for n in numbers if n <= len(alts)} or {(plan or {}).get("destination")}
+    bad.discard(None)
+
+    def replaced(p):
+        """A newer proposal of the same agent for this destination came later, so this mistake did not reach the end."""
+        makers = [s for s in run["steps"] if s["agent"] in ("transport", "trip_planner")
+                  and s.get("destination") == p["data"].get("destination")]
+        last = next((s for s in reversed(makers) if s["n"] <= p["step"]), None)
+        return bool(last) and any(s["agent"] == last["agent"] and s["n"] > last["n"] for s in makers)
+
+    for i, p in enumerate(problems):
+        if p["data"].get("destination") in bad and not replaced(p):
+            return i
+    return fixed.index(False) if False in fixed else 0
+
+
 def judge_run(folder, expected=None):
     """{"passed", "result": what is wrong at the end, "problems": [{"step", "agent", "what", "kind"}], ...}.
     Each wrong step also has "data" (the whole step) and "should" (the travel agent's right steps), for the report.
-    kind "failure" = the suspect in a run that failed: the first wrong step nobody fixed. The rest: "warning"."""
+    kind "failure" = the suspect in a run that failed (see suspect). The rest: "warning"."""
     folder = pathlib.Path(folder)
     run = _read(folder / "steps.json")
     sid = run["scenario"]["scenario_id"]
@@ -490,7 +522,7 @@ def judge_run(folder, expected=None):
                 for t, e in judged[k + 1:]))
     if result:
         if problems:
-            problems[fixed.index(False) if False in fixed else 0]["kind"] = "failure"
+            problems[suspect(run, plan, result, problems, fixed)]["kind"] = "failure"
         else:
             problems = [{"step": None, "agent": CONNECTION, "what": result, "kind": "failure"}]
     return {"folder": folder, "case": run["case"], "n": folder.name.removeprefix("run_"), "passed": not result,

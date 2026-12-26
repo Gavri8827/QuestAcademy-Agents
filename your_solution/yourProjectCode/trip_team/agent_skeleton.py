@@ -3,7 +3,9 @@ import json, os, pathlib
 from dotenv import load_dotenv
 
 load_dotenv()  # reads OPENAI_API_KEY and OPENAI_MODEL from .env
-MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+MODEL = os.getenv("OPENAI_MODEL")
+if not MODEL:
+    raise RuntimeError("חסר OPENAI_MODEL בקובץ .env")
 
 REPO = pathlib.Path(__file__).resolve().parents[3]
 DATA_ROOT = REPO / "instructions_and_data"
