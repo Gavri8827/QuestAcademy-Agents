@@ -11,7 +11,7 @@
   ],
   "transport": [
     {
-      "transport_id": "T-ETH-F1",
+      "transport_id": "T-ETH-B1",
       "date": "2027-03-21",
       "traveler_ids": [
         "noa",
@@ -22,7 +22,7 @@
       ]
     },
     {
-      "transport_id": "T-ETH-R2",
+      "transport_id": "T-ETH-B2",
       "date": "2027-03-25",
       "traveler_ids": [
         "noa",
@@ -74,6 +74,44 @@
       "date": "2027-03-21",
       "items": [
         {
+          "activity_id": "A-ETH-06",
+          "start": "14:00",
+          "end": "15:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai",
+            "ran"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-22",
+      "items": [
+        {
           "activity_id": "A-ETH-01",
           "start": "09:00",
           "end": "12:00",
@@ -98,17 +136,19 @@
           ]
         },
         {
-          "activity_id": "A-ETH-07",
-          "start": "20:30",
-          "end": "23:30",
+          "activity_id": "A-ETH-08",
+          "start": "15:00",
+          "end": "17:00",
           "traveler_ids": [
-            "itai"
+            "noa",
+            "dana",
+            "yael"
           ]
         }
       ]
     },
     {
-      "date": "2027-03-22",
+      "date": "2027-03-23",
       "items": [
         {
           "activity_id": "A-ETH-02",
@@ -135,41 +175,10 @@
           ]
         },
         {
-          "activity_id": "A-ETH-08",
-          "start": "15:30",
-          "end": "17:30",
+          "activity_id": "A-ETH-10",
+          "start": "21:00",
+          "end": "23:30",
           "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2027-03-23",
-      "items": [
-        {
-          "activity_id": "A-ETH-08",
-          "start": "10:00",
-          "end": "12:00",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-06",
-          "start": "12:30",
-          "end": "14:00",
-          "traveler_ids": [
-            "noa",
-            "dana",
             "itai",
             "ran",
             "yael"
@@ -181,52 +190,12 @@
       "date": "2027-03-24",
       "items": [
         {
-          "activity_id": "A-ETH-06",
-          "start": "13:00",
-          "end": "14:30",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-04",
-          "start": "17:00",
-          "end": "19:00",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-10",
-          "start": "21:00",
-          "end": "23:30",
-          "traveler_ids": [
-            "itai"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2027-03-25",
-      "items": [
-        {
-          "activity_id": "A-ETH-01",
-          "start": "09:00",
+          "activity_id": "A-ETH-08",
+          "start": "10:00",
           "end": "12:00",
           "traveler_ids": [
             "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
+            "dana"
           ]
         },
         {
@@ -242,35 +211,45 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2027-03-25",
+      "items": []
     }
   ],
   "documents": [],
   "tradeoffs": [
     {
       "traveler_id": "yael",
-      "issue": "הדרכון של יעל אינו תקף לשלושה חודשים אחרי היציאה הנדרשים לכניסה ליוון",
-      "decision": "נבחרה אילת ולא אתונה",
-      "reason": "כך נמנעת בעיית תוקף הדרכון של יעל; אילת היא יעד מותר ואינה דורשת דרכון"
+      "issue": "הדרכון של יעל אינו עומד בדרישת התוקף לכניסה לאתונה: הוא פג לפני שלושה חודשים מתאריך היציאה.",
+      "decision": "נבחרה אילת, שאינה דורשת דרכון.",
+      "reason": "כך ניתן לצרף את כל חברי הקבוצה בלי להיתקל במגבלת תוקף הדרכון."
     },
     {
       "traveler_id": "noa",
-      "issue": "נועה רוצה שקט וטבע, ואיתי רוצה חיי לילה",
-      "decision": "נועה ודנה ישנות במלון השקט; לאיתי נבחרו פעילויות טבע וערבי בילוי",
-      "reason": "המלון השקט מתאים להעדפת נועה, ופעילויות הלילה מתוכננות לאיתי בלבד"
+      "issue": "נועה רוצה שקט, ואיתי רוצה חיי לילה.",
+      "decision": "נועה ודנה ישהו במלון השקט; איתי ורן ישהו במלון שבמרכז הבילוי.",
+      "reason": "חלוקת החדרים נותנת מענה להעדפות השונות ושומרת על התאמה למגבלת המדרגות של דנה."
     },
     {
       "traveler_id": "dana",
-      "issue": "דנה אינה יכולה לעלות יותר מ-10 מדרגות",
-      "decision": "נבחרו מלונות ופעילויות עם עד 8 מדרגות",
-      "reason": "כל האפשרויות שנבחרו עומדות במגבלת המדרגות של דנה"
+      "issue": "דנה אינה יכולה לעלות יותר מ-10 מדרגות.",
+      "decision": "נבחרו מלונות ופעילויות עם 8 מדרגות לכל היותר.",
+      "reason": "כך כל בחירות הלינה והפעילויות בתוכנית עומדות במגבלת המדרגות שלה."
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "איתי צמחוני ורוצה חיי לילה.",
+      "decision": "נבחרה המסעדה הצמחונית, ונכללו פעילויות בילוי בערב.",
+      "reason": "הפעילויות שנבחרו מתאימות להעדפותיו ולמגבלותיו."
     }
   ],
   "budget": {
-    "total": 18650,
+    "total": 15635,
     "by_category": {
-      "transport": 2800,
+      "transport": 1200,
       "lodging": 8400,
-      "activities": 7450,
+      "activities": 6035,
       "documents": 0,
       "local_transport": 0
     }

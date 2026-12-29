@@ -50,39 +50,56 @@ main{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%}
 .go{background:var(--accent);color:var(--on);border:0;font-weight:600;margin-top:14px}
 #log>.wide{max-width:1240px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.acts .go{margin:0}
-.paid{font-size:14px;margin-top:8px}
 .ready{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .ready button{text-align:start;padding:12px 16px}
 .ready button:hover,.up:hover{border-color:var(--accent)}
 .ready b,.ready span{display:block}.ready span{font-size:14px;line-height:1.45}
-.up{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;cursor:pointer;margin-top:6px}
+.up{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;cursor:pointer;margin-top:6px}
 .up:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 .up input{position:absolute;width:1px;height:1px;opacity:0}
 .wrong{color:var(--bad)}
 .two>.card:has(>.full[open]){grid-column:1/-1}
 
-.sched{container-type:inline-size;margin-top:10px}
-.hotel{display:grid;gap:4px 16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
-.hotel>div{padding:10px 14px}
-.days{display:grid;gap:14px}
-.day{background:var(--team);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:10px}
-.card .day h3{margin:0}
-.day h3 span{display:block;font-weight:400;font-size:14px}
-.slot{background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:1 1 130px}
-.slot>div{padding:8px 10px;overflow-wrap:break-word}
-.slot b{display:block;line-height:1.35}
-.slot .hours{font-weight:600;color:var(--propose)}
-.slot .soft{font-size:14px}
-.ride{border-inline-start:4px solid var(--propose)}
-.together{display:flex;flex-wrap:wrap;gap:8px}
-.together>p{flex:1 0 100%;margin:0;font-size:14px;font-weight:600}
-.pic{position:relative;margin:0}
-.pic img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
-.pic figcaption{position:absolute;inset-block-end:6px;inset-inline-start:6px;background:#141a2ed9;color:#fff;font-size:12px;padding:1px 8px;border-radius:8px}
+/* the timetable: hours down the side, days across. Rows are 5 minutes and grow when a cube needs more room */
+.sched{margin-top:10px}
+.hotel{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+.pic{flex:none;object-fit:cover;border-radius:6px;width:30px;height:30px}
+.hotel .pic{width:64px;height:64px;border-radius:8px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.table{display:grid;position:relative}
+.table>*{min-width:0}
+.head{padding:8px 6px;text-align:center;background:var(--team);border-inline-start:1px solid var(--line);line-height:1.3}
+.head span{display:block;font-size:13px}
+.corner,.hour{position:sticky;inset-inline-start:0;z-index:2;background:var(--bg)}
+.corner{background:var(--team)}
+.hour{font-size:13px;text-align:center;color:var(--soft);border-top:1px solid var(--line);padding-top:2px;font-variant-numeric:tabular-nums}
+.rule{border-top:1px solid var(--line)}
+.col{border-inline-start:1px solid var(--line)}
+.side{position:sticky;inset-inline-start:0;z-index:2;background:var(--bg);font-size:13px;text-align:center;color:var(--soft);padding-top:5px}
+.stay{margin:3px;padding:3px 10px;border-radius:6px;background:var(--side);color:#fff;font-size:13px;font-weight:600;z-index:1}
+.stay span{font-weight:400;margin-inline-start:8px;padding-inline-start:8px;border-inline-start:1px solid #ffffff80}
+.free{text-align:center;color:var(--soft);padding-top:12px}
+.cube{margin:1px 3px;padding:5px 7px;border-radius:8px;border-inline-start:4px solid var(--accent);background:var(--noa);font-size:13px;line-height:1.35;overflow-wrap:break-word;z-index:1}
+.cube.ride{background:var(--team);border-color:var(--propose)}
+.cube .top{display:flex;gap:6px;align-items:flex-start}
+.cube .hours{font-weight:600;white-space:nowrap}
+.cube b{display:block}
+.cube .link{min-height:24px;font-size:13px}
+.note{font-size:13px}
 .link{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600}
 .credits a{color:inherit}.credits li{font-size:13px}
-@container (min-width:560px){.hotel{grid-template-columns:220px minmax(0,1fr)}}
-@container (min-width:860px){.days{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}.day{padding:8px}}
+.boxes{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));margin-top:10px}
+.box{background:var(--team);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;line-height:1.4}
+.box b{font-size:19px}.box>span{font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.box .tags{margin-top:5px}
+.pill{font-size:14px;line-height:1.4;padding:2px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.wish{background:var(--noa);border-color:transparent}
+.limit{border-color:var(--propose);color:var(--propose)}
+.card .people li{display:grid;grid-template-columns:40px 130px minmax(0,1fr);gap:6px 12px;align-items:center;padding:9px 0}
+.people .soft{font-size:13px;line-height:1.3}
+.face{width:40px;height:40px;border-radius:50%;background:var(--side);color:#fff;display:grid;place-items:center;font-weight:700}
+@media(max-width:560px){.boxes{grid-template-columns:1fr 1fr}.box{padding:8px 10px}.box b{font-size:17px}
+  .card .people li{grid-template-columns:40px minmax(0,1fr)}.people .tags{grid-column:2}.people .tags:empty{display:none}}
 .error{border-color:var(--bad)}
 .error pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin:6px 0 0;color:var(--soft);direction:ltr;text-align:left}
 .two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
@@ -170,7 +187,7 @@ function welcome(){
   const start=el('section','card',el('h2','','בחירת טיול מוכן'),pick,
     el('h3','','או העלאת קובץ JSON'),el('p','soft','באותו מבנה כמו קובצי התרחישים.'),el('label','up','בחירת קובץ',file),wrong);
   start.id='startCard';
-  log.replaceChildren(bubble('you','היי נועה, לאן נוסעים? אפשר לבחור טיול מוכן, להעלות קובץ, או פשוט לכתוב לי למטה: מתי, מה התקציב לכל הקבוצה, ואם חייבים חו"ל.\nאני כבר מכיר את דנה, איתי, רן ויעל. אם מישהו מצטרף או לא מגיע, כתבי לי.'),start);
+  log.replaceChildren(bubble('you','היי נועה, לאן נוסעים? אפשר לבחור טיול מוכן, להעלות קובץ, או להציע תוכנית חדשה: כתבי לי למטה את הטיסות האפשריות, היעדים, התקציב והפעילויות.\nאני כבר מכיר את דנה, איתי, רן ויעל. אם מישהו מצטרף או לא מגיע, כתבי לי.'),start);
 }
 function requestCard(r,saved){
   const go=el('button','go','שהצוות יתחיל');go.type='button';
@@ -178,54 +195,101 @@ function requestCard(r,saved){
   const run=path=>()=>{acts.querySelectorAll('button').forEach(b=>b.disabled=true);post(path).then(tick,tick)};
   go.onclick=run('/start');
   if(saved){const b=el('button','','להציג תוכנית שמורה');b.type='button';b.onclick=run('/saved');acts.append(b)}
+  const [w1,d1]=r.start.split(', '),[w2,d2]=r.end.split(', ');
+  const box=(label,...kids)=>el('div','box',el('span','soft',label),...kids);
   return el('section','card request',el('h2','','הבקשה לצוות'),
-    el('p','',`${r.start} עד ${r.end}`),
-    el('p','',`תקציב לקבוצה: ${nis(r.budget)}`),
-    el('p','',(r.abroad_only?'חייבים חו"ל. ':'לא חייבים חו"ל. ')+'יעדים לבדיקה: '+r.destinations.join(', ')),
-    list(r.travelers.map(t=>[el('b','',t.name),' ',el('span','soft',t.facts.join(' · '))])),
-    el('div','todo',acts,el('p','soft paid','הפעלת הצוות משתמשת במודל בתשלום.')));
+    el('div','boxes',
+      box('יוצאים',el('b','',d1),el('span','',w1)),
+      box('חוזרים',el('b','',d2),el('span','',w2)),
+      box('תקציב לקבוצה',el('b','',nis(r.budget)),el('span','',r.abroad_only?'חייבים חו"ל':'לא חייבים חו"ל')),
+      box('יעדים לבדיקה',el('div','tags',...r.destinations.map(d=>el('span','pill',d))))),
+    el('h3','',`מי נוסע (${r.travelers.length})`),
+    el('ul','people',...r.travelers.map(t=>{
+      const [passport,...rest]=t.facts;
+      return el('li','',el('span','face',[...t.name][0]),el('div','',el('b','',t.name),el('div','soft',passport)),
+        el('div','tags',...rest.map(x=>x.startsWith('רוצה: ')?el('span','pill wish',x):el('span','pill limit',x))));
+    })),
+    el('div','todo',acts));
 }
 
 // photos and links come from places.json, by the id of the hotel or activity
 function picture(id){
   const p=places[id];if(!p)return null;
-  const img=el('img');img.src='/images/'+p.image;img.alt='';img.loading='lazy';
-  return el('figure','pic',img,p.illustration?el('figcaption','','להמחשה'):null);
+  const img=el('img','pic');img.src='/images/'+p.image;img.alt='';img.loading='lazy';if(p.illustration)img.title='תמונה להמחשה';
+  return img;
 }
 function outside(text,url,cls){const a=el('a',cls||'',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
-const placeLink=id=>places[id]?outside(places[id].official?'לאתר הרשמי':'חיפוש במפה',places[id].link,'link'):null;
+const placeLink=id=>places[id]?outside(places[id].official?'לאתר הרשמי':'לאתר התיירות',places[id].link,'link'):null;
 const each=n=>typeof n==='number'?(n?nis(n)+' לאדם':'בחינם'):null;
-function slot(x){
-  return el('article','slot'+(x.id?'':' ride'),x.id?picture(x.id):null,el('div','',el('span','hours',x.hours),el('b','',x.name),
-    el('div','soft',[each(x.price_pp),x.who].filter(Boolean).join(' · ')),x.id?placeLink(x.id):null));
+const minutes=t=>+t.slice(0,2)*60+ +t.slice(3);
+function cube(x){
+  return el('article','cube'+(x.id?'':' ride'),
+    el('div','top',x.id?picture(x.id):null,el('div','',el('span','hours',x.hours),el('b','',x.name))),
+    el('div','',[each(x.price_pp),x.who].filter(Boolean).join(' · ')),x.id?placeLink(x.id):null);
 }
-function dayColumn(name,items){
-  // items that overlap in time are shown together
-  const groups=[];let end='';
-  for(const x of [...items].sort((a,b)=>a.hours.localeCompare(b.hours))){
-    const [from,to]=x.hours.split('-');
-    if(groups.length&&from<end)groups.at(-1).push(x);else{groups.push([x]);end=''}
-    if(to>end)end=to;
+// cubes that overlap in time get lanes next to each other inside the day
+function lanes(items){
+  const out=[];let group=[],end=-1;
+  const close=()=>{const n=Math.max(0,...group.map(c=>c.lane+1));group.forEach(c=>c.of=n);out.push(...group);group=[]};
+  for(const x of items){
+    const [a,b]=x.hours.split('-').map(minutes),c={x,from:a,to:b>a?b:1440};
+    if(c.from>=end)close();
+    c.lane=0;while(group.some(o=>o.lane===c.lane&&o.to>c.from))c.lane++;
+    group.push(c);end=Math.max(end,c.to);
   }
-  const [week,day]=name.split(', ');
-  return el('section','day',el('h3','',week,el('span','soft',day)),
-    ...(items.some(x=>x.id)?[]:[el('p','soft','יום חופשי')]),
-    ...groups.map(g=>g.length>1?el('div','together',el('p','soft','במקביל'),...g.map(slot)):slot(g[0])));
+  close();return out;
 }
 function schedule(p){
   const days=new Map();
-  for(const d of [...p.days,...p.tickets].sort((a,b)=>a.date.localeCompare(b.date)))if(!days.has(d.date))days.set(d.date,[d.day,[]]);
-  for(const t of p.tickets)days.get(t.date)[1].push(t);
-  for(const d of p.days)days.get(d.date)[1].push(...d.items);
-  const grid=el('div','days',...[...days.values()].map(([name,items])=>dayColumn(name,items)));
-  grid.style.setProperty('--n',days.size);
+  for(const d of [...p.days,...p.tickets].sort((a,b)=>a.date.localeCompare(b.date)))if(!days.has(d.date))days.set(d.date,{name:d.day,items:[]});
+  for(const t of p.tickets)days.get(t.date).items.push(t);
+  for(const d of p.days)days.get(d.date).items.push(...d.items);
+  const list=[...days.values()];
+  for(const d of list){d.cubes=lanes(d.items.sort((a,b)=>a.hours.localeCompare(b.hours)));d.n=Math.max(1,...d.cubes.map(c=>c.of))}
+  const all=list.flatMap(d=>d.cubes);
+  const first=Math.floor(Math.min(1200,...all.map(c=>c.from))/60),last=Math.ceil(Math.max(first*60+60,...all.map(c=>c.to))/60);
+  const top=2+p.hotels.length; // the first hour row, under the day names and one row for each hotel
+  const row=m=>top+Math.round((m-first*60)/5),bottom=row(last*60);
+  const table=el('div','table');
+  const put=(e,r1,r2,c1,c2)=>{e.style.gridArea=`${r1} / ${c1} / ${r2} / ${c2}`;table.append(e)};
+  // a day with parallel cubes is wider, and split into lanes
+  table.style.gridTemplateColumns='52px '+list.map(d=>`repeat(${d.n},minmax(0,${d.n>1?1.7/d.n:1}fr))`).join(' ');
+  table.style.minWidth=56+160*list.reduce((n,d)=>n+(d.n>1?1.7:1),0)+'px';
+  table.style.gridTemplateRows=`repeat(${top-1},auto) repeat(${bottom-top},minmax(4px,auto))`;
+  const right=2+list.reduce((n,d)=>n+d.n,0);
+  put(el('div','corner'),1,2,1,2);
+  for(let h=first;h<last;h++){
+    put(el('div','rule'),row(h*60),row(h*60+60),2,right);
+    put(el('div','hour',String(h).padStart(2,'0')+':00'),row(h*60),row(h*60+60),1,2);
+  }
+  let col=2;
+  for(const d of list){
+    const [week,day]=d.name.split(', ');
+    d.col=col;
+    put(el('div','head',el('b','',week),el('span','soft',day)),1,2,col,col+d.n);
+    put(el('div','col'),2,bottom,col,col+d.n);
+    if(!d.cubes.length)put(el('div','free','יום חופשי'),top,top+12,col,col+d.n);
+    for(const c of d.cubes)put(cube(c.x),row(c.from),Math.max(row(c.to),row(c.from)+1),col+c.lane,c.lane===c.of-1?col+d.n:col+c.lane+1);
+    col+=d.n;
+  }
+  // like an event of a few days in a calendar: a bar from the check-in day to the check-out day
+  p.hotels.forEach((h,i)=>{
+    const from=list.find(d=>d.name===h.from)||list[0],to=list.find(d=>d.name===h.to)||list.at(-1);
+    put(el('div','side',i?'':'מלון'),2+i,3+i,1,2);
+    // when the group is split between hotels, say who sleeps in each one (a room is "type: names")
+    const who=p.hotels.length>1?h.rooms.map(r=>r.slice(r.indexOf(': ')+2)).join(', '):'';
+    put(el('div','stay',h.name,who?el('span','',who):null),2+i,3+i,from.col,to.col+to.n);
+  });
+  const scroll=el('div','scroll',table);scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','לוח הזמנים');
+  const ids=[...p.hotels,...all.map(c=>c.x)].map(x=>x.id);
   return el('div','sched',...p.hotels.map(h=>el('div','hotel',picture(h.id),
-    el('div','',el('b','',h.name),el('div','soft',`${h.from} עד ${h.to}`),el('div','',h.rooms.join(' · ')),placeLink(h.id)))),grid);
+    el('div','',el('b','',h.name),el('div','soft',`${h.from} עד ${h.to}`),el('div','',h.rooms.join(' · ')),placeLink(h.id)))),scroll,
+    ids.some(i=>places[i]?.illustration)?el('p','soft note','חלק מהתמונות להמחשה בלבד. הפירוט בקרדיט לתמונות.'):null);
 }
 function credits(p){
   const ids=[...new Set([...p.hotels.map(h=>h.id),...p.days.flatMap(d=>d.items.map(i=>i.id))])].filter(i=>places[i]);
   const names=Object.fromEntries([...p.hotels,...p.days.flatMap(d=>d.items)].map(x=>[x.id,x.name]));
-  return el('details','credits',el('summary','','קרדיט לתמונות'),list(ids.map(i=>[names[i]+': ',outside(places[i].credit,places[i].source)])));
+  return el('details','credits',el('summary','','קרדיט לתמונות'),list(ids.map(i=>[names[i]+(places[i].illustration?' (להמחשה): ':': '),outside(places[i].credit,places[i].source)])));
 }
 function planCard(p,title){
   const body=[schedule(p)];

@@ -45,14 +45,7 @@
             "noa",
             "dana"
           ]
-        }
-      ]
-    },
-    {
-      "hotel_id": "H-ETH-2",
-      "check_in": "2027-03-11",
-      "check_out": "2027-03-15",
-      "rooms": [
+        },
         {
           "room_type": "double",
           "traveler_ids": [
@@ -86,6 +79,18 @@
           ]
         },
         {
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
           "activity_id": "A-ETH-07",
           "start": "20:30",
           "end": "23:30",
@@ -99,9 +104,9 @@
       "date": "2027-03-12",
       "items": [
         {
-          "activity_id": "A-ETH-01",
-          "start": "09:00",
-          "end": "12:00",
+          "activity_id": "A-ETH-02",
+          "start": "08:00",
+          "end": "13:00",
           "traveler_ids": [
             "noa",
             "dana",
@@ -112,34 +117,14 @@
         },
         {
           "activity_id": "A-ETH-06",
-          "start": "12:30",
-          "end": "14:00",
+          "start": "13:30",
+          "end": "15:00",
           "traveler_ids": [
             "noa",
             "dana",
             "itai",
             "ran",
             "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-04",
-          "start": "17:00",
-          "end": "19:00",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-10",
-          "start": "21:00",
-          "end": "23:30",
-          "traveler_ids": [
-            "itai"
           ]
         }
       ]
@@ -177,7 +162,11 @@
           "start": "10:00",
           "end": "12:00",
           "traveler_ids": [
-            "noa"
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
           ]
         },
         {
@@ -200,36 +189,6 @@
             "noa",
             "dana",
             "itai",
-            "ran",
-            "yael"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2027-03-15",
-      "items": [
-        {
-          "activity_id": "A-ETH-01",
-          "start": "09:00",
-          "end": "12:00",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-06",
-          "start": "12:30",
-          "end": "14:00",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
             "yael"
           ]
         }
@@ -241,27 +200,27 @@
     {
       "traveler_id": "noa",
       "issue": "נועה רוצה שקט וטבע, ואיתי רוצה חיי לילה",
-      "decision": "נועה ודנה ישהו במלון השקט; פעילויות הלילה מתוכננות לאיתי בלבד",
-      "reason": "כך נשמרת לנועה אפשרות לשקט, ולאיתי יש כמה אפשרויות ליציאה בערב"
+      "decision": "כולם לנים במלון השקט; פעילויות הלילה מיועדות לאיתי בלבד, ולנועה יש פעילויות טבע ומנוחה",
+      "reason": "כך נשמרת סביבה שקטה ללינה לצד מענה לרצון של איתי לצאת בערב"
     },
     {
       "traveler_id": "dana",
       "issue": "דנה לא יכולה לעלות על יותר מ-10 מדרגות",
-      "decision": "נבחרו מלונות ופעילויות עם לכל היותר 8 מדרגות",
-      "reason": "המלון של דנה הוא ללא מדרגות, והפעילויות המתוכננות עבורה עומדות במגבלת המדרגות"
+      "decision": "נבחר מלון ללא מדרגות וכל הפעילויות שנבחרו דורשות לכל היותר 8 מדרגות",
+      "reason": "כל הבחירות מתאימות למגבלת המדרגות של דנה"
     },
     {
       "traveler_id": "ran",
-      "issue": "לרן תקציב אישי מוגבל של 3200 ש״ח",
-      "decision": "רן חולק חדר זוגי והפעילויות הליליות אינן מתוכננות עבורו",
-      "reason": "חלקו בעלות המלון, התחבורה והפעילויות המתוכננות עבורו נשאר מתחת לתקרה האישית"
+      "issue": "רן מוגבל לתקציב אישי של 3200 ILS",
+      "decision": "רן לא משתתף בשייט ביום ראשון",
+      "reason": "עלות חלקו במלון, בתחבורה ובפעילויות המתוכננות עבורו היא 3165 ILS"
     }
   ],
   "budget": {
-    "total": 15085,
+    "total": 17085,
     "by_category": {
-      "transport": 1200,
-      "lodging": 8400,
+      "transport": 2000,
+      "lodging": 9600,
       "activities": 5485,
       "documents": 0,
       "local_transport": 0

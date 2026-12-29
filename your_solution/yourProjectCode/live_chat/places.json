@@ -4,7 +4,7 @@
     "illustration": true,
     "credit": "Henrik Sendelbach, CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:North_Beach_Eilat.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=North+Beach+Eilat",
+    "link": "https://eilat.city/info/%D7%9E%D7%9C%D7%95%D7%A0%D7%95%D7%AA-%D7%91%D7%90%D7%99%D7%9C%D7%AA",
     "official": false
   },
   "H-ETH-2": {
@@ -12,7 +12,7 @@
     "illustration": true,
     "credit": "Yigal Dekel, CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Eilat_night_hotels_2016.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=Eilat+promenade",
+    "link": "https://eilat.city/info/%D7%9E%D7%9C%D7%95%D7%A0%D7%95%D7%AA-%D7%91%D7%90%D7%99%D7%9C%D7%AA",
     "official": false
   },
   "H-ETH-3": {
@@ -20,7 +20,7 @@
     "illustration": true,
     "credit": "Zairon, CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Eilat_Blick_von_der_Promenade_in_die_Outskirts_09.JPG",
-    "link": "https://www.google.com/maps/search/?api=1&query=Eilat",
+    "link": "https://eilat.city/info/%D7%90%D7%A4%D7%A9%D7%A8%D7%95%D7%99%D7%95%D7%AA-%D7%9C%D7%99%D7%A0%D7%94-%D7%91%D7%90%D7%99%D7%9C%D7%AA",
     "official": false
   },
   "H-ATH-1": {
@@ -28,7 +28,7 @@
     "illustration": true,
     "credit": "Antonio Fajardo i López, CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Anafiotika.JPG",
-    "link": "https://www.google.com/maps/search/?api=1&query=Plaka+Athens",
+    "link": "https://www.thisisathens.org/neighbourhoods/plaka-guide",
     "official": false
   },
   "H-ATH-2": {
@@ -36,7 +36,7 @@
     "illustration": true,
     "credit": "C messier, CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:%CE%A0%CE%BB%CE%B1%CF%84%CE%B5%CE%AF%CE%B1_%CE%A3%CF%85%CE%BD%CF%84%CE%AC%CE%B3%CE%BC%CE%B1%CF%84%CE%BF%CF%82_6386.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=Syntagma+Square+Athens",
+    "link": "https://www.thisisathens.org/neighbourhoods/historic-centre-guide",
     "official": false
   },
   "H-ATH-3": {
@@ -44,7 +44,7 @@
     "illustration": true,
     "credit": "George E. Koronaios, CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Monastiraki_Square_on_June_6,_2020.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=Monastiraki+Athens",
+    "link": "https://www.thisisathens.org/neighbourhoods/monastiraki-psirri-guide",
     "official": false
   },
   "H-LON-1": {
@@ -52,7 +52,7 @@
     "illustration": true,
     "credit": "The wub, CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Kings_Cross_-_London_Kings_Cross_railway_station_-_20240915121948.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=Kings+Cross+London",
+    "link": "https://www.visitlondon.com/things-to-do/london-areas/kings-cross",
     "official": false
   },
   "H-LON-2": {
@@ -60,7 +60,7 @@
     "illustration": true,
     "credit": "Urban, CC BY-SA 2.5",
     "source": "https://commons.wikimedia.org/wiki/File:London_110.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=Notting+Hill+London",
+    "link": "https://www.visitlondon.com/things-to-do/london-areas/notting-hill",
     "official": false
   },
   "H-LON-3": {
@@ -68,7 +68,7 @@
     "illustration": true,
     "credit": "James Emmans, CC BY-SA 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Kings_Road_-_geograph.org.uk_-_7180899.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=Chelsea+London",
+    "link": "https://www.visitlondon.com/things-to-do/london-areas/chelsea",
     "official": false
   },
   "A-ETH-01": {
@@ -84,7 +84,7 @@
     "illustration": true,
     "credit": "Ester Inbar, Attribution",
     "source": "https://commons.wikimedia.org/wiki/File:EilatBay_ST_07.JPG",
-    "link": "https://www.google.com/maps/search/?api=1&query=Eilat+Mountains",
+    "link": "https://eilat.city/list/%D7%90%D7%98%D7%A8%D7%A7%D7%A6%D7%99%D7%95%D7%AA",
     "official": false
   },
   "A-ETH-03": {
@@ -92,15 +92,15 @@
     "illustration": false,
     "credit": "ד\"ר אבישי טייכר, CC BY 2.5",
     "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_8126_underwater_observatory_in_eilat.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=Underwater+Observatory+Eilat",
-    "official": false
+    "link": "https://coralworld.co.il/",
+    "official": true
   },
   "A-ETH-04": {
     "image": "A-ETH-04.jpg",
     "illustration": true,
     "credit": "israeltourism from Israel, CC BY-SA 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Eilat_by_the_Red_Sea_(7716934936).jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=Eilat+Marina",
+    "link": "https://eilat.city/list/%D7%90%D7%98%D7%A8%D7%A7%D7%A6%D7%99%D7%95%D7%AA",
     "official": false
   },
   "A-ETH-05": {
@@ -108,7 +108,7 @@
     "illustration": true,
     "credit": "User:Mattes, Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Fish_stuffed_with_Thai_herbs.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=fish+restaurants+Eilat",
+    "link": "https://eilat.city/list/%D7%9E%D7%A1%D7%A2%D7%93%D7%95%D7%AA",
     "official": false
   },
   "A-ETH-06": {
@@ -116,7 +116,7 @@
     "illustration": true,
     "credit": "Gila Brand, CC BY 2.5",
     "source": "https://commons.wikimedia.org/wiki/File:Salad.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=vegetarian+restaurants+Eilat",
+    "link": "https://eilat.city/list/%D7%9E%D7%A1%D7%A2%D7%93%D7%95%D7%AA",
     "official": false
   },
   "A-ETH-07": {
@@ -124,7 +124,7 @@
     "illustration": true,
     "credit": "Malagalabombonera, CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Wikipedia_space_ibiza(03).jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=nightclubs+Eilat",
+    "link": "https://eilat.city/info/%D7%97%D7%99%D7%99-%D7%9C%D7%99%D7%9C%D7%94-%D7%91%D7%90%D7%99%D7%9C%D7%AA",
     "official": false
   },
   "A-ETH-08": {
@@ -132,7 +132,7 @@
     "illustration": true,
     "credit": "Harkany, CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Medicinal_spa_of_Hark%C3%A1ny.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=spa+Eilat",
+    "link": "https://eilat.city/list/%D7%A1%D7%A4%D7%90-%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99%D7%9D-%D7%95%D7%A2%D7%99%D7%A1%D7%95%D7%99%D7%99%D7%9D",
     "official": false
   },
   "A-ETH-09": {
@@ -140,7 +140,7 @@
     "illustration": true,
     "credit": "Jon Sullivan, Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Steak_with_shitaki_mushrooms.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=steak+restaurants+Eilat",
+    "link": "https://eilat.city/list/%D7%9E%D7%A1%D7%A2%D7%93%D7%95%D7%AA",
     "official": false
   },
   "A-ETH-10": {
@@ -148,7 +148,7 @@
     "illustration": true,
     "credit": "Ralf Roletschek, CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0084.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=bars+Eilat+promenade",
+    "link": "https://eilat.city/info/%D7%97%D7%99%D7%99-%D7%9C%D7%99%D7%9C%D7%94-%D7%91%D7%90%D7%99%D7%9C%D7%AA",
     "official": false
   },
   "A-ATH-01": {
@@ -156,23 +156,23 @@
     "illustration": false,
     "credit": "Steve Swayne, CC BY 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=Acropolis+of+Athens",
-    "official": false
+    "link": "https://www.hh.gr/en/destinations/acropolis-of-athens/",
+    "official": true
   },
   "A-ATH-02": {
     "image": "A-ATH-02.jpg",
     "illustration": false,
     "credit": "Tomisti, CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:New_Acropolis_Museum_5.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=Acropolis+Museum+Athens",
-    "official": false
+    "link": "https://www.theacropolismuseum.gr/",
+    "official": true
   },
   "A-ATH-03": {
     "image": "A-ATH-03.jpg",
     "illustration": false,
     "credit": "Joanbanjo, CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Carrer_del_barri_de_Plaka,_Atenes.JPG",
-    "link": "https://www.google.com/maps/search/?api=1&query=Plaka+Athens",
+    "link": "https://www.thisisathens.org/neighbourhoods/plaka-guide",
     "official": false
   },
   "A-ATH-04": {
@@ -180,7 +180,7 @@
     "illustration": false,
     "credit": "Apaleutos25, CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:%CE%9B%CF%85%CE%BA%CE%B1%CE%B2%CE%B7%CF%84%CF%84%CF%8C%CF%82_-_Mount_Lycabettus.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=Mount+Lycabettus+Athens",
+    "link": "https://www.lycabettushill.com/",
     "official": false
   },
   "A-ATH-05": {
@@ -188,15 +188,15 @@
     "illustration": false,
     "credit": "Berthold Werner, CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Greece_Cape_Sounion_BW_2017-10-09_10-12-43.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=Temple+of+Poseidon+Sounion",
-    "official": false
+    "link": "https://www.hh.gr/en/destinations/sounion/",
+    "official": true
   },
   "A-ATH-06": {
     "image": "A-ATH-06.jpg",
     "illustration": true,
     "credit": "Heiko Gorski (Moonshadow), CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Naxos_Taverna.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=tavernas+Plaka+Athens",
+    "link": "https://www.thisisathens.org/restaurants/greek-food/editors-picks-favourite-tavernas",
     "official": false
   },
   "A-ATH-07": {
@@ -204,7 +204,7 @@
     "illustration": true,
     "credit": "EntaXoyas, CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CF%8C_%CE%A3%CE%BF%CF%85%CE%B2%CE%BB%CE%AC%CE%BA%CE%B9_-_panoramio.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=souvlaki+Athens",
+    "link": "https://www.thisisathens.org/restaurants/cheap-eats/souvlaki-gyros-street-food",
     "official": false
   },
   "A-ATH-08": {
@@ -212,7 +212,7 @@
     "illustration": true,
     "credit": "Χρήστης Templar52, Attribution",
     "source": "https://commons.wikimedia.org/wiki/File:Tehnopolis_Athens.JPG",
-    "link": "https://www.google.com/maps/search/?api=1&query=bars+Gazi+Athens",
+    "link": "https://www.thisisathens.org/neighbourhoods/gazi-keramikos-guide",
     "official": false
   },
   "A-ATH-09": {
@@ -220,7 +220,7 @@
     "illustration": true,
     "credit": "Amirpashaei, CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Ali_Gholi_Agha_hammam,_Isfahan,_Iran.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=hammam+Athens",
+    "link": "https://www.thisisathens.org/",
     "official": false
   },
   "A-ATH-10": {
@@ -228,7 +228,7 @@
     "illustration": true,
     "credit": "Andrew Parlette, CC BY 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Athens_Acropolis_at_Daybreak.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=rooftop+restaurants+Acropolis+view+Athens",
+    "link": "https://www.thisisathens.org/nightlife/bars/rooftop-bars",
     "official": false
   },
   "A-LON-01": {
@@ -268,7 +268,7 @@
     "illustration": true,
     "credit": "VinPrasad, CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Tradtional_Thali.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=Indian+vegetarian+restaurants+London",
+    "link": "https://www.visitlondon.com/things-to-do/food-and-drink",
     "official": false
   },
   "A-LON-06": {
@@ -276,7 +276,7 @@
     "illustration": true,
     "credit": "Acabashi, CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Sunday_roast_lamb_Cock_Inn_Henham_Essex_England_01.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=steak+pubs+London",
+    "link": "https://www.visitlondon.com/things-to-do/food-and-drink/pub-and-bar/traditional-london-pubs",
     "official": false
   },
   "A-LON-07": {
@@ -284,7 +284,7 @@
     "illustration": true,
     "credit": "Pedro Szekely from Los Angeles, USA, CC BY-SA 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:London_(44761485915).jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=West+End+theatres+London",
+    "link": "https://www.visitlondon.com/things-to-do/whats-on/theatre",
     "official": false
   },
   "A-LON-08": {
@@ -292,7 +292,7 @@
     "illustration": true,
     "credit": "Leandro Neumann Ciuffo, CC BY 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Soho_(1877979497).jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=cocktail+bars+Soho+London",
+    "link": "https://www.visitlondon.com/things-to-do/food-and-drink/pub-and-bar/cocktail-bar",
     "official": false
   },
   "A-LON-09": {
@@ -300,7 +300,7 @@
     "illustration": true,
     "credit": "Diliff, CC BY 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:London_Thames_Sunset_panorama_-_Feb_2008.jpg",
-    "link": "https://www.google.com/maps/search/?api=1&query=Thames+river+cruise+London",
+    "link": "https://www.visitlondon.com/things-to-do/sightseeing/sightseeing-tours/river-tour",
     "official": false
   },
   "A-LON-10": {
