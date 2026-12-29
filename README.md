@@ -8,9 +8,7 @@
  
 ## 🎬 סרטון הדגמה
 
-[▶️ לצפייה בסרטון](https://github.com/user-attachments/assets/8dabef8e-1451-41f2-9a35-cf48c8c54015)
-
-
+[▶️ לצפייה בסרטון](https://github.com/user-attachments/assets/4a4ef256-7f0a-4324-ac8c-2ac230848653)
  
 ## 🎯 מה עשיתי בפרויקט
 
