@@ -1,9 +1,17 @@
 <div dir="rtl">
 
-# &rlm;✈️ The Trip Quest
+# &rlm;✈️ Traveling with agents
 
 ### טיול קבוצתי שמתכנן צוות סוכני AI
 
+נבנה במסגרת Quest 2 של **Place IL**.
+ 
+## 🎬 סרטון הדגמה
+
+[▶️ לצפייה בסרטון](https://github.com/user-attachments/assets/8dabef8e-1451-41f2-9a35-cf48c8c54015)
+
+
+ 
 ## 🎯 מה עשיתי בפרויקט
 
 בניתי צוות של חמישה סוכני AI שמתכנן טיול קבוצתי ל-5 מטיילים.<br>
