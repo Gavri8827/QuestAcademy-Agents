@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>צוות הטיול של נועה</title>
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#10172b);--ink:light-dark(#141a2e,#eef1fa);--soft:light-dark(#5a6178,#a5aec8);
+  --line:light-dark(#dfe3ee,#2c3656);--noa:light-dark(#ffe1d6,#5a2e22);--team:light-dark(#eef2fb,#1b2543);
+  --side:#252c52;--accent:light-dark(#c8401b,#ff9270);--on:light-dark(#fff,#2a0f06);
+  --propose:light-dark(#2f5aa8,#9dbdf5);--good:light-dark(#157347,#72d6a1);--bad:light-dark(#b3261e,#ff9a92)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Heebo,Arial,sans-serif;display:grid;grid-template-columns:290px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:none;padding:0 16px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+
+aside{background:var(--side);color:#fff;padding:26px 20px;display:flex;flex-direction:column;gap:20px;overflow-y:auto}
+h1{font-size:27px;line-height:1.15;margin:0}
+#team{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#team li{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;padding:9px;border-radius:12px}
+#team svg{width:42px;height:42px;padding:9px;border-radius:50%;background:#3b4476;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#team b{display:block;line-height:1.3}
+#team span{font-size:14px;color:#c3cae6;line-height:1.35;display:block}
+#team li.on{background:#fff;color:#141a2e}
+#team li.on svg{background:#c8401b;animation:beat 1.4s infinite}
+#team li.on span{color:#5a6178}
+@keyframes beat{50%{box-shadow:0 0 0 7px #c8401b33}}
+aside button{border-color:#59639a;margin-top:auto}
+
+main{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%}
+#log{overflow-y:auto;padding:26px max(4vw,16px)}
+#log>*{max-width:760px;margin:0 auto 14px}
+.msg{display:flex}
+.msg p{margin:0;padding:10px 15px;border-radius:16px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}
+.noa p{background:var(--noa);border-start-start-radius:4px}
+.you{justify-content:flex-end}.you p{background:var(--team);border-start-end-radius:4px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h2{font-size:21px;line-height:1.25;margin:0 0 4px}
+.card h3{font-size:16px;margin:16px 0 4px}
+.card p{margin:4px 0}.card ul{margin:0;padding:0;list-style:none}
+.card li{padding:5px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.card li:first-child{border:0}
+.soft{color:var(--soft)}.hours{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.sum{font-size:26px;font-weight:700;line-height:1.3}
+.gives{color:var(--accent);font-weight:600}
+.go{background:var(--accent);color:var(--on);border:0;font-weight:600;margin-top:14px}
+#log>.wide{max-width:1240px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.acts .go{margin:0}
+.paid{font-size:14px;margin-top:8px}
+.ready{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.ready button{text-align:start;padding:12px 16px}
+.ready button:hover,.up:hover{border-color:var(--accent)}
+.ready b,.ready span{display:block}.ready span{font-size:14px;line-height:1.45}
+.up{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;cursor:pointer;margin-top:6px}
+.up:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.up input{position:absolute;width:1px;height:1px;opacity:0}
+.wrong{color:var(--bad)}
+.two>.card:has(>.full[open]){grid-column:1/-1}
+
+.sched{container-type:inline-size;margin-top:10px}
+.hotel{display:grid;gap:4px 16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.hotel>div{padding:10px 14px}
+.days{display:grid;gap:14px}
+.day{background:var(--team);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:10px}
+.card .day h3{margin:0}
+.day h3 span{display:block;font-weight:400;font-size:14px}
+.slot{background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:1 1 130px}
+.slot>div{padding:8px 10px;overflow-wrap:break-word}
+.slot b{display:block;line-height:1.35}
+.slot .hours{font-weight:600;color:var(--propose)}
+.slot .soft{font-size:14px}
+.ride{border-inline-start:4px solid var(--propose)}
+.together{display:flex;flex-wrap:wrap;gap:8px}
+.together>p{flex:1 0 100%;margin:0;font-size:14px;font-weight:600}
+.pic{position:relative;margin:0}
+.pic img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.pic figcaption{position:absolute;inset-block-end:6px;inset-inline-start:6px;background:#141a2ed9;color:#fff;font-size:12px;padding:1px 8px;border-radius:8px}
+.link{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600}
+.credits a{color:inherit}.credits li{font-size:13px}
+@container (min-width:560px){.hotel{grid-template-columns:220px minmax(0,1fr)}}
+@container (min-width:860px){.days{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}.day{padding:8px}}
+.error{border-color:var(--bad)}
+.error pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin:6px 0 0;color:var(--soft);direction:ltr;text-align:left}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+details summary{cursor:pointer;padding:10px 0;color:var(--accent);font-weight:600}
+.run{padding:8px 20px}
+.run>summary{color:var(--ink)}
+.run ol{list-style:none;margin:0;padding:0}
+.run li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-top:1px solid var(--line)}
+.run li div{grid-column:1/-1;overflow-wrap:anywhere}
+.tag{font-size:14px;font-weight:600;color:var(--propose)}
+.approve .tag{color:var(--good)}.veto .tag{color:var(--bad)}
+
+footer{border-top:1px solid var(--line);padding:12px max(4vw,16px) 16px}
+footer>*{max-width:760px;margin:0 auto}
+#now{display:flex;align-items:center;gap:12px;min-height:44px;color:var(--soft)}
+#now button{margin-inline-start:auto}
+form{display:flex;gap:10px;align-items:flex-end}
+textarea{flex:1;resize:none;min-height:50px;max-height:170px;padding:12px 14px;border:1px solid var(--soft);border-radius:12px;background:var(--bg)}
+form button{min-height:50px;background:var(--side);color:#fff;border-color:var(--side);font-weight:600}
+
+@media(max-width:760px){
+  body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  aside{padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;overflow:visible}
+  h1{font-size:20px}aside button{margin:0}
+  #team{grid-column:1/-1;grid-template-columns:repeat(5,1fr);gap:4px}
+  #team li{grid-template-columns:1fr;justify-items:center;text-align:center;gap:4px;padding:6px 2px}
+  #team span{display:none}#team b{font-size:13px;font-weight:600}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<aside>
+  <h1>צוות הטיול של נועה</h1>
+  <ul id="team">
+    <li data-a="travel_agent"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg><div><b>סוכן הנסיעות</b><span>מנהל את הצוות</span></div></li>
+    <li data-a="rules"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg><div><b>חוקים</b><span>בודק, רשאי לפסול</span></div></li>
+    <li data-a="budget"><svg viewBox="0 0 24 24"><path d="M3 7h16v12H3zM3 7l12-4v4M15 13h4"/></svg><div><b>תקציב</b><span>בודק, רשאי לפסול</span></div></li>
+    <li data-a="transport"><svg viewBox="0 0 24 24"><path d="M21 3L3 11l6 3 3 6zM9 14l5-4"/></svg><div><b>תחבורה</b><span>מציע הלוך וחזור</span></div></li>
+    <li data-a="trip_planner"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11.5a7 7 0 0 0-14 0C5 15 12 21 12 21zM12 7v5M9.5 9.5h5"/></svg><div><b>תוכנית טיול</b><span>מציע מלון ופעילויות</span></div></li>
+  </ul>
+  <button id="reset" type="button">שיחה חדשה</button>
+</aside>
+<main>
+  <div id="log" aria-live="polite"></div>
+  <footer>
+    <div id="now" hidden><span id="nowText"></span><button id="stop" type="button">לעצור</button></div>
+    <form id="form">
+      <textarea id="text" rows="1" maxlength="2000" aria-label="הודעה לצוות" placeholder="לכתוב לצוות"></textarea>
+      <button id="send">שליחה</button>
+    </form>
+  </footer>
+</main>
+<script>
+{
+const NAMES={travel_agent:'סוכן הנסיעות',rules:'חוקים',budget:'תקציב',transport:'תחבורה',trip_planner:'תוכנית טיול'};
+const DOES={chat:'קורא את ההודעה שלך',travel_agent:'סוכן הנסיעות מחליט על הצעד הבא',rules:'חוקים בודק את ההצעה',budget:'תקציב בודק את ההצעה',transport:'תחבורה מחפש כרטיסים',trip_planner:'תוכנית טיול בונה את הימים'};
+const ACTS={propose:'מציע',revise:'מתקן',approve:'מאשר',veto:'פוסל'};
+const $=id=>document.getElementById(id),log=$('log');
+let after=0,version=0,steps=null,since=0,lastWork=null,offline=false;
+
+// text from the team and from Noa is always added as text, never as HTML
+const el=(tag,cls,...kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids.filter(k=>k!=null));return e};
+const nis=n=>typeof n==='number'?n.toLocaleString('he-IL')+' ש"ח':'לא ידוע';
+const list=rows=>el('ul','',...rows.map(r=>el('li','',...[].concat(r))));
+const bubble=(who,text)=>el('div','msg '+who,el('p','',text));
+const post=(path,body)=>fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(r=>r.json());
+
+let places={},scenarios=[];
+
+function welcome(){
+  const pick=el('div','ready',...scenarios.map(s=>{
+    const b=el('button','',el('b','',s.title),el('span','soft',s.story));b.type='button';
+    b.onclick=()=>post('/load',{text:s.id}).then(tick,tick);return b}));
+  const file=el('input'),wrong=el('div','wrong');file.type='file';file.accept='.json,application/json';wrong.setAttribute('role','alert');
+  file.onchange=async()=>{
+    const f=file.files[0];if(!f)return;
+    wrong.replaceChildren();
+    try{
+      const a=f.size>90000?{ok:false,errors:['הקובץ גדול מדי']}:await post('/upload',{text:await f.text()});
+      if(!a.ok)wrong.append(el('p','','אי אפשר להשתמש בקובץ:'),list(a.errors||['השרת לא הצליח לקרוא אותו']));
+    }catch{wrong.append(el('p','','אין קשר לשרת.'))}
+    file.value='';tick();
+  };
+  const start=el('section','card',el('h2','','בחירת טיול מוכן'),pick,
+    el('h3','','או העלאת קובץ JSON'),el('p','soft','באותו מבנה כמו קובצי התרחישים.'),el('label','up','בחירת קובץ',file),wrong);
+  start.id='startCard';
+  log.replaceChildren(bubble('you','היי נועה, לאן נוסעים? אפשר לבחור טיול מוכן, להעלות קובץ, או פשוט לכתוב לי למטה: מתי, מה התקציב לכל הקבוצה, ואם חייבים חו"ל.\nאני כבר מכיר את דנה, איתי, רן ויעל. אם מישהו מצטרף או לא מגיע, כתבי לי.'),start);
+}
+function requestCard(r,saved){
+  const go=el('button','go','שהצוות יתחיל');go.type='button';
+  const acts=el('div','acts',go);
+  const run=path=>()=>{acts.querySelectorAll('button').forEach(b=>b.disabled=true);post(path).then(tick,tick)};
+  go.onclick=run('/start');
+  if(saved){const b=el('button','','להציג תוכנית שמורה');b.type='button';b.onclick=run('/saved');acts.append(b)}
+  return el('section','card request',el('h2','','הבקשה לצוות'),
+    el('p','',`${r.start} עד ${r.end}`),
+    el('p','',`תקציב לקבוצה: ${nis(r.budget)}`),
+    el('p','',(r.abroad_only?'חייבים חו"ל. ':'לא חייבים חו"ל. ')+'יעדים לבדיקה: '+r.destinations.join(', ')),
+    list(r.travelers.map(t=>[el('b','',t.name),' ',el('span','soft',t.facts.join(' · '))])),
+    el('div','todo',acts,el('p','soft paid','הפעלת הצוות משתמשת במודל בתשלום.')));
+}
+
+// photos and links come from places.json, by the id of the hotel or activity
+function picture(id){
+  const p=places[id];if(!p)return null;
+  const img=el('img');img.src='/images/'+p.image;img.alt='';img.loading='lazy';
+  return el('figure','pic',img,p.illustration?el('figcaption','','להמחשה'):null);
+}
+function outside(text,url,cls){const a=el('a',cls||'',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+const placeLink=id=>places[id]?outside(places[id].official?'לאתר הרשמי':'חיפוש במפה',places[id].link,'link'):null;
+const each=n=>typeof n==='number'?(n?nis(n)+' לאדם':'בחינם'):null;
+function slot(x){
+  return el('article','slot'+(x.id?'':' ride'),x.id?picture(x.id):null,el('div','',el('span','hours',x.hours),el('b','',x.name),
+    el('div','soft',[each(x.price_pp),x.who].filter(Boolean).join(' · ')),x.id?placeLink(x.id):null));
+}
+function dayColumn(name,items){
+  // items that overlap in time are shown together
+  const groups=[];let end='';
+  for(const x of [...items].sort((a,b)=>a.hours.localeCompare(b.hours))){
+    const [from,to]=x.hours.split('-');
+    if(groups.length&&from<end)groups.at(-1).push(x);else{groups.push([x]);end=''}
+    if(to>end)end=to;
+  }
+  const [week,day]=name.split(', ');
+  return el('section','day',el('h3','',week,el('span','soft',day)),
+    ...(items.some(x=>x.id)?[]:[el('p','soft','יום חופשי')]),
+    ...groups.map(g=>g.length>1?el('div','together',el('p','soft','במקביל'),...g.map(slot)):slot(g[0])));
+}
+function schedule(p){
+  const days=new Map();
+  for(const d of [...p.days,...p.tickets].sort((a,b)=>a.date.localeCompare(b.date)))if(!days.has(d.date))days.set(d.date,[d.day,[]]);
+  for(const t of p.tickets)days.get(t.date)[1].push(t);
+  for(const d of p.days)days.get(d.date)[1].push(...d.items);
+  const grid=el('div','days',...[...days.values()].map(([name,items])=>dayColumn(name,items)));
+  grid.style.setProperty('--n',days.size);
+  return el('div','sched',...p.hotels.map(h=>el('div','hotel',picture(h.id),
+    el('div','',el('b','',h.name),el('div','soft',`${h.from} עד ${h.to}`),el('div','',h.rooms.join(' · ')),placeLink(h.id)))),grid);
+}
+function credits(p){
+  const ids=[...new Set([...p.hotels.map(h=>h.id),...p.days.flatMap(d=>d.items.map(i=>i.id))])].filter(i=>places[i]);
+  const names=Object.fromEntries([...p.hotels,...p.days.flatMap(d=>d.items)].map(x=>[x.id,x.name]));
+  return el('details','credits',el('summary','','קרדיט לתמונות'),list(ids.map(i=>[names[i]+': ',outside(places[i].credit,places[i].source)])));
+}
+function planCard(p,title){
+  const body=[schedule(p)];
+  if(p.documents.length)body.push(el('h3','','מסמכים'),list(p.documents.map(d=>[d.name+' ',el('span','soft',d.who)])));
+  if(p.tradeoffs.length)body.push(el('h3','','פשרות'),list(p.tradeoffs.map(t=>[el('b','',t.who),' '+t.text])));
+  const head=[el('h2','',title||p.destination),el('p','sum',nis(p.total)),el('p','soft',`מתוך תקציב של ${nis(p.budget)}`)];
+  if(p.relaxes.length)head.push(el('p','gives','מוותרים על: '+p.relaxes.join(', ')));
+  if(title)return el('section','card result wide',...head,...body,credits(p));
+  return el('section','card',...head,el('details','full',el('summary','','ללוח הזמנים המלא'),...body,credits(p)));
+}
+function add(e){
+  $('startCard')?.remove();
+  if(e.kind==='noa')return log.append(bubble('noa',e.text));
+  if(e.kind==='team')return log.append(bubble('you',e.text));
+  if(e.kind==='request')return log.append(requestCard(e.request,e.saved));
+  if(e.kind==='start'){
+    steps=el('ol');const d=el('details','card run',el('summary','','הצוות עובד'),steps);d.open=true;
+    return log.append(d);
+  }
+  if(e.kind==='step'&&steps){
+    const extra=e.round>1?`, סבב ${e.round}`:'';
+    steps.append(el('li',e.action,el('b','',e.agent==='travel_agent'?`${NAMES[e.agent]} אל ${NAMES[e.to]||e.to}`:NAMES[e.agent]||e.agent),
+      el('span','tag',(ACTS[e.action]||e.action)+extra),el('div','soft',e.text)));
+    steps.previousSibling.textContent=`הצוות עובד: ${steps.children.length} הודעות`;return;
+  }
+  if(steps&&e.kind!=='step'){steps.previousSibling.textContent=`מה קרה בצוות: ${steps.children.length} הודעות`;if(e.kind!=='error')steps.parentNode.open=false;steps=null}
+  if(e.kind==='plan')return log.append(planCard(e.plan,'התוכנית: '+e.plan.destination));
+  if(e.kind==='alternatives'){
+    log.append(el('section','card result',el('h2','','אין תוכנית שעומדת בהכול'),list(e.constraints)),el('div','two wide',...e.plans.map(p=>planCard(p))));return;
+  }
+  if(e.kind==='error')log.append(el('section','card error',el('p','',e.text),e.detail?el('pre','',e.detail):null));
+}
+function status(s){
+  if(s.working!==lastWork){lastWork=s.working;since=Date.now()}
+  $('now').hidden=!s.busy&&!offline;
+  const sec=Math.round((Date.now()-since)/1000);
+  $('nowText').textContent=offline?'אין קשר לשרת. לבדוק שהפקודה עדיין רצה בטרמינל.':s.stopping?'עוצר אחרי הצעד הנוכחי':(DOES[s.working]||'עובד')+(sec>2?` (${sec} שניות)`:'');
+  $('stop').hidden=offline||s.phase!=='running'||s.stopping;
+  $('send').disabled=s.busy||offline;$('reset').disabled=s.busy||offline;
+  document.querySelectorAll('#team li').forEach(li=>li.classList.toggle('on',s.busy&&li.dataset.a===s.working));
+  const cards=[...document.querySelectorAll('.request .todo')];
+  cards.forEach((c,i)=>{c.hidden=i<cards.length-1||s.phase!=='ready';c.querySelectorAll('button').forEach(b=>b.disabled=s.busy)});
+}
+let last={busy:false,phase:'talking'},ticking=false;
+async function tick(){
+  if(ticking)return;ticking=true;
+  try{
+    const s=await(await fetch(`/events?after=${after}&version=${version}`)).json();offline=false;
+    if(s.version!==version){version=s.version;after=0;steps=null;welcome()}
+    const low=log.scrollHeight-log.scrollTop-log.clientHeight<140;
+    for(const e of s.events){add(e);after=e.n}
+    last=s;status(s);
+    const big=s.events.findLast(e=>e.kind==='plan'||e.kind==='alternatives');
+    // a plan is long: show it from its top, not from its end
+    if(big){const c=[...log.querySelectorAll('.result')].pop();log.scrollTop+=c.getBoundingClientRect().top-log.getBoundingClientRect().top-16}
+    else if(s.events.length&&(low||s.events.some(e=>e.kind==='noa')))log.scrollTop=log.scrollHeight;
+  }catch(e){offline=true;status(last)}
+  ticking=false;
+}
+const text=$('text'),fit=()=>{text.style.height='auto';text.style.height=Math.min(text.scrollHeight+2,170)+'px'};
+text.oninput=fit;
+text.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit()}};
+$('form').onsubmit=async e=>{
+  e.preventDefault();const t=text.value.trim();
+  if(!t||last.busy||offline)return;
+  $('send').disabled=true;
+  try{if((await post('/write',{text:t})).ok){text.value='';fit()}}catch{offline=true}
+  tick();
+};
+$('stop').onclick=()=>post('/stop').then(tick);
+$('reset').onclick=()=>post('/reset').then(tick);
+fetch('/start').then(r=>r.json()).then(s=>{places=s.places;scenarios=s.scenarios},()=>{offline=true})
+  .then(()=>{welcome();tick();setInterval(tick,700);text.focus()});
+}
+</script>
+</body>
+</html>

@@ -14,7 +14,7 @@ import team as team_code
 from team import (CONNECTION, EXPECTED, blockers, case_scenario, cheapest_beds, cheapest_tickets, decision_problems,
                   is_full, judge_run, next_steps, passed, run_case, _read)
 from test_travel_agent import STAGE3_EXPECT
-from travel_data import HOTELS, TRANSPORT, destination, trip_dates
+from travel_data import HOTELS, TRANSPORT, destination, passport_dates, traveler_times, trip_dates
 
 S0 = s0_scenario()
 S0_EXPECTED = EXPECTED["s0"]
@@ -76,7 +76,7 @@ def question(s, alternatives):
         text = {"abroad_only": 'מוותרים על הדרישה לחו"ל', "passport": "מוותרים על כלל הדרכון"}.get(a["relaxes"][0])
         over = expected_budget(s, a["destination"], a)[1]
         parts.append(f"{destination(a['destination'])['name']}: " + (text or "חורגים מהתקציב, " + ", ".join(
-            f"{k} ב-{v:,}" for k, v in over.items())))
+            f"{'תקציב הקבוצה' if k == 'group' else 'התקציב האישי של ' + k} ב-{v:,}" for k, v in over.items())))
     return "איזו חלופה את מעדיפה? " + "; ".join(parts)
 
 
@@ -183,6 +183,57 @@ def test_relaxes_reaches_the_proposers(team):
     for s in calls:
         want = blockers(run["scenario"], s["destination"]) or ["budget"] if s["stage"] == "alternative" else None
         assert s["input"]["relaxes"] == want, s["n"]
+
+
+def test_vetoed_proposal_leaves_the_state(team):
+    """After a veto, the travel agent sees only the corrected version. The proposer still gets the old one."""
+    folder, run, *_ = team(case_scenario("s4"))
+    seen = 0
+    for before, s in zip(run["steps"], run["steps"][1:]):
+        if s["agent"] != "travel_agent":
+            continue
+        state = s["input"]["state"]
+        if before["agent"] in ("transport", "trip_planner") and before["input"]["veto"]:
+            assert "proposal" not in state
+            assert before["input"]["veto"]["proposal"]
+            seen += 1
+        assert "vetoed_proposal" not in state, s["n"]
+    assert seen
+
+
+def test_traveler_times_agree_with_the_validator():
+    for t in TRANSPORT.values():
+        one = [{"transport_id": t["id"], "date": "2027-03-07", "traveler_ids": ["noa"]}]
+        row, = traveler_times(t["city"], one)
+        transfer, timing = destination(t["city"])["transfer_min"], team_code.VALIDATE
+        if t["direction"] == "outbound":
+            assert timing.tmin(row["earliest_start"]) == timing.tmin(t["arrive"]) + transfer
+        else:
+            wait = 180 if t["mode"] == "flight" else 30
+            assert timing.tmin(row["must_leave_by"]) == timing.tmin(t["depart"]) - wait - transfer
+
+
+def test_passport_dates_agree_with_the_validator():
+    for case in team_code.CASES:
+        s = case_scenario(case)
+        rows = passport_dates(s, s["destinations_allowed"])
+        assert {r["destination"] for r in rows} == {"ATH", "LON"}  # Eilat has no passport rule
+        assert len(rows) == 2 * len(s["travelers"])
+        end = team_code.VALIDATE.d_of(s["trip"]["end_date"])
+        for r in rows:
+            rule = destination(r["destination"])["passport"]
+            need = team_code.VALIDATE.add_months(end, rule.get("min_validity_months_after_departure", 0))
+            assert r["must_be_valid_until"] == str(need)
+            assert (r["days_to_spare"] < 0) == (team_code.VALIDATE.d_of(r["passport_expires"]) < need)
+
+
+def test_passport_alternative_only_when_needed():
+    full = {"transport": [1], "lodging": [1], "days": [1]}
+    over = {"from": "budget", "verdict": "veto", "overage": {"group": 5}}
+    state = {"plans": {"LON": {"plan": full, "last_verdict": over}}, "destination": "ETH", "proposal": full,
+             "message": {"from": "budget", "verdict": "approve"}, "relaxes": ["abroad_only"]}
+    assert team_code.needless_passport(state)
+    assert not team_code.needless_passport({**state, "plans": {}})
 
 
 def test_s0_runs_have_their_own_folder(team, monkeypatch, tmp_path):
@@ -431,6 +482,7 @@ def test_infeasible_case_asks_noa(team, case):
     ("s4", "4,305", ""),                     # not by how much
     ("s2_abroad", "3,805", ""),              # how much over for the group is missing
     ("s2_abroad", "965", ""),                # how much over for Ran is missing
+    ("s2_abroad", "האישי", ""),              # Ran's overage is not said to be of his personal budget
     ("s4", "אילת", "חלופה"),                 # an alternative is not named
     ("s4", 'מוותרים על הדרישה לחו"ל', ""),    # what is given up is missing
 ])

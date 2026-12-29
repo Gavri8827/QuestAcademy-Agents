@@ -16,12 +16,15 @@ what an agent wrote. If the travel agent decides wrong, the fix is in its prompt
    - rules: `rules.open(scenario, dec["destinations"])` if the message has destinations, else
      `rules.check(scenario, dec["destination"], dec["proposal"])`
    - budget: `budget.check(scenario, dec["destination"], dec["proposal"])`
-   - transport: `transport.propose(scenario, dec["destination"], dec.get("veto"))`
-   - trip_planner: `trip_planner.propose(scenario, dec["destination"], dec.get("transport"), dec.get("veto"))`
-   - In stage `alternative` the agent is called with these same parameters. `relaxes` is never passed to an agent.
+   - transport: `transport.propose(scenario, dec["destination"], dec.get("veto"), relaxes)`
+   - trip_planner: `trip_planner.propose(scenario, dec["destination"], dec.get("transport"), dec.get("veto"), relaxes)`
+   - `relaxes` is what the travel agent wrote for the current alternative (if it did not repeat it, what it wrote
+     before for this same alternative). Outside an alternative it is empty. Rules and budget do not get it.
 3. Add to the state:
    - the step's fields as the travel agent wrote them (destination, stage, round, proposal, transport);
      if the step has `relaxes`, save it in `state.relaxes` for this destination;
+   - when transport or trip_planner answers after a veto, the old `proposal` is removed from the state, so the new one in
+     `message` is the only version the travel agent can send;
    - the answer as `message = {"from": agent, ...answer}`, unchanged (a veto is passed back in full, never
      filtered); the rules agent's opening answer also goes into allowed, rejected, documents.
 4. **When the destination changes** (the step's `destination` is different from `state.destination`), before

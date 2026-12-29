@@ -216,6 +216,9 @@ def run(sid, out_dir):
             for k in ("stage", "round", "proposal", "transport", "relaxes"):
                 if dec.get(k) is not None:
                     state[k] = dec[k]
+            # after a veto the old version leaves the state, so it can't be sent again in place of the new one in "message"
+            if to in PROPOSERS and dec.get("veto"):
+                state.pop("proposal", None)
             state["message"] = {"from": to, **answer}
             if to == "rules" and dec.get("destinations"):
                 for k in ("allowed", "rejected", "documents"):

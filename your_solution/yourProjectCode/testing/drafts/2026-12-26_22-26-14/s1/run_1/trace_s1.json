@@ -1,0 +1,114 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "נא לבדוק אילו יעדים מותרים לקבוצה ומה נדרשים המסמכים לכל יעד.",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "rules",
+    "action": "veto",
+    "summary": "ATH: דרכון: הדרכון של יעל אינו תקף לפחות 3 חודשים לאחר סוף הטיול.",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "rules",
+    "action": "approve",
+    "summary": "יעדים מותרים: ETH, LON",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "אילת היא היעד הראשון ברשימת היעדים המותרים שטרם נוסה.",
+    "round": 1
+  },
+  {
+    "step": 5,
+    "agent": "transport",
+    "action": "propose",
+    "summary": "תחבורה: T-ETH-B1, T-ETH-B2",
+    "round": 1
+  },
+  {
+    "step": 6,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "התקבלה הצעת תחבורה לאילת; יש לבדוק אותה מול הכללים.",
+    "round": 1
+  },
+  {
+    "step": 7,
+    "agent": "rules",
+    "action": "approve",
+    "summary": "עומד בכללים",
+    "round": 1
+  },
+  {
+    "step": 8,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "הכללים אישרו את ההצעה; מעבירה אותה לבדיקת תקציב.",
+    "round": 1
+  },
+  {
+    "step": 9,
+    "agent": "budget",
+    "action": "approve",
+    "summary": "בתקציב, סה\"כ 1200",
+    "round": 1
+  },
+  {
+    "step": 10,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "התחבורה לאילת אושרה על ידי התקציב. יש לתכנן לינה ופעילויות לימים 7–11 במרץ 2027.",
+    "round": 1
+  },
+  {
+    "step": 11,
+    "agent": "trip_planner",
+    "action": "propose",
+    "summary": "מלון: H-ETH-1; 9 פעילויות",
+    "round": 1
+  },
+  {
+    "step": 12,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "העברתי את ההצעה המלאה לאישור הכללים.",
+    "round": 1
+  },
+  {
+    "step": 13,
+    "agent": "rules",
+    "action": "approve",
+    "summary": "עומד בכללים",
+    "round": 1
+  },
+  {
+    "step": 14,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "הכללים אישרו את התוכנית לאילת; מעביר אותה לבדיקה תקציבית.",
+    "round": 1
+  },
+  {
+    "step": 15,
+    "agent": "budget",
+    "action": "approve",
+    "summary": "בתקציב, סה\"כ 16115",
+    "round": 1
+  },
+  {
+    "step": 16,
+    "agent": "travel_agent",
+    "action": "approve",
+    "summary": "התוכנית מוכנה",
+    "round": 1
+  }
+]

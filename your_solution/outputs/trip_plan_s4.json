@@ -1,11 +1,12 @@
 {
   "scenario_id": "s4",
   "status": "infeasible",
+  "destination": null,
   "violated_constraints": [
     "abroad_only",
     "budget"
   ],
-  "question_for_human": "איזו חלופה את מעדיפה? ETH — מוותרת על דרישת הטיול בחו״ל; LON — מוותרת על התקציב הקבוצתי וחורגת ממנו ב-5,315 ש״ח.",
+  "question_for_human": "באילת תוותרו על הדרישה לטיול בחו״ל, ובלונדון תוותרו על התקציב הקבוצתי עם חריגה של 4,305 ש״ח; באיזו חלופה את מעדיפה?",
   "alternatives": [
     {
       "destination": "ETH",
@@ -47,23 +48,30 @@
           "check_out": "2027-03-11",
           "rooms": [
             {
-              "room_type": "double",
+              "room_type": "single",
               "traveler_ids": [
-                "noa",
-                "ran"
+                "noa"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "hotel_id": "H-ETH-2",
+          "check_in": "2027-03-07",
+          "check_out": "2027-03-11",
+          "rooms": [
             {
               "room_type": "double",
               "traveler_ids": [
                 "dana",
-                "yael"
+                "itai"
               ]
             },
             {
-              "room_type": "single",
+              "room_type": "double",
               "traveler_ids": [
-                "itai"
+                "ran",
+                "yael"
               ]
             }
           ]
@@ -75,37 +83,8 @@
           "items": [
             {
               "activity_id": "A-ETH-01",
-              "start": "13:30",
-              "end": "16:30",
-              "traveler_ids": [
-                "noa",
-                "dana",
-                "itai",
-                "ran",
-                "yael"
-              ]
-            },
-            {
-              "activity_id": "A-ETH-04",
-              "start": "17:00",
-              "end": "19:00",
-              "traveler_ids": [
-                "noa",
-                "dana",
-                "itai",
-                "ran",
-                "yael"
-              ]
-            }
-          ]
-        },
-        {
-          "date": "2027-03-08",
-          "items": [
-            {
-              "activity_id": "A-ETH-08",
-              "start": "10:00",
-              "end": "12:00",
+              "start": "14:00",
+              "end": "17:00",
               "traveler_ids": [
                 "noa",
                 "dana",
@@ -125,12 +104,29 @@
           ]
         },
         {
+          "date": "2027-03-08",
+          "items": [
+            {
+              "activity_id": "A-ETH-04",
+              "start": "17:00",
+              "end": "19:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        },
+        {
           "date": "2027-03-09",
           "items": [
             {
-              "activity_id": "A-ETH-02",
-              "start": "08:00",
-              "end": "13:00",
+              "activity_id": "A-ETH-08",
+              "start": "10:00",
+              "end": "12:00",
               "traveler_ids": [
                 "noa",
                 "dana",
@@ -152,40 +148,9 @@
       ],
       "documents": [],
       "budget": {
-        "total": 13615
+        "total": 10915
       },
-      "tradeoffs": [
-        {
-          "traveler_id": "noa",
-          "issue": "דרישת ההנהלה שהטיול יהיה בחו״ל",
-          "decision": "הטיול מתוכנן ב-ETH",
-          "reason": "לפי הנתונים ETH היא אילת בישראל, ולכן חלופה זו מוותרת על דרישת חו״ל."
-        },
-        {
-          "traveler_id": "dana",
-          "issue": "דרישת ההנהלה שהטיול יהיה בחו״ל",
-          "decision": "הטיול מתוכנן ב-ETH",
-          "reason": "לפי הנתונים ETH היא אילת בישראל, ולכן חלופה זו מוותרת על דרישת חו״ל."
-        },
-        {
-          "traveler_id": "itai",
-          "issue": "דרישת ההנהלה שהטיול יהיה בחו״ל",
-          "decision": "הטיול מתוכנן ב-ETH",
-          "reason": "לפי הנתונים ETH היא אילת בישראל, ולכן חלופה זו מוותרת על דרישת חו״ל."
-        },
-        {
-          "traveler_id": "ran",
-          "issue": "דרישת ההנהלה שהטיול יהיה בחו״ל",
-          "decision": "הטיול מתוכנן ב-ETH",
-          "reason": "לפי הנתונים ETH היא אילת בישראל, ולכן חלופה זו מוותרת על דרישת חו״ל."
-        },
-        {
-          "traveler_id": "yael",
-          "issue": "דרישת ההנהלה שהטיול יהיה בחו״ל",
-          "decision": "הטיול מתוכנן ב-ETH",
-          "reason": "לפי הנתונים ETH היא אילת בישראל, ולכן חלופה זו מוותרת על דרישת חו״ל."
-        }
-      ],
+      "tradeoffs": [],
       "relaxes": [
         "abroad_only"
       ]
@@ -225,19 +190,6 @@
       ],
       "lodging": [
         {
-          "hotel_id": "H-LON-2",
-          "check_in": "2027-03-07",
-          "check_out": "2027-03-11",
-          "rooms": [
-            {
-              "room_type": "single",
-              "traveler_ids": [
-                "noa"
-              ]
-            }
-          ]
-        },
-        {
           "hotel_id": "H-LON-3",
           "check_in": "2027-03-07",
           "check_out": "2027-03-11",
@@ -245,8 +197,8 @@
             {
               "room_type": "double",
               "traveler_ids": [
-                "dana",
-                "yael"
+                "noa",
+                "dana"
               ]
             },
             {
@@ -255,6 +207,12 @@
                 "itai",
                 "ran"
               ]
+            },
+            {
+              "room_type": "single",
+              "traveler_ids": [
+                "yael"
+              ]
             }
           ]
         }
@@ -262,16 +220,7 @@
       "days": [
         {
           "date": "2027-03-07",
-          "items": [
-            {
-              "activity_id": "A-LON-08",
-              "start": "20:00",
-              "end": "22:30",
-              "traveler_ids": [
-                "itai"
-              ]
-            }
-          ]
+          "items": []
         },
         {
           "date": "2027-03-08",
@@ -292,15 +241,54 @@
         },
         {
           "date": "2027-03-09",
-          "items": []
+          "items": [
+            {
+              "activity_id": "A-LON-01",
+              "start": "10:00",
+              "end": "13:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
         },
         {
           "date": "2027-03-10",
-          "items": []
+          "items": [
+            {
+              "activity_id": "A-LON-04",
+              "start": "10:00",
+              "end": "13:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
         },
         {
           "date": "2027-03-11",
-          "items": []
+          "items": [
+            {
+              "activity_id": "A-LON-01",
+              "start": "10:00",
+              "end": "13:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
         }
       ],
       "documents": [
@@ -316,14 +304,20 @@
         }
       ],
       "budget": {
-        "total": 22315
+        "total": 21305
       },
       "tradeoffs": [
         {
-          "traveler_id": "ran",
-          "issue": "התקציב הקבוצתי",
-          "decision": "נבחרו לינה ופעילויות בעלות נמוכה ככל האפשר תוך שמירה על אילוצי המטיילים והתחבורה המאושרת.",
-          "reason": "העלות הכוללת חורגת מהתקציב הקבוצתי; אי אפשר לפתור את החריגה בלי לשנות אילוץ מאושר."
+          "traveler_id": "noa",
+          "issue": "שקט",
+          "decision": "נבחר הלודג' התקציבי בצ'לסי, שאינו שקט.",
+          "reason": "זהו המלון הזול ביותר שמתאים למגבלת המדרגות של דנה; שולבו פעילויות שקטות בטבע ובמוזיאון."
+        },
+        {
+          "traveler_id": "itai",
+          "issue": "חיי לילה",
+          "decision": "לא שובצה פעילות חיי לילה.",
+          "reason": "כדי לצמצם עלויות בעקבות חריגת התקציב, נבחרו פעילויות חינמיות בלבד."
         }
       ],
       "relaxes": [

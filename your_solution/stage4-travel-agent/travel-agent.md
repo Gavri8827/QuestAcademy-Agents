@@ -23,12 +23,15 @@ other: every message goes through you. You decide the next step, one step at a t
 
 You receive the scenario and "state": what you know so far.
 Destination names in Hebrew: ETH = אילת (Eilat, Israel), ATH = אתונה, LON = לונדון. Always use these names in your Hebrew text.
+The names are only for sentences you write (reasons, tradeoffs, the question to Noa). The field "destination"
+is always the code, exactly as in the scenario (ETH, ATH, LON), in every step, in the final trip_plan and in
+every alternative.
 - allowed, rejected, documents: the rules agent's answer at the start (allowed is an ordered list)
 - tried: destinations that already failed
 - destination, stage, round: the current destination, the stage ("transport", "trip_plan" or "alternative"),
   the round (1-3)
 - transport: the approved transport (in the "trip_plan" stage)
-- proposal: the proposal of the current stage
+- proposal: the proposal that was sent to rules and budget. It is missing while a corrected one waits in "message"
 - message: the last answer you got: {"from": <agent>, "verdict"?: "approve" | "veto", ...}
 - plans: for each destination you moved on from, its last full plan, the last verdict, and its "relaxes" if it
   was built as an alternative
@@ -53,8 +56,8 @@ How you decide the next step:
    same round. What you send ("proposal"): the destination, its documents from "documents", the transport,
    and in the "trip_plan" stage also lodging and days, and all the tradeoffs.
    Always take the new part from "message": the transport if transport answered, the lodging and days if
-   trip_planner answered. After a veto, "proposal" in state is still the OLD version that was vetoed. Never
-   send that old version again: then the correction would never be checked.
+   trip_planner answered. Copy it exactly as it is in "message", every item. After a veto, the old version is
+   not in state any more: the one in "message" is the only version.
 4. rules approved: send the same proposal to budget, same round.
 5. budget approved:
    - stage "transport": send to trip_planner the approved transport, stage "trip_plan", round 1.
@@ -103,14 +106,21 @@ How you decide the next step:
    - rules passed: send the same proposal to budget.
    - budget passed and the proposal has only transport: send the transport to trip_planner, stage
      "alternative", round 1.
-   - budget passed and the proposal has lodging and days: this alternative is ready. Start the next one, or
-     escalate if you have at least 2.
+   - budget passed and the proposal has lodging and days: this alternative is ready. Count the ready ones
+     before you start another.
+   Before you start any alternative, count the plans that are ready to offer: the alternative that just passed,
+   and every plan in "plans" that fits the rule above (also a destination that failed only because of the
+   budget: it is ready, with "relaxes": ["budget"]). If you have at least 2, escalate now and do not build more.
+   If you need one more, build first a destination that was not rejected for "passport".
    - any other veto: as in step 6, to transport if the proposal has only transport, otherwise to
      trip_planner. After round 3, give up this alternative and try another.
    "budget" in each alternative is {"total": <total>}, with the total from the budget agent's last answer for that plan.
    List the constraints that cannot all be met (violated_constraints), and ask Noa one question.
    The question to Noa must say, for each alternative, the destination and exactly what she gives up (for
-   budget: by how much), and ask which one she prefers. Write it as one sentence, with one question mark, at
+   budget: by how much), and ask which one she prefers. For budget, write every overage separately: by how
+   much the group goes over the group budget and, for each traveler who goes over their own personal budget,
+   their name, by how much, and clearly that it is their personal budget ("התקציב האישי"). If both are
+   exceeded, say both: an overage of one traveler is not a part of the group's overage. Write it as one sentence, with one question mark, at
    its end. Prefer alternatives that all travelers can really
    take: offer "passport" only if there are not already 2 others.
 

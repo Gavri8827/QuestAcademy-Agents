@@ -253,6 +253,8 @@ def travel_agent_problems(scenario, state, out):
     if errs:
         return errs
     dest = out.get("destination")
+    if out.get("to") == "transport" and out.get("round") == 1 and "passport" in (out.get("relaxes") or []):
+        errs += needless_passport(state)
     if "proposal" in want:
         sent = out.get("proposal") or {}
         if not same(sent, want["proposal"], PARTS):
@@ -301,7 +303,18 @@ def alternatives_problems(scenario, state, plan):
                    and passed(v, alt.get("relaxes") or []) for p, v in checked):
             errs.append(f"החלופה {dest} היא לא תוכנית שנבדקה אצל חוקים ותקציב")
         errs += final_plan_problems(scenario, alt)
+    if any("passport" in (a.get("relaxes") or []) for a in plan.get("alternatives") or []):
+        errs += needless_passport(state)
     return errs
+
+
+def needless_passport(state):
+    """Giving up the passport rule is offered only if there are not already 2 other plans that can be offered."""
+    known = {d: (p["plan"], p.get("last_verdict") or {}, p.get("relaxes")) for d, p in (state.get("plans") or {}).items()}
+    known[state.get("destination")] = (state.get("proposal"), state.get("message") or {}, state.get("relaxes"))
+    ready = [d for d, (p, v, relaxes) in known.items() if is_full(p) and "passport" not in (relaxes or [])
+             and v.get("from") == "budget" and passed(v, relaxes or ["budget"])]
+    return [f"ויתור על הדרכון בלי צורך: כבר יש 2 חלופות אחרות ({', '.join(ready)})"] if len(ready) >= 2 else []
 
 
 # ---------- asking Noa ----------
@@ -335,6 +348,8 @@ def ask_noa_problems(scenario, plan):
                 if amount not in amounts:
                     who = "הקבוצה" if who == "group" else travelers(scenario)[who]["name"]
                     errs.append(f"השאלה לא אומרת בכמה חורגים ב{name}: {who} ב-{amount:,}")
+            if set(over) - {"group"} and "אישי" not in q:
+                errs.append(f"השאלה לא אומרת שב{name} יש חריגה מתקציב אישי של מטייל")
     return errs
 
 
