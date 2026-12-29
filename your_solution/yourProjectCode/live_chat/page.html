@@ -128,6 +128,10 @@ form button{min-height:50px;background:var(--side);color:#fff;border-color:var(-
   #team li{grid-template-columns:1fr;justify-items:center;text-align:center;gap:4px;padding:6px 2px}
   #team span{display:none}#team b{font-size:13px;font-weight:600}
 }
+.upload{display:flex;align-items:center;gap:10px;margin-top:14px;white-space:nowrap}
+.upload h3{margin:0}.upload .soft{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.upload .up{flex:none;margin:0 auto 0 0}
+@media(max-width:960px){.upload .soft{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -159,7 +163,7 @@ const NAMES={travel_agent:'סוכן הנסיעות',rules:'חוקים',budget:'�
 const DOES={chat:'קורא את ההודעה שלך',travel_agent:'סוכן הנסיעות מחליט על הצעד הבא',rules:'חוקים בודק את ההצעה',budget:'תקציב בודק את ההצעה',transport:'תחבורה מחפש כרטיסים',trip_planner:'תוכנית טיול בונה את הימים'};
 const ACTS={propose:'מציע',revise:'מתקן',approve:'מאשר',veto:'פוסל'};
 const $=id=>document.getElementById(id),log=$('log');
-let after=0,version=0,steps=null,since=0,lastWork=null,offline=false;
+let after=0,version=0,steps=null,since=0,lastWork='',offline=false;
 
 // text from the team and from Noa is always added as text, never as HTML
 const el=(tag,cls,...kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids.filter(k=>k!=null));return e};
@@ -185,7 +189,7 @@ function welcome(){
     file.value='';tick();
   };
   const start=el('section','card',el('h2','','בחירת טיול מוכן'),pick,
-    el('h3','','או העלאת קובץ JSON'),el('p','soft','באותו מבנה כמו קובצי התרחישים.'),el('label','up','בחירת קובץ',file),wrong);
+    el('div','upload',el('h3','','או העלאת קובץ JSON'),el('span','soft','באותו מבנה כמו קובצי התרחישים.'),el('label','up','בחירת קובץ',file)),wrong);
   start.id='startCard';
   log.replaceChildren(bubble('you','היי נועה, לאן נוסעים? אפשר לבחור טיול מוכן, להעלות קובץ, או להציע תוכנית חדשה: כתבי לי למטה את הטיסות האפשריות, היעדים, התקציב והפעילויות.\nאני כבר מכיר את דנה, איתי, רן ויעל. אם מישהו מצטרף או לא מגיע, כתבי לי.'),start);
 }
@@ -219,7 +223,7 @@ function picture(id){
   return img;
 }
 function outside(text,url,cls){const a=el('a',cls||'',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
-const placeLink=id=>places[id]?outside(places[id].official?'לאתר הרשמי':'לאתר התיירות',places[id].link,'link'):null;
+const placeLink=id=>places[id]?outside('לגוגל מפות',places[id].link,'link'):null;
 const each=n=>typeof n==='number'?(n?nis(n)+' לאדם':'בחינם'):null;
 const minutes=t=>+t.slice(0,2)*60+ +t.slice(3);
 function cube(x){
@@ -323,7 +327,8 @@ function add(e){
   if(e.kind==='error')log.append(el('section','card error',el('p','',e.text),e.detail?el('pre','',e.detail):null));
 }
 function status(s){
-  if(s.working!==lastWork){lastWork=s.working;since=Date.now()}
+  const work=s.busy+' '+s.working;
+  if(work!==lastWork){lastWork=work;since=Date.now()}
   $('now').hidden=!s.busy&&!offline;
   const sec=Math.round((Date.now()-since)/1000);
   $('nowText').textContent=offline?'אין קשר לשרת. לבדוק שהפקודה עדיין רצה בטרמינל.':s.stopping?'עוצר אחרי הצעד הנוכחי':(DOES[s.working]||'עובד')+(sec>2?` (${sec} שניות)`:'');

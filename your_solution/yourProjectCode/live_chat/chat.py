@@ -94,7 +94,7 @@ def is_date(s):
 
 
 def is_amount(n):
-    return isinstance(n, (int, float)) and not isinstance(n, bool) and n > 0
+    return isinstance(n, (int, float)) and not isinstance(n, bool) and 0 < n < float("inf")
 
 
 def missing(r):
@@ -253,7 +253,8 @@ class Chat:
 
     def __init__(self):
         self.lock = threading.RLock()
-        self.version = 0
+        # starts from the clock, so a page left open notices that the server was restarted
+        self.version = int(dt.datetime.now().timestamp() * 1000)
         self.busy = False
         self.clear()
 
